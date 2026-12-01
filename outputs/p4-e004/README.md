@@ -23,7 +23,7 @@ uv run --locked streamlit run streamlit_app.py --server.address 127.0.0.1 --serv
 | 实时模式缺少联系信息 | 提示配置 `SEC_USER_AGENT`，保留明确的数据模式 |
 | 重复提交同一双公司请求 | 两次在界面看到相同运行编号。下载的执行记录含归档模式、核验结果和两个成功的财务工具调用 |
 
-- [微软概览截图](screenshots/microsoft-overview.jpg) · [双公司趋势截图](screenshots/microsoft-alphabet-trends.jpg)
+- [微软概览截图](screenshots/microsoft-terminal-cropped.jpg) · [双公司趋势截图](screenshots/microsoft-alphabet-terminal-cropped.jpg)
 - [微软 HTML](microsoft.html) · [双公司 Excel](microsoft-alphabet.xlsx) · [双公司 JSON](microsoft-alphabet.json) · [双公司执行记录](microsoft-alphabet-trace.json)
 
 浏览器案例使用 P4-E002 的归档 SEC 分析快照。双公司执行记录为两个成功的财务工具调用、零模型请求。核对下载的 HTML、JSON 和 Excel 含一致的归档标识，双公司工作簿中的营收与 JSON 一致且包含五张原生图表。本轮浏览器验收未发送实时请求。实时 SEC 成功、连接故障和 Token 遥测分别由受控集成测试验证。

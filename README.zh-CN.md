@@ -1,79 +1,137 @@
 # FinAnalyst Agent 智能财务研究终端
 
-[English](README.md) · [系统架构](docs/architecture.md) · [财务指标口径](docs/financial-metrics.md) · [评测与复现](docs/evaluation.md)
+[English](README.md) · **简体中文**
 
-FinAnalyst Agent 是本机运行的 SEC 财务研究工具，支持微软（MSFT）、Alphabet（GOOG／GOOGL）和苹果（AAPL）。提出自然语言问题后，系统按计划取数，核验财务数据、计算与来源，生成研究结论，并交付 HTML、Excel 和 JSON。
+*以申报证据为基础的财务研究终端*
 
-![Streamlit 归档模式运行微软与 Alphabet 双公司趋势的真实截图](outputs/p4-e004/screenshots/microsoft-alphabet-trends.jpg)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-306998)](#快速开始) [![LangGraph](https://img.shields.io/badge/LangGraph-445166)](docs/architecture.md) [![192 tests passed](https://img.shields.io/badge/Tests-192%2F192-167B37)](docs/evaluation.md) [![MIT License](https://img.shields.io/badge/License-MIT-445166)](LICENSE)
 
-## 安装并启动
+---
 
-安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)，在项目目录执行以下命令。锁文件维护 Python 3.12 环境及依赖版本。
+## 开发动机
+
+一项年度财务研究往往需要查找申报文件、确认各公司的财年区间、核对 XBRL 披露，再在表格里重建指标和图表。复核结论时，还得沿着这些步骤找回每个数字的依据。语言模型擅长理解问题，但生成的文字本身无法证明一个数字对应的申报、期间和计算口径。
+
+## 项目概述
+
+本机运行的 SEC 财务研究终端，支持微软、Alphabet 和苹果的年度财务分析与同业比较。输入自然语言问题，即可得到附有申报证据的研究结论、趋势图和可下载报告。
+
+FinAnalyst Agent 面向从事历史财务比较的分析人员、研究者和学习者。系统将研究问题转为可执行的任务，并保留实际财务期间、指标口径和原始申报。研究终端和命令行使用同一套研究流程，便于复核与复现。
+
+---
+
+## 核心功能
+
+- **自然语言规划。** 从请求中识别公司、财年、指标和交付要求。规则可覆盖的请求直接规划，复杂实时请求可调用受限的 DeepSeek 规划。
+- **取数与财务计算。** 从 EDGAR Submissions 和 Company Facts 筛选年度披露，按已定义的口径计算利润率、自由现金流等指标。
+- **同业比较。** 按公司保留实际财年起止日，并明确显示缺失数据、公司级覆盖和部分成功状态。
+- **证据核验与报告。** 将事实和计算与结构化证据核对，保留申报链接、申报编号及 XBRL 标签，基于核验结果生成 HTML、Excel 和 JSON。
+- **交互式研究终端。** 查看趋势、来源、覆盖、执行日志、模型请求与已报告的 Token 用量，在同一会话下载结果。
+
+[财务指标口径](docs/financial-metrics.md) · [技术架构](docs/architecture.md)
+
+---
+
+## 设计理念
+
+将语言模型用于需要语义理解的环节。受限规划器把复合问题映射到已支持的公司、财年和指标。执行前由本地逻辑校验业务范围以及用户要求的覆盖情况。
+
+将需要可审计的工作交给确定性程序。取数和财务引擎筛选申报事实并计算指标。验证器核对财务结论与证据，覆盖检查明确缺少哪些财年、指标或交付物。报告保留这些状态和来源，方便读者复核数字及其适用条件。
+
+---
+
+## 产品演示
+
+### 微软与 Alphabet · FY2024–FY2025
+
+**研究任务** — 按各自披露的财年比较营收与自由现金流。
+
+| FY2025 结果 | 财年截止日 | 营收（十亿美元） | 自由现金流（十亿美元） |
+| --- | --- | ---: | ---: |
+| 微软 | 2025-06-30 | 281.724 | 71.611 |
+| Alphabet | 2025-12-31 | 402.836 | 73.266 |
+
+![Streamlit 归档模式下的微软与 Alphabet 比较](outputs/p4-e004/screenshots/microsoft-alphabet-terminal-cropped.jpg)
+
+### 微软 · FY2024–FY2026
+
+**研究任务** — 查看微软三个财年的营收、营业利润率与自由现金流。FY2026 营收为 **331.839 十亿美元**，营业利润率为 **46.78%**，自由现金流为 **66.987 十亿美元**。
+
+![Streamlit 归档模式下的微软财务概览](outputs/p4-e004/screenshots/microsoft-terminal-cropped.jpg)
+
+| 研究范围 | 实际输出 |
+| --- | --- |
+| 微软与 Alphabet，FY2024–FY2025 | [HTML](outputs/p4-e003/examples/microsoft-alphabet/report/research-report.html) · [Excel](outputs/p4-e003/examples/microsoft-alphabet/report/financial-comparison.xlsx) · [JSON](outputs/p4-e003/examples/microsoft-alphabet/report/report-data.json) · [界面运行记录](outputs/p4-e004/microsoft-alphabet-trace.json) |
+| 微软，FY2024–FY2026 | [HTML](outputs/p4-e003/examples/microsoft/report/research-report.html) · [Excel](outputs/p4-e003/examples/microsoft/report/financial-comparison.xlsx) · [JSON](outputs/p4-e003/examples/microsoft/report/report-data.json) |
+
+[归档数据与申报核对](outputs/p4-e002/README.md) · [独立实时 SEC 双公司验证](outputs/p4-e005-fix/sec-live/result.json)
+
+---
+
+## 系统架构
+
+```mermaid
+flowchart TD
+    UI["Streamlit / 命令行"] --> R["run_research() · Assisted PEV"]
+    R --> D{"规则能覆盖请求吗？"}
+    D -->|能| G["计划范围与覆盖校验"]
+    D -->|复杂实时请求| M["受限 DeepSeek 规划"]
+    M --> G
+    G -->|可执行| X["按公司隔离的 SEC 数据引擎"]
+    G -->|待补充| U["请求澄清或标记未完成"]
+    S["SEC 归档快照或实时 EDGAR"] --> X
+    X --> F["确定性财务引擎"]
+    F --> V["结论核验与交付覆盖检查"]
+    V --> O["研究结论、图表、报告和执行记录"]
+```
+
+归档演示无需模型凭据。Baseline、LangGraph 和确定性 PEV 保留显式运行入口，供对照实验使用。[产品架构说明](docs/product-architecture.md)
+
+## 实验评测
+
+| Harness | 冻结 v1 离线回放 | v1 真实 DeepSeek、固定 SEC 数据 | v2 共同结果评分 |
+| --- | ---: | ---: | ---: |
+| Baseline | 24/24 | 5/7 | 10/16 |
+| LangGraph | 24/24 | 6/7 | 13/16 |
+| PEV | 24/24 | 7/7 | 6/16 |
+| Assisted PEV | 24/24 | 7/7 | 15/16 |
+
+v1 离线回放使用固定模型响应和 SEC 归档，每种 Harness 对 8 个用例重复 3 次。真实模型 v1 每种 Harness 执行 7 例，每例观察一次，财务工具使用固定 SEC 数据。v2 使用 8 个开发样本与 8 个复用留出样本，调用真实 DeepSeek，财务数据固定。按要求特定遥测的 v2 原评分，Assisted PEV 为 **15/16**，开发集 8/8、留出集 7/8，共 **9 次真实模型请求、5,334 个模型服务报告的 Token**。其他三种 Harness 按原评分均为 0/16，部分检查要求 Assisted PEV 遥测。表中的共同结果评分使用另一套口径。这些是定向工程实验，复用留出样本用于修复回归。
+
+发布前修复的全量自动化测试为 **192/192**。跨进程恢复在微软确定性 PEV 路径的故障注入测试中通过 **10/10**。微软与 Alphabet 的独立实时验证直连了四个 SEC 端点，两家公司均通过核验。[评测口径与复现方法](docs/evaluation.md) · [历史评分与失败证据](outputs/p3-e006/README.md) · [发布验证](outputs/p4-e005-fix/README.md)
+
+## 快速开始
+
+安装 uv 后，在项目根目录执行以下命令。Python 3.12 环境和依赖由锁文件管理。
 
 ```bash
 uv sync --locked
-uv run --locked streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8514
+uv run --locked streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8514 --server.headless true
 ```
 
-打开[研究终端](http://127.0.0.1:8514)，在侧栏选择「微软与 Alphabet」，点击「执行研究」。默认的「归档数据演示」使用仓库中的 SEC 快照，无需密钥。也可以设置公司、起止财年和分析主题，或直接把研究范围写进问题。界面显示数据模式、验证结果和执行记录。
-
-### 在命令行生成报告
+打开本机终端，选择「微软与 Alphabet」并点击「执行研究」。默认的「归档数据演示」使用仓库中的 SEC 快照，无需凭据。当前界面为中文。[安装 uv](https://docs.astral.sh/uv/getting-started/installation/) · [打开本机终端](http://127.0.0.1:8514)
 
 ```bash
-uv run --locked python -m finanalyst_agent \
+uv run --locked --offline python -m finanalyst_agent \
   --llm-agent-prompt "比较微软与 Alphabet FY2024–FY2025 的营收和自由现金流。" \
   --archived --report-format html --report-format excel --report-dir outputs/demo-cn
 ```
 
-命令输出报告与执行记录路径。HTML 可独立打开，Excel 保留数值单元格和原生图表，JSON 保存报告数据的原始精度。
-
-## 研究案例
-
-| 研究范围 | 样例 |
-| --- | --- |
-| 微软 FY2024–FY2026 | [HTML](outputs/p4-e003/examples/microsoft/report/research-report.html) · [Excel](outputs/p4-e003/examples/microsoft/report/financial-comparison.xlsx) · [JSON](outputs/p4-e003/examples/microsoft/report/report-data.json) |
-| 微软与 Alphabet FY2024–FY2025 | [HTML](outputs/p4-e003/examples/microsoft-alphabet/report/research-report.html) · [Excel](outputs/p4-e004/microsoft-alphabet.xlsx) · [JSON](outputs/p4-e004/microsoft-alphabet.json) · [浏览器执行记录](outputs/p4-e004/microsoft-alphabet-trace.json) |
-
-归档对比显示，微软截至 2025 年 6 月 30 日的 FY2025 营收为 **2,817.24 亿美元**，Alphabet 截至 2025 年 12 月 31 日的 FY2025 营收为 **4,028.36 亿美元**。报告保留两家公司的实际期间，并附原始 10-K 和 XBRL 来源。[归档数据与核对依据](outputs/p4-e002/README.md)
-
-## 功能与架构
-
-```mermaid
-flowchart LR
-    A["Streamlit / CLI"] --> B["统一研究入口"]
-    B --> C["规则计划 / 受限 DeepSeek 计划"]
-    C --> D["按公司取数与财务计算"]
-    D --> E["数据核验与任务覆盖检查"]
-    E --> F["结论、图表和报告"]
-```
-
-- 规则能覆盖的查询直接执行。复杂实时任务先由 DeepSeek 提出结构化计划，再校验公司、财年、指标和交付要求。
-- 财务引擎以完整财年、原始申报及 USD 为基础。缺失数据保留为空并附原因，部分成功可继续下载已核验结果。
-- Streamlit 支持趋势图、来源查看、模型请求与 Token 记录。重复提交同一任务时复用会话结果。
-
-## 实时 SEC 研究
-
-将[环境变量模板](.env.example)复制为 `.env`，填写用于 EDGAR 的姓名及联系邮箱 `SEC_USER_AGENT`。需要模型辅助规划时再配置 `DEEPSEEK_API_KEY`。联系信息用于 SEC 请求，模型收到研究问题及规划约束。[SEC 公平访问要求](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)
+实时研究需按模板建立 `.env`，在 `SEC_USER_AGENT` 填写 EDGAR 联系姓名与邮箱。复杂问题需要模型辅助规划时，再填写 `DEEPSEEK_API_KEY`。已配置的 `.env` 可直接沿用。
 
 ```bash
-cp .env.example .env
-# 本地填写 .env 后启动。
-uv run --locked --env-file .env streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8514
+test -f .env || cp .env.example .env
+uv run --locked --env-file .env streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8514 --server.headless true
 ```
 
-在侧栏切换到「实时 SEC 研究」。命令行使用同样的环境配置并去掉 `--archived`。实时结果以运行当时的申报与网络状态为准。[真实联调及失败证据](outputs/p4-e005/README.md)
-
-## 测试与复现
-
-```bash
-uv run --locked --offline python -m unittest discover -s tests -v
-uv run --locked --offline python -m unittest discover -s benchmark/tests -v
-```
-
-[评测报告](docs/evaluation.md)提供离线回放、真实模型调用、实时 SEC 及其各自的样本和口径，保留历史评分规则和失败记录。
+在界面选择「实时 SEC 研究」。使用命令行时，将 `--env-file .env` 传给 uv，并移除 `--archived`。SEC 会收到 EDGAR 联系信息。触发辅助规划时，DeepSeek 会收到研究问题和规划约束。[环境变量模板](.env.example) · [UAT 用例与预期结果](docs/uat.md) · [SEC 访问要求](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)
 
 ## 能力边界
 
-每家公司一次最多覆盖最近三个已申报的完整财年。Apple 支持 52／53 周会计年度。同比与同业比较使用各公司报告期间与 USD 金额。用途为历史财务研究，SQLite 恢复覆盖确定性 MSFT PEV 路径。[详细架构与边界](docs/architecture.md)
+目前支持三家公司各自最近三个已申报的完整财年，研究范围为美元口径的历史财务分析。苹果可能采用 52 或 53 周会计年度。同业比较沿用各公司实际披露的期间，财年截止日可能不同。SEC 服务可用性、申报修订和模型规划错误均可影响覆盖情况。SQLite 恢复只覆盖微软确定性 PEV 路径，辅助规划尚未验证跨进程恢复。当前无实时行情、预测、估值模型或投资建议。[详细架构与边界](docs/architecture.md)
 
-项目许可证和 GitHub 公开发布均待所有者确认。[发布记录与第三方来源](docs/release.md)
+## 未来规划
+
+后续拟探索带证据及覆盖检查的多步深度研究、假设明确且可复核的估值分析，以及在完成申报和财年口径核对后支持更多上市公司。
+
+项目原创代码与文档采用 MIT 许可。第三方材料沿用各自条款。[许可证](LICENSE) · [发布记录与数据来源](docs/release.md)

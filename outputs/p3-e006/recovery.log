@@ -1,0 +1,15 @@
+test_crash_after_analysis_journal_commit_resumes_without_fetch (test_checkpoint.RecoveryTests.test_crash_after_analysis_journal_commit_resumes_without_fetch) ... ok
+test_crash_after_atomic_report_rename_reuses_same_workbook (test_checkpoint.RecoveryTests.test_crash_after_atomic_report_rename_reuses_same_workbook) ... ok
+test_crash_inside_verification_reuses_financial_analysis (test_checkpoint.RecoveryTests.test_crash_inside_verification_reuses_financial_analysis) ... ok
+test_missing_corrupt_and_incompatible_checkpoints_fail_with_diagnostics (test_checkpoint.RecoveryTests.test_missing_corrupt_and_incompatible_checkpoints_fail_with_diagnostics) ... ok
+test_missing_report_reports_failure_without_regenerating (test_checkpoint.RecoveryTests.test_missing_report_reports_failure_without_regenerating) ... ok
+test_pause_inspect_and_resume_through_independent_processes (test_checkpoint.RecoveryTests.test_pause_inspect_and_resume_through_independent_processes) ... ok
+test_resume_preserves_tool_budget_and_partial_analysis (test_checkpoint.RecoveryTests.test_resume_preserves_tool_budget_and_partial_analysis) ... ok
+test_sec_timeout_and_checkpoint_exclude_private_fields (test_checkpoint.RecoveryTests.test_sec_timeout_and_checkpoint_exclude_private_fields) ... ok
+test_successful_checkpoint_excludes_raw_context_and_can_be_inspected (test_checkpoint.RecoveryTests.test_successful_checkpoint_excludes_raw_context_and_can_be_inspected) ... ok
+test_unknown_inflight_sec_attempt_stops_without_retry (test_checkpoint.RecoveryTests.test_unknown_inflight_sec_attempt_stops_without_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 9.101s
+
+OK

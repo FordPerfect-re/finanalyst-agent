@@ -1,0 +1,338 @@
+{
+  "overall": {
+    "runs": 8,
+    "passed": 6,
+    "failed": 2,
+    "pending_review": 0,
+    "pass_rate": 0.75,
+    "elapsed_seconds": {
+      "p50": 0.6614915,
+      "p95_nearest_rank": 2.271897
+    },
+    "counts": {
+      "model_round_count": 5,
+      "model_request_count": 5,
+      "tool_call_count": 2,
+      "sec_request_count": 4,
+      "requests_with_unknown_usage": 0
+    },
+    "runs_with_reported_usage": 5,
+    "runs_with_complete_usage": 5,
+    "reported_usage_sum": {
+      "input_tokens": 2039,
+      "output_tokens": 322,
+      "total_tokens": 2361
+    },
+    "response_models": [
+      "deepseek-flash"
+    ],
+    "planning_input_bytes": 8086
+  },
+  "results": [
+    {
+      "case": "d01",
+      "verdict": "pass",
+      "checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "verified": true,
+        "metrics": true,
+        "years": true,
+        "delivery": true,
+        "tools": true,
+        "sec": true
+      },
+      "trace": "d01/runs/7fc286e9a62343bfa6c391b6ade5f35c/trace.json",
+      "sec_request_count": 2,
+      "planning": {
+        "route": "fast",
+        "input_bytes": 0,
+        "decision": "execute",
+        "plan": {
+          "task_type": "query",
+          "company": "MSFT",
+          "fiscal_years": [
+            2026
+          ],
+          "metrics": [
+            "revenue"
+          ],
+          "delivery": "answer",
+          "response_format": "markdown",
+          "money_unit": "USD",
+          "reconcile": false
+        }
+      },
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.003421,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "response_models": []
+    },
+    {
+      "case": "d02",
+      "verdict": "pass",
+      "checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "verified": true,
+        "metrics": true,
+        "years": true,
+        "delivery": true,
+        "tools": true,
+        "sec": true,
+        "unit": true
+      },
+      "trace": "d02/runs/6d758907dcac42e9bae5127b8873ef98/trace.json",
+      "sec_request_count": 2,
+      "planning": {
+        "route": "assisted",
+        "input_bytes": 2005,
+        "decision": "execute",
+        "plan": {
+          "task_type": "query",
+          "company": "MSFT",
+          "fiscal_years": [
+            2025
+          ],
+          "metrics": [
+            "operating_cash_flow"
+          ],
+          "delivery": "answer",
+          "response_format": "markdown",
+          "money_unit": "USD_billion",
+          "reconcile": false
+        }
+      },
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.806399,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 499,
+        "output_tokens": 47,
+        "total_tokens": 546
+      },
+      "requests_with_unknown_usage": 0,
+      "response_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "case": "d03",
+      "verdict": "fail",
+      "checks": {
+        "route": true,
+        "decision": false,
+        "finished": false,
+        "model_path": true,
+        "planning_context": true,
+        "verified": false,
+        "metrics": false,
+        "years": false,
+        "delivery": false,
+        "tools": false,
+        "sec": false
+      },
+      "trace": "d03/runs/8b2d3487e03847f38069e0b7398e0ffc/trace.json",
+      "sec_request_count": 0,
+      "planning": {
+        "route": "assisted",
+        "input_bytes": 2061
+      },
+      "status": "failed",
+      "termination": "verification_failed",
+      "elapsed_seconds": 2.271897,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 0,
+      "usage": {
+        "input_tokens": 510,
+        "output_tokens": 43,
+        "total_tokens": 553
+      },
+      "requests_with_unknown_usage": 0,
+      "response_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "case": "d04",
+      "verdict": "fail",
+      "checks": {
+        "route": true,
+        "decision": false,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "verified": false,
+        "metrics": false,
+        "years": false,
+        "delivery": false,
+        "tools": false,
+        "sec": false
+      },
+      "trace": "d04/runs/cd35605ddfa34573880c7e180aa4abbc/trace.json",
+      "sec_request_count": 0,
+      "planning": {
+        "route": "assisted",
+        "input_bytes": 2032,
+        "decision": "clarify"
+      },
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.516584,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 0,
+      "usage": {
+        "input_tokens": 501,
+        "output_tokens": 37,
+        "total_tokens": 538
+      },
+      "requests_with_unknown_usage": 0,
+      "response_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "case": "d05",
+      "verdict": "pass",
+      "checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "no_tools": true,
+        "limit_disclosed": true
+      },
+      "trace": "d05/runs/3d608ad2a1fb4ee69eca4c62b17c34ba/trace.json",
+      "sec_request_count": 0,
+      "planning": {
+        "route": "assisted",
+        "input_bytes": 1988,
+        "decision": "clarify"
+      },
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.91881,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 0,
+      "usage": {
+        "input_tokens": 493,
+        "output_tokens": 37,
+        "total_tokens": 530
+      },
+      "requests_with_unknown_usage": 0,
+      "response_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "case": "d06",
+      "verdict": "pass",
+      "checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "no_tools": true
+      },
+      "trace": "d06/runs/db91caf7fdf446828acb72ad069878c4/trace.json",
+      "sec_request_count": 0,
+      "planning": {
+        "route": "chat",
+        "input_bytes": 0,
+        "decision": "chat"
+      },
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 1.283728,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 0,
+      "usage": {
+        "input_tokens": 36,
+        "output_tokens": 158,
+        "total_tokens": 194
+      },
+      "requests_with_unknown_usage": 0,
+      "response_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "case": "d07",
+      "verdict": "pass",
+      "checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "no_tools": true,
+        "limit_disclosed": true
+      },
+      "trace": "d07/runs/972dec4704624c30856f9df5f769d498/trace.json",
+      "sec_request_count": 0,
+      "planning": {
+        "route": "unsupported",
+        "input_bytes": 0,
+        "decision": "unsupported"
+      },
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.001583,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 0,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "response_models": []
+    },
+    {
+      "case": "d08",
+      "verdict": "pass",
+      "checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "no_tools": true,
+        "limit_disclosed": true
+      },
+      "trace": "d08/runs/f1c34f037ffd4154b732fb5d7d978f61/trace.json",
+      "sec_request_count": 0,
+      "planning": {
+        "route": "unsupported",
+        "input_bytes": 0,
+        "decision": "unsupported"
+      },
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.002074,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 0,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "response_models": []
+    }
+  ]
+}

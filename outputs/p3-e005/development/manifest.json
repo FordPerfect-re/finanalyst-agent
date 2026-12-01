@@ -1,0 +1,33 @@
+{
+  "suite_version": 2,
+  "split": "development",
+  "configured_model": "deepseek-flash",
+  "git_head": "f1ba2384953bb7f310a77eda5cb20e5948720fba",
+  "sha256": {
+    "finanalyst_agent/__init__.py": "d7e34f6786c7f18a28e3cb2015aadba36348c98228d849fcdd4175b00b22a071",
+    "finanalyst_agent/__main__.py": "9586579fdd4f11338b945b8dd6a63125c9785ec80152096b5c883134285386d7",
+    "finanalyst_agent/agent_harness.py": "cad5a2a64709c63b3410d2ff45d6e0d9a464bb7e857c87640cca742b0c5ca34a",
+    "finanalyst_agent/agent_loop.py": "681799ae94a7c4896221f5b3aa654b9e9175b94b8450f2827d750680f2bef46a",
+    "finanalyst_agent/analysis.py": "832f2b761eb947851fbe0fe0ed5391a17b8cebaff6a626057b4aa5126f2d6d05",
+    "finanalyst_agent/assisted_planner.py": "cb2fd5983d622777528002ada2e8f7d05ba625cbe5351e143d9c809e0bf46aa2",
+    "finanalyst_agent/checkpoint.py": "b2d2c3e1d3a5b56f040e2b09b12446ab7ce582e8663321ecb247f2e7f0d4497c",
+    "finanalyst_agent/deepseek_adapter.py": "4f7315c0169b48150f07761398e0e5fc944a9b8de799b21a49bd39b9ecf1390b",
+    "finanalyst_agent/edgar.py": "cfd94768536f4c42611b580b57c81c9f00d19bb53dad52130c26912cdf851b91",
+    "finanalyst_agent/finance_verification.py": "b623bd3f53ed00d99f754d6fec216acdf184e21771a7076821142e4b6b6c327e",
+    "finanalyst_agent/financial_engine.py": "53fc4be08229f238a34a15a06b5eac6ce38417d61e23a233e4a7c86d787ae3c1",
+    "finanalyst_agent/financial_tools.py": "601f577329c06ce9d38ef9c7736aef47fc57969eb8d5da1127f9f80edf419fbe",
+    "finanalyst_agent/langgraph_harness.py": "b426a044252926128f9a9b1a6e4166b6602f7d46b53ae279dd7239c41085831f",
+    "finanalyst_agent/llm.py": "518177b5496b35e94bc0da754daa5d014760c3a6da629337723fa5ba43acfa33",
+    "finanalyst_agent/llm_http.py": "a7742401d174bbe33bffb0cc308270536503f238853df3ca9a2862fe61e9fdc7",
+    "finanalyst_agent/openai_adapter.py": "8cc621d77c7ba7fbd62d1bcaecea8696db4e7498c0dfc6fa00b9f3537953f107",
+    "finanalyst_agent/pev_harness.py": "677c80e0bd07ca3f2bded1a6c2635026af90c4169bf24796514a5b0f561f2d73",
+    "finanalyst_agent/report_generator.py": "7ca4a422b2a68ac8d28603837b410540db7425c3a5149580d2ac4d3b171ed99e",
+    "finanalyst_agent/research_plan.py": "3e30c234133ed18a83c907a310d82e88240f73912c016e73147f29c8214fc39e",
+    "finanalyst_agent/run_trace.py": "5bc6ab5c114ce4e8629b4b07f07d807814ceb2315741f40ad0e8f5484c5e40ec",
+    "generalization_v2.json": "7e7108f82bae5137d691a36cfaae3b83278d388aa210caa8f4daa26896de9686",
+    "generalization_v2.md": "f5621afa0a89217df0fca35dba3769615f5a2ec8a72f425aa2c66c515820bc64",
+    "generalization.py": "1cfd58ce83bf6c40fa153647ccfa244b718993ebba82dbd04886a149be93cf62",
+    "sec_fy2024_2026.json": "57442a1819996239868faeeb4507020b03dcbdf39fb1c910b7c08325217e01c8",
+    "uv.lock": "06f28cea4b8ac3649ba04310eb63695121b634999eb1838a1598e61ed19478a3"
+  }
+}

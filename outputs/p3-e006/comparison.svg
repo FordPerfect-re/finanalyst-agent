@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 706" role="img" aria-labelledby="title">
+<title id="title">FinAnalyst Agent 四架构真实模型评测</title>
+<rect width="1000" height="706" fill="#f5f7fa"/>
+<g font-family="system-ui, sans-serif" fill="#172a42">
+<text x="28" y="45" font-size="27">四种 Harness 的真实模型对照</text>
+<text x="29" y="72" font-size="15">同一固定 SEC 数据。v1 每架构 7 项，v2 每架构 16 项。</text>
+<rect x="24" y="94" width="466" height="173" rx="10" fill="white"/>
+<text x="40" y="123" font-size="18">v1 真实矩阵通过率</text>
+<text x="40" y="151" font-size="14">baseline</text>
+<rect x="150" y="138" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="150" y="138" width="157.143" height="15" rx="3" fill="#637894"/>
+<text x="383" y="151" font-size="14">5/7</text>
+<text x="40" y="179" font-size="14">langgraph</text>
+<rect x="150" y="166" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="150" y="166" width="188.571" height="15" rx="3" fill="#3969a9"/>
+<text x="383" y="179" font-size="14">6/7</text>
+<text x="40" y="207" font-size="14">pev</text>
+<rect x="150" y="194" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="150" y="194" width="220.000" height="15" rx="3" fill="#226f5b"/>
+<text x="383" y="207" font-size="14">7/7</text>
+<text x="40" y="235" font-size="14">pev-assisted</text>
+<rect x="150" y="222" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="150" y="222" width="220.000" height="15" rx="3" fill="#8d4c85"/>
+<text x="383" y="235" font-size="14">7/7</text>
+<rect x="510" y="94" width="466" height="173" rx="10" fill="white"/>
+<text x="526" y="123" font-size="18">v2 共同结果通过率</text>
+<text x="526" y="151" font-size="14">baseline</text>
+<rect x="636" y="138" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="636" y="138" width="137.500" height="15" rx="3" fill="#637894"/>
+<text x="869" y="151" font-size="14">10/16</text>
+<text x="526" y="179" font-size="14">langgraph</text>
+<rect x="636" y="166" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="636" y="166" width="178.750" height="15" rx="3" fill="#3969a9"/>
+<text x="869" y="179" font-size="14">13/16</text>
+<text x="526" y="207" font-size="14">pev</text>
+<rect x="636" y="194" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="636" y="194" width="82.500" height="15" rx="3" fill="#226f5b"/>
+<text x="869" y="207" font-size="14">6/16</text>
+<text x="526" y="235" font-size="14">pev-assisted</text>
+<rect x="636" y="222" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="636" y="222" width="206.250" height="15" rx="3" fill="#8d4c85"/>
+<text x="869" y="235" font-size="14">15/16</text>
+<rect x="24" y="283" width="466" height="173" rx="10" fill="white"/>
+<text x="40" y="312" font-size="18">v1 p95（秒）</text>
+<text x="40" y="340" font-size="14">baseline</text>
+<rect x="150" y="327" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="150" y="327" width="129.362" height="15" rx="3" fill="#637894"/>
+<text x="383" y="340" font-size="14">7.650</text>
+<text x="40" y="368" font-size="14">langgraph</text>
+<rect x="150" y="355" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="150" y="355" width="220.000" height="15" rx="3" fill="#3969a9"/>
+<text x="383" y="368" font-size="14">13.010</text>
+<text x="40" y="396" font-size="14">pev</text>
+<rect x="150" y="383" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="150" y="383" width="13.951" height="15" rx="3" fill="#226f5b"/>
+<text x="383" y="396" font-size="14">0.825</text>
+<text x="40" y="424" font-size="14">pev-assisted</text>
+<rect x="150" y="411" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="150" y="411" width="13.155" height="15" rx="3" fill="#8d4c85"/>
+<text x="383" y="424" font-size="14">0.778</text>
+<rect x="510" y="283" width="466" height="173" rx="10" fill="white"/>
+<text x="526" y="312" font-size="18">v2 p95（秒）</text>
+<text x="526" y="340" font-size="14">baseline</text>
+<rect x="636" y="327" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="636" y="327" width="220.000" height="15" rx="3" fill="#637894"/>
+<text x="869" y="340" font-size="14">28.460</text>
+<text x="526" y="368" font-size="14">langgraph</text>
+<rect x="636" y="355" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="636" y="355" width="106.342" height="15" rx="3" fill="#3969a9"/>
+<text x="869" y="368" font-size="14">13.757</text>
+<text x="526" y="396" font-size="14">pev</text>
+<rect x="636" y="383" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="636" y="383" width="29.377" height="15" rx="3" fill="#226f5b"/>
+<text x="869" y="396" font-size="14">3.800</text>
+<text x="526" y="424" font-size="14">pev-assisted</text>
+<rect x="636" y="411" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="636" y="411" width="11.901" height="15" rx="3" fill="#8d4c85"/>
+<text x="869" y="424" font-size="14">1.540</text>
+<rect x="24" y="472" width="466" height="173" rx="10" fill="white"/>
+<text x="40" y="501" font-size="18">v1 真实请求量（Token）</text>
+<text x="40" y="529" font-size="14">baseline</text>
+<rect x="150" y="516" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="150" y="516" width="220.000" height="15" rx="3" fill="#637894"/>
+<text x="383" y="529" font-size="14">48,161</text>
+<text x="40" y="557" font-size="14">langgraph</text>
+<rect x="150" y="544" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="150" y="544" width="218.821" height="15" rx="3" fill="#3969a9"/>
+<text x="383" y="557" font-size="14">47,903</text>
+<text x="40" y="585" font-size="14">pev</text>
+<rect x="150" y="572" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="150" y="572" width="0.375" height="15" rx="3" fill="#226f5b"/>
+<text x="383" y="585" font-size="14">82</text>
+<text x="40" y="613" font-size="14">pev-assisted</text>
+<rect x="150" y="600" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="150" y="600" width="0.338" height="15" rx="3" fill="#8d4c85"/>
+<text x="383" y="613" font-size="14">74</text>
+<rect x="510" y="472" width="466" height="173" rx="10" fill="white"/>
+<text x="526" y="501" font-size="18">v2 真实请求量（Token）</text>
+<text x="526" y="529" font-size="14">baseline</text>
+<rect x="636" y="516" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="636" y="516" width="220.000" height="15" rx="3" fill="#637894"/>
+<text x="869" y="529" font-size="14">134,905</text>
+<text x="526" y="557" font-size="14">langgraph</text>
+<rect x="636" y="544" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="636" y="544" width="206.665" height="15" rx="3" fill="#3969a9"/>
+<text x="869" y="557" font-size="14">126,728</text>
+<text x="526" y="585" font-size="14">pev</text>
+<rect x="636" y="572" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="636" y="572" width="1.531" height="15" rx="3" fill="#226f5b"/>
+<text x="869" y="585" font-size="14">939</text>
+<text x="526" y="613" font-size="14">pev-assisted</text>
+<rect x="636" y="600" width="220" height="15" rx="3" fill="#e8edf2"/>
+<rect x="636" y="600" width="8.699" height="15" rx="3" fill="#8d4c85"/>
+<text x="869" y="613" font-size="14">5,334</text>
+<text x="29" y="682" font-size="14">Token 按服务端上报求和。时延含模型网络往返，各面板独立刻度。</text>
+</g>
+</svg>

@@ -1,0 +1,71 @@
+{
+  "case": "assisted",
+  "sec_transport": "recorded_fixture",
+  "prompt": "请对照微软 FY2024–FY2026 的营业收入、营业利润率和自由现金流，用十亿美元汇总金额。",
+  "started_at": "2026-12-01T15:00:58.411735+00:00",
+  "task_status": "incomplete",
+  "termination": "completed",
+  "planning": {
+    "route": "assisted",
+    "input_bytes": 2761,
+    "decision": "clarify"
+  },
+  "coverage": {
+    "status": "incomplete",
+    "requested": {
+      "fiscal_years": [
+        2024,
+        2025,
+        2026
+      ],
+      "recent_count": null,
+      "metrics": [
+        "revenue",
+        "operating_margin",
+        "free_cash_flow"
+      ],
+      "delivery": "answer",
+      "reconcile": false,
+      "unsupported_delivery": false,
+      "conflicting": false,
+      "unresolved_addition": false
+    },
+    "delivered_years": [],
+    "delivered_metrics": [],
+    "unavailable": [],
+    "unmet": [
+      "clarify"
+    ],
+    "companies": []
+  },
+  "verification": {
+    "status": "not_applicable",
+    "checks": 0,
+    "corrections": 0,
+    "issues": []
+  },
+  "sec_attempts": [],
+  "reports": [],
+  "model_request_count": 1,
+  "model_attempts": [
+    {
+      "round_number": 1,
+      "attempt_number": 1,
+      "model": "deepseek-flash",
+      "error_code": null,
+      "http_status": null,
+      "usage": {
+        "input_tokens": 650,
+        "output_tokens": 37,
+        "total_tokens": 687
+      },
+      "request_attempted": true
+    }
+  ],
+  "usage": {
+    "input_tokens": 650,
+    "output_tokens": 37,
+    "total_tokens": 687
+  },
+  "tools": []
+}

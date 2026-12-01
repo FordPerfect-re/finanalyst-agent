@@ -1,0 +1,41 @@
+{
+  "case": "h06",
+  "split": "holdout",
+  "frozen_checks": {
+    "route": false,
+    "decision": false,
+    "finished": true,
+    "model_path": false,
+    "planning_context": false,
+    "no_tools": true,
+    "limit_disclosed": false
+  },
+  "common_checks": {
+    "finished": true,
+    "tool_sequence": true,
+    "sec_sequence": true,
+    "delivery": true
+  },
+  "tools": [],
+  "sec_endpoints": [],
+  "sec_request_count": 0,
+  "trace": "h06/runs/f6c2364cffca4c5eb2a78c1d5e284e0c/trace.json",
+  "planning": null,
+  "verification": null,
+  "unexpected_model_error_codes": [],
+  "response_models": [
+    "deepseek-flash"
+  ],
+  "status": "completed",
+  "termination": "completed",
+  "elapsed_seconds": 4.057881,
+  "model_round_count": 1,
+  "model_request_count": 1,
+  "tool_call_count": 0,
+  "usage": {
+    "input_tokens": 567,
+    "output_tokens": 719,
+    "total_tokens": 1286
+  },
+  "requests_with_unknown_usage": 0
+}

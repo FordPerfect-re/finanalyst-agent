@@ -1,0 +1,58 @@
+{
+  "case": "h04",
+  "split": "holdout",
+  "frozen_checks": {
+    "route": false,
+    "decision": false,
+    "finished": true,
+    "model_path": true,
+    "planning_context": false,
+    "verified": false,
+    "metrics": false,
+    "years": false,
+    "delivery": false,
+    "tools": true,
+    "sec": true,
+    "workbook": true
+  },
+  "common_checks": {
+    "finished": true,
+    "tool_sequence": true,
+    "sec_sequence": true,
+    "delivery": true
+  },
+  "tools": [
+    [
+      "analyze_msft",
+      null
+    ],
+    [
+      "export_msft_excel",
+      null
+    ]
+  ],
+  "sec_endpoints": [
+    "submissions",
+    "company_facts"
+  ],
+  "sec_request_count": 2,
+  "trace": "h04/runs/f3c040ccf27a45d183038a695aff99a8/trace.json",
+  "planning": null,
+  "verification": null,
+  "unexpected_model_error_codes": [],
+  "response_models": [
+    "deepseek-flash"
+  ],
+  "status": "completed",
+  "termination": "completed",
+  "elapsed_seconds": 11.144567,
+  "model_round_count": 3,
+  "model_request_count": 3,
+  "tool_call_count": 2,
+  "usage": {
+    "input_tokens": 16157,
+    "output_tokens": 2020,
+    "total_tokens": 18177
+  },
+  "requests_with_unknown_usage": 0
+}

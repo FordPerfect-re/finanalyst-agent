@@ -1,0 +1,55 @@
+{
+  "prompt": "苹果 AAPL FY2026 的营业收入、毛利率和自由现金流，单位百万美元。",
+  "status": "incomplete",
+  "harness": "pev-assisted",
+  "sec_requests": [
+    "https://data.sec.gov/submissions/CIK0000320193.json"
+  ],
+  "coverage": {
+    "status": "incomplete",
+    "requested": {
+      "fiscal_years": [
+        2026
+      ],
+      "recent_count": null,
+      "metrics": [
+        "revenue",
+        "gross_profit_margin",
+        "free_cash_flow"
+      ],
+      "delivery": "answer",
+      "reconcile": false,
+      "unsupported_delivery": false,
+      "conflicting": false,
+      "unresolved_addition": false
+    },
+    "delivered_years": [],
+    "delivered_metrics": [],
+    "unavailable": [],
+    "unmet": [
+      "execution_failed"
+    ],
+    "companies": [
+      {
+        "ticker": "AAPL",
+        "status": "incomplete",
+        "fiscal_periods": [],
+        "delivered_metrics": [],
+        "unavailable": [],
+        "unmet": [
+          "execution_failed"
+        ]
+      }
+    ]
+  },
+  "model_request_count": 0,
+  "sec_outcomes": [
+    {
+      "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+      "error": "URLError",
+      "http_code": null,
+      "reason_type": "SSLEOFError"
+    }
+  ],
+  "trace": "runs/9afd324bbf8d43ae988d9facdaf3ff16/trace.json"
+}

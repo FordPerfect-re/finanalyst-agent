@@ -1,0 +1,114 @@
+[
+  {
+    "issuer": "MSFT",
+    "part": "submissions",
+    "url": "https://data.sec.gov/submissions/CIK0000789019.json",
+    "attempts": [
+      {
+        "status": "ok",
+        "cik": "0000789019"
+      }
+    ]
+  },
+  {
+    "issuer": "MSFT",
+    "part": "facts",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+    "attempts": [
+      {
+        "status": "ok",
+        "cik": 789019
+      }
+    ]
+  },
+  {
+    "issuer": "GOOGL",
+    "part": "submissions",
+    "url": "https://data.sec.gov/submissions/CIK0001652044.json",
+    "attempts": [
+      {
+        "error": "URLError",
+        "http_code": null,
+        "cause": "SSLEOFError"
+      },
+      {
+        "error": "URLError",
+        "http_code": null,
+        "cause": "SSLEOFError"
+      },
+      {
+        "error": "URLError",
+        "http_code": null,
+        "cause": "SSLEOFError"
+      },
+      {
+        "error": "URLError",
+        "http_code": null,
+        "cause": "SSLEOFError"
+      },
+      {
+        "error": "URLError",
+        "http_code": null,
+        "cause": "SSLEOFError"
+      }
+    ]
+  },
+  {
+    "issuer": "GOOGL",
+    "part": "facts",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+    "attempts": [
+      {
+        "status": "ok",
+        "cik": 1652044
+      }
+    ]
+  },
+  {
+    "issuer": "AAPL",
+    "part": "submissions",
+    "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+    "attempts": [
+      {
+        "error": "URLError",
+        "http_code": null,
+        "cause": "SSLEOFError"
+      },
+      {
+        "error": "URLError",
+        "http_code": null,
+        "cause": "SSLEOFError"
+      },
+      {
+        "error": "URLError",
+        "http_code": null,
+        "cause": "SSLEOFError"
+      },
+      {
+        "error": "URLError",
+        "http_code": null,
+        "cause": "SSLEOFError"
+      },
+      {
+        "status": "ok",
+        "cik": "0000320193"
+      }
+    ]
+  },
+  {
+    "issuer": "AAPL",
+    "part": "facts",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+    "attempts": [
+      {
+        "error": "URLError",
+        "http_code": null,
+        "cause": "SSLEOFError"
+      },
+      {
+        "status": "ok",
+        "cik": 320193
+      }
+    ]
+  }
+]

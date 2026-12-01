@@ -1,0 +1,96 @@
+{
+  "case": "assisted-single",
+  "sec_transport": "recorded_fixture",
+  "prompt": "请对照微软 FY2025 的营业收入。数值用美元（USD）。",
+  "started_at": "2026-12-01T06:56:00.753168+00:00",
+  "task_status": "completed",
+  "termination": "completed",
+  "planning": {
+    "route": "assisted",
+    "input_bytes": 2703,
+    "decision": "execute",
+    "plan": {
+      "task_type": "query",
+      "company": "MSFT",
+      "fiscal_years": [
+        2025
+      ],
+      "metrics": [
+        "revenue"
+      ],
+      "delivery": "answer",
+      "response_format": "markdown",
+      "money_unit": "USD",
+      "reconcile": false
+    }
+  },
+  "coverage": {
+    "status": "complete",
+    "requested": {
+      "fiscal_years": [
+        2025
+      ],
+      "recent_count": null,
+      "metrics": [
+        "revenue"
+      ],
+      "delivery": "answer",
+      "reconcile": false,
+      "unsupported_delivery": false,
+      "conflicting": false,
+      "unresolved_addition": false
+    },
+    "delivered_years": [
+      2025
+    ],
+    "delivered_metrics": [
+      "revenue"
+    ],
+    "unavailable": [],
+    "unmet": [],
+    "companies": []
+  },
+  "verification": {
+    "status": "verified",
+    "checks": 1,
+    "corrections": 0,
+    "issues": []
+  },
+  "sec_attempts": [
+    "https://data.sec.gov/submissions/CIK0000789019.json",
+    "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json"
+  ],
+  "reports": [],
+  "model_request_count": 1,
+  "model_attempts": [
+    {
+      "round_number": 1,
+      "attempt_number": 1,
+      "model": "deepseek-flash",
+      "error_code": null,
+      "http_status": null,
+      "usage": {
+        "input_tokens": 635,
+        "output_tokens": 41,
+        "total_tokens": 676
+      },
+      "request_attempted": true
+    }
+  ],
+  "usage": {
+    "input_tokens": 635,
+    "output_tokens": 41,
+    "total_tokens": 676
+  },
+  "tools": [
+    {
+      "round_number": 0,
+      "tool_name": "analyze_msft",
+      "call_id": "plan-analysis",
+      "status": "succeeded",
+      "error_code": null,
+      "elapsed_seconds": 0.001035,
+      "report_relative_path": null
+    }
+  ]
+}

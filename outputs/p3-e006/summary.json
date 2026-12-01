@@ -1,0 +1,986 @@
+{
+  "v1_replay": {
+    "baseline": {
+      "runs": 24,
+      "passed": 24,
+      "failed": 0,
+      "pending_review": 0,
+      "pass_rate": 1.0,
+      "elapsed_seconds": {
+        "p50": 0.0004904999999999999,
+        "p95_nearest_rank": 0.505339
+      },
+      "counts": {
+        "model_round_count": 42,
+        "model_request_count": 45,
+        "tool_call_count": 18,
+        "sec_request_count": 30,
+        "requests_with_unknown_usage": 45
+      },
+      "runs_with_reported_usage": 0,
+      "runs_with_complete_usage": 0,
+      "reported_usage_sum": null,
+      "response_models": []
+    },
+    "langgraph": {
+      "runs": 24,
+      "passed": 24,
+      "failed": 0,
+      "pending_review": 0,
+      "pass_rate": 1.0,
+      "elapsed_seconds": {
+        "p50": 0.001313,
+        "p95_nearest_rank": 0.506772
+      },
+      "counts": {
+        "model_round_count": 42,
+        "model_request_count": 45,
+        "tool_call_count": 18,
+        "sec_request_count": 30,
+        "requests_with_unknown_usage": 45
+      },
+      "runs_with_reported_usage": 0,
+      "runs_with_complete_usage": 0,
+      "reported_usage_sum": null,
+      "response_models": []
+    },
+    "pev": {
+      "runs": 24,
+      "passed": 24,
+      "failed": 0,
+      "pending_review": 0,
+      "pass_rate": 1.0,
+      "elapsed_seconds": {
+        "p50": 0.0020055,
+        "p95_nearest_rank": 0.506496
+      },
+      "counts": {
+        "model_round_count": 6,
+        "model_request_count": 9,
+        "tool_call_count": 18,
+        "sec_request_count": 30,
+        "requests_with_unknown_usage": 9
+      },
+      "runs_with_reported_usage": 0,
+      "runs_with_complete_usage": 0,
+      "reported_usage_sum": null,
+      "response_models": []
+    },
+    "pev-assisted": {
+      "runs": 24,
+      "passed": 24,
+      "failed": 0,
+      "pending_review": 0,
+      "pass_rate": 1.0,
+      "elapsed_seconds": {
+        "p50": 0.001969,
+        "p95_nearest_rank": 0.506157
+      },
+      "counts": {
+        "model_round_count": 6,
+        "model_request_count": 9,
+        "tool_call_count": 18,
+        "sec_request_count": 30,
+        "requests_with_unknown_usage": 9
+      },
+      "runs_with_reported_usage": 0,
+      "runs_with_complete_usage": 0,
+      "reported_usage_sum": null,
+      "response_models": []
+    }
+  },
+  "v1_live": {
+    "baseline": {
+      "runs": 7,
+      "passed": 5,
+      "failed": 2,
+      "pending_review": 0,
+      "pass_rate": 0.7142857142857143,
+      "elapsed_seconds": {
+        "p50": 2.382374,
+        "p95_nearest_rank": 7.64979
+      },
+      "counts": {
+        "model_round_count": 14,
+        "model_request_count": 14,
+        "tool_call_count": 7,
+        "sec_request_count": 12,
+        "requests_with_unknown_usage": 0
+      },
+      "runs_with_reported_usage": 7,
+      "runs_with_complete_usage": 7,
+      "reported_usage_sum": {
+        "input_tokens": 44449,
+        "output_tokens": 3712,
+        "total_tokens": 48161
+      },
+      "response_models": [
+        "deepseek-flash"
+      ]
+    },
+    "langgraph": {
+      "runs": 7,
+      "passed": 6,
+      "failed": 1,
+      "pending_review": 0,
+      "pass_rate": 0.8571428571428571,
+      "elapsed_seconds": {
+        "p50": 2.525641,
+        "p95_nearest_rank": 13.009629
+      },
+      "counts": {
+        "model_round_count": 13,
+        "model_request_count": 13,
+        "tool_call_count": 6,
+        "sec_request_count": 10,
+        "requests_with_unknown_usage": 0
+      },
+      "runs_with_reported_usage": 7,
+      "runs_with_complete_usage": 7,
+      "reported_usage_sum": {
+        "input_tokens": 43551,
+        "output_tokens": 4352,
+        "total_tokens": 47903
+      },
+      "response_models": [
+        "deepseek-flash"
+      ]
+    },
+    "pev": {
+      "runs": 7,
+      "passed": 7,
+      "failed": 0,
+      "pending_review": 0,
+      "pass_rate": 1.0,
+      "elapsed_seconds": {
+        "p50": 0.003043,
+        "p95_nearest_rank": 0.824983
+      },
+      "counts": {
+        "model_round_count": 1,
+        "model_request_count": 1,
+        "tool_call_count": 6,
+        "sec_request_count": 10,
+        "requests_with_unknown_usage": 0
+      },
+      "runs_with_reported_usage": 1,
+      "runs_with_complete_usage": 1,
+      "reported_usage_sum": {
+        "input_tokens": 39,
+        "output_tokens": 43,
+        "total_tokens": 82
+      },
+      "response_models": [
+        "deepseek-flash"
+      ]
+    },
+    "pev-assisted": {
+      "runs": 7,
+      "passed": 7,
+      "failed": 0,
+      "pending_review": 0,
+      "pass_rate": 1.0,
+      "elapsed_seconds": {
+        "p50": 0.002447,
+        "p95_nearest_rank": 0.777934
+      },
+      "counts": {
+        "model_round_count": 1,
+        "model_request_count": 1,
+        "tool_call_count": 6,
+        "sec_request_count": 10,
+        "requests_with_unknown_usage": 0
+      },
+      "runs_with_reported_usage": 1,
+      "runs_with_complete_usage": 1,
+      "reported_usage_sum": {
+        "input_tokens": 39,
+        "output_tokens": 35,
+        "total_tokens": 74
+      },
+      "response_models": [
+        "deepseek-flash"
+      ]
+    }
+  },
+  "v2_live": {
+    "baseline": {
+      "development": {
+        "frozen": {
+          "runs": 8,
+          "passed": 0,
+          "failed": 8,
+          "pending_review": 0,
+          "pass_rate": 0.0,
+          "elapsed_seconds": {
+            "p50": 3.5532585,
+            "p95_nearest_rank": 28.459912
+          },
+          "counts": {
+            "model_round_count": 14,
+            "model_request_count": 16,
+            "tool_call_count": 6,
+            "sec_request_count": 12,
+            "requests_with_unknown_usage": 2
+          },
+          "runs_with_reported_usage": 8,
+          "runs_with_complete_usage": 7,
+          "reported_usage_sum": {
+            "input_tokens": 50956,
+            "output_tokens": 6801,
+            "total_tokens": 57757
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        },
+        "common": {
+          "runs": 8,
+          "passed": 5,
+          "failed": 3,
+          "pending_review": 0,
+          "pass_rate": 0.625,
+          "elapsed_seconds": {
+            "p50": 3.5532585,
+            "p95_nearest_rank": 28.459912
+          },
+          "counts": {
+            "model_round_count": 14,
+            "model_request_count": 16,
+            "tool_call_count": 6,
+            "sec_request_count": 12,
+            "requests_with_unknown_usage": 2
+          },
+          "runs_with_reported_usage": 8,
+          "runs_with_complete_usage": 7,
+          "reported_usage_sum": {
+            "input_tokens": 50956,
+            "output_tokens": 6801,
+            "total_tokens": 57757
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        }
+      },
+      "holdout": {
+        "frozen": {
+          "runs": 8,
+          "passed": 0,
+          "failed": 8,
+          "pending_review": 0,
+          "pass_rate": 0.0,
+          "elapsed_seconds": {
+            "p50": 7.4866785,
+            "p95_nearest_rank": 11.144567
+          },
+          "counts": {
+            "model_round_count": 16,
+            "model_request_count": 16,
+            "tool_call_count": 8,
+            "sec_request_count": 14,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 8,
+          "runs_with_complete_usage": 8,
+          "reported_usage_sum": {
+            "input_tokens": 66486,
+            "output_tokens": 10662,
+            "total_tokens": 77148
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        },
+        "common": {
+          "runs": 8,
+          "passed": 5,
+          "failed": 3,
+          "pending_review": 0,
+          "pass_rate": 0.625,
+          "elapsed_seconds": {
+            "p50": 7.4866785,
+            "p95_nearest_rank": 11.144567
+          },
+          "counts": {
+            "model_round_count": 16,
+            "model_request_count": 16,
+            "tool_call_count": 8,
+            "sec_request_count": 14,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 8,
+          "runs_with_complete_usage": 8,
+          "reported_usage_sum": {
+            "input_tokens": 66486,
+            "output_tokens": 10662,
+            "total_tokens": 77148
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        }
+      },
+      "overall": {
+        "frozen": {
+          "runs": 16,
+          "passed": 0,
+          "failed": 16,
+          "pending_review": 0,
+          "pass_rate": 0.0,
+          "elapsed_seconds": {
+            "p50": 6.406321999999999,
+            "p95_nearest_rank": 28.459912
+          },
+          "counts": {
+            "model_round_count": 30,
+            "model_request_count": 32,
+            "tool_call_count": 14,
+            "sec_request_count": 26,
+            "requests_with_unknown_usage": 2
+          },
+          "runs_with_reported_usage": 16,
+          "runs_with_complete_usage": 15,
+          "reported_usage_sum": {
+            "input_tokens": 117442,
+            "output_tokens": 17463,
+            "total_tokens": 134905
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        },
+        "common": {
+          "runs": 16,
+          "passed": 10,
+          "failed": 6,
+          "pending_review": 0,
+          "pass_rate": 0.625,
+          "elapsed_seconds": {
+            "p50": 6.406321999999999,
+            "p95_nearest_rank": 28.459912
+          },
+          "counts": {
+            "model_round_count": 30,
+            "model_request_count": 32,
+            "tool_call_count": 14,
+            "sec_request_count": 26,
+            "requests_with_unknown_usage": 2
+          },
+          "runs_with_reported_usage": 16,
+          "runs_with_complete_usage": 15,
+          "reported_usage_sum": {
+            "input_tokens": 117442,
+            "output_tokens": 17463,
+            "total_tokens": 134905
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        }
+      },
+      "frozen_failures": {
+        "route": 16,
+        "decision": 16,
+        "model_path": 6,
+        "planning_context": 16,
+        "verified": 9,
+        "metrics": 9,
+        "years": 9,
+        "delivery": 9,
+        "unit": 2,
+        "no_tools": 4,
+        "limit_disclosed": 6,
+        "reconcile": 1,
+        "missing": 1
+      },
+      "common_failures": {
+        "answer": 5,
+        "tool_sequence": 4,
+        "sec_sequence": 4
+      }
+    },
+    "langgraph": {
+      "development": {
+        "frozen": {
+          "runs": 8,
+          "passed": 0,
+          "failed": 8,
+          "pending_review": 0,
+          "pass_rate": 0.0,
+          "elapsed_seconds": {
+            "p50": 3.579102,
+            "p95_nearest_rank": 13.676149
+          },
+          "counts": {
+            "model_round_count": 14,
+            "model_request_count": 14,
+            "tool_call_count": 6,
+            "sec_request_count": 12,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 8,
+          "runs_with_complete_usage": 8,
+          "reported_usage_sum": {
+            "input_tokens": 50839,
+            "output_tokens": 7824,
+            "total_tokens": 58663
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        },
+        "common": {
+          "runs": 8,
+          "passed": 6,
+          "failed": 2,
+          "pending_review": 0,
+          "pass_rate": 0.75,
+          "elapsed_seconds": {
+            "p50": 3.579102,
+            "p95_nearest_rank": 13.676149
+          },
+          "counts": {
+            "model_round_count": 14,
+            "model_request_count": 14,
+            "tool_call_count": 6,
+            "sec_request_count": 12,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 8,
+          "runs_with_complete_usage": 8,
+          "reported_usage_sum": {
+            "input_tokens": 50839,
+            "output_tokens": 7824,
+            "total_tokens": 58663
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        }
+      },
+      "holdout": {
+        "frozen": {
+          "runs": 8,
+          "passed": 0,
+          "failed": 8,
+          "pending_review": 0,
+          "pass_rate": 0.0,
+          "elapsed_seconds": {
+            "p50": 5.414173,
+            "p95_nearest_rank": 13.756685
+          },
+          "counts": {
+            "model_round_count": 15,
+            "model_request_count": 15,
+            "tool_call_count": 7,
+            "sec_request_count": 12,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 8,
+          "runs_with_complete_usage": 8,
+          "reported_usage_sum": {
+            "input_tokens": 58744,
+            "output_tokens": 9321,
+            "total_tokens": 68065
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        },
+        "common": {
+          "runs": 8,
+          "passed": 7,
+          "failed": 1,
+          "pending_review": 0,
+          "pass_rate": 0.875,
+          "elapsed_seconds": {
+            "p50": 5.414173,
+            "p95_nearest_rank": 13.756685
+          },
+          "counts": {
+            "model_round_count": 15,
+            "model_request_count": 15,
+            "tool_call_count": 7,
+            "sec_request_count": 12,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 8,
+          "runs_with_complete_usage": 8,
+          "reported_usage_sum": {
+            "input_tokens": 58744,
+            "output_tokens": 9321,
+            "total_tokens": 68065
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        }
+      },
+      "overall": {
+        "frozen": {
+          "runs": 16,
+          "passed": 0,
+          "failed": 16,
+          "pending_review": 0,
+          "pass_rate": 0.0,
+          "elapsed_seconds": {
+            "p50": 4.1231,
+            "p95_nearest_rank": 13.756685
+          },
+          "counts": {
+            "model_round_count": 29,
+            "model_request_count": 29,
+            "tool_call_count": 13,
+            "sec_request_count": 24,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 16,
+          "runs_with_complete_usage": 16,
+          "reported_usage_sum": {
+            "input_tokens": 109583,
+            "output_tokens": 17145,
+            "total_tokens": 126728
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        },
+        "common": {
+          "runs": 16,
+          "passed": 13,
+          "failed": 3,
+          "pending_review": 0,
+          "pass_rate": 0.8125,
+          "elapsed_seconds": {
+            "p50": 4.1231,
+            "p95_nearest_rank": 13.756685
+          },
+          "counts": {
+            "model_round_count": 29,
+            "model_request_count": 29,
+            "tool_call_count": 13,
+            "sec_request_count": 24,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 16,
+          "runs_with_complete_usage": 16,
+          "reported_usage_sum": {
+            "input_tokens": 109583,
+            "output_tokens": 17145,
+            "total_tokens": 126728
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        }
+      },
+      "frozen_failures": {
+        "route": 16,
+        "decision": 16,
+        "model_path": 6,
+        "planning_context": 16,
+        "verified": 9,
+        "metrics": 9,
+        "years": 9,
+        "delivery": 9,
+        "unit": 2,
+        "no_tools": 3,
+        "limit_disclosed": 5,
+        "reconcile": 1,
+        "missing": 1
+      },
+      "common_failures": {
+        "tool_sequence": 3,
+        "sec_sequence": 3,
+        "answer": 2
+      }
+    },
+    "pev": {
+      "development": {
+        "frozen": {
+          "runs": 8,
+          "passed": 0,
+          "failed": 8,
+          "pending_review": 0,
+          "pass_rate": 0.0,
+          "elapsed_seconds": {
+            "p50": 0.0019055,
+            "p95_nearest_rank": 1.117893
+          },
+          "counts": {
+            "model_round_count": 1,
+            "model_request_count": 1,
+            "tool_call_count": 1,
+            "sec_request_count": 2,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 1,
+          "runs_with_complete_usage": 1,
+          "reported_usage_sum": {
+            "input_tokens": 36,
+            "output_tokens": 119,
+            "total_tokens": 155
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        },
+        "common": {
+          "runs": 8,
+          "passed": 4,
+          "failed": 4,
+          "pending_review": 0,
+          "pass_rate": 0.5,
+          "elapsed_seconds": {
+            "p50": 0.0019055,
+            "p95_nearest_rank": 1.117893
+          },
+          "counts": {
+            "model_round_count": 1,
+            "model_request_count": 1,
+            "tool_call_count": 1,
+            "sec_request_count": 2,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 1,
+          "runs_with_complete_usage": 1,
+          "reported_usage_sum": {
+            "input_tokens": 36,
+            "output_tokens": 119,
+            "total_tokens": 155
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        }
+      },
+      "holdout": {
+        "frozen": {
+          "runs": 8,
+          "passed": 0,
+          "failed": 8,
+          "pending_review": 0,
+          "pass_rate": 0.0,
+          "elapsed_seconds": {
+            "p50": 0.004808,
+            "p95_nearest_rank": 3.800244
+          },
+          "counts": {
+            "model_round_count": 1,
+            "model_request_count": 1,
+            "tool_call_count": 6,
+            "sec_request_count": 10,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 1,
+          "runs_with_complete_usage": 1,
+          "reported_usage_sum": {
+            "input_tokens": 49,
+            "output_tokens": 735,
+            "total_tokens": 784
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        },
+        "common": {
+          "runs": 8,
+          "passed": 2,
+          "failed": 6,
+          "pending_review": 0,
+          "pass_rate": 0.25,
+          "elapsed_seconds": {
+            "p50": 0.004808,
+            "p95_nearest_rank": 3.800244
+          },
+          "counts": {
+            "model_round_count": 1,
+            "model_request_count": 1,
+            "tool_call_count": 6,
+            "sec_request_count": 10,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 1,
+          "runs_with_complete_usage": 1,
+          "reported_usage_sum": {
+            "input_tokens": 49,
+            "output_tokens": 735,
+            "total_tokens": 784
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        }
+      },
+      "overall": {
+        "frozen": {
+          "runs": 16,
+          "passed": 0,
+          "failed": 16,
+          "pending_review": 0,
+          "pass_rate": 0.0,
+          "elapsed_seconds": {
+            "p50": 0.0025885,
+            "p95_nearest_rank": 3.800244
+          },
+          "counts": {
+            "model_round_count": 2,
+            "model_request_count": 2,
+            "tool_call_count": 7,
+            "sec_request_count": 12,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 2,
+          "runs_with_complete_usage": 2,
+          "reported_usage_sum": {
+            "input_tokens": 85,
+            "output_tokens": 854,
+            "total_tokens": 939
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        },
+        "common": {
+          "runs": 16,
+          "passed": 6,
+          "failed": 10,
+          "pending_review": 0,
+          "pass_rate": 0.375,
+          "elapsed_seconds": {
+            "p50": 0.0025885,
+            "p95_nearest_rank": 3.800244
+          },
+          "counts": {
+            "model_round_count": 2,
+            "model_request_count": 2,
+            "tool_call_count": 7,
+            "sec_request_count": 12,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 2,
+          "runs_with_complete_usage": 2,
+          "reported_usage_sum": {
+            "input_tokens": 85,
+            "output_tokens": 854,
+            "total_tokens": 939
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        }
+      },
+      "frozen_failures": {
+        "route": 16,
+        "decision": 16,
+        "planning_context": 16,
+        "metrics": 9,
+        "years": 9,
+        "delivery": 9,
+        "model_path": 8,
+        "verified": 4,
+        "tools": 4,
+        "sec": 4,
+        "unit": 2,
+        "reconcile": 1,
+        "workbook": 1,
+        "limit_disclosed": 2,
+        "finished": 1,
+        "no_tools": 1
+      },
+      "common_failures": {
+        "tool_sequence": 5,
+        "sec_sequence": 5,
+        "answer": 9,
+        "finished": 1
+      }
+    },
+    "pev-assisted": {
+      "development": {
+        "frozen": {
+          "runs": 8,
+          "passed": 8,
+          "failed": 0,
+          "pending_review": 0,
+          "pass_rate": 1.0,
+          "elapsed_seconds": {
+            "p50": 0.568964,
+            "p95_nearest_rank": 1.5395
+          },
+          "counts": {
+            "model_round_count": 5,
+            "model_request_count": 5,
+            "tool_call_count": 4,
+            "sec_request_count": 8,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 5,
+          "runs_with_complete_usage": 5,
+          "reported_usage_sum": {
+            "input_tokens": 2387,
+            "output_tokens": 372,
+            "total_tokens": 2759
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        },
+        "common": {
+          "runs": 8,
+          "passed": 8,
+          "failed": 0,
+          "pending_review": 0,
+          "pass_rate": 1.0,
+          "elapsed_seconds": {
+            "p50": 0.568964,
+            "p95_nearest_rank": 1.5395
+          },
+          "counts": {
+            "model_round_count": 5,
+            "model_request_count": 5,
+            "tool_call_count": 4,
+            "sec_request_count": 8,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 5,
+          "runs_with_complete_usage": 5,
+          "reported_usage_sum": {
+            "input_tokens": 2387,
+            "output_tokens": 372,
+            "total_tokens": 2759
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        }
+      },
+      "holdout": {
+        "frozen": {
+          "runs": 8,
+          "passed": 7,
+          "failed": 1,
+          "pending_review": 0,
+          "pass_rate": 0.875,
+          "elapsed_seconds": {
+            "p50": 0.26048150000000003,
+            "p95_nearest_rank": 0.729459
+          },
+          "counts": {
+            "model_round_count": 4,
+            "model_request_count": 4,
+            "tool_call_count": 6,
+            "sec_request_count": 10,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 4,
+          "runs_with_complete_usage": 4,
+          "reported_usage_sum": {
+            "input_tokens": 2390,
+            "output_tokens": 185,
+            "total_tokens": 2575
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        },
+        "common": {
+          "runs": 8,
+          "passed": 7,
+          "failed": 1,
+          "pending_review": 0,
+          "pass_rate": 0.875,
+          "elapsed_seconds": {
+            "p50": 0.26048150000000003,
+            "p95_nearest_rank": 0.729459
+          },
+          "counts": {
+            "model_round_count": 4,
+            "model_request_count": 4,
+            "tool_call_count": 6,
+            "sec_request_count": 10,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 4,
+          "runs_with_complete_usage": 4,
+          "reported_usage_sum": {
+            "input_tokens": 2390,
+            "output_tokens": 185,
+            "total_tokens": 2575
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        }
+      },
+      "overall": {
+        "frozen": {
+          "runs": 16,
+          "passed": 15,
+          "failed": 1,
+          "pending_review": 0,
+          "pass_rate": 0.9375,
+          "elapsed_seconds": {
+            "p50": 0.515216,
+            "p95_nearest_rank": 1.5395
+          },
+          "counts": {
+            "model_round_count": 9,
+            "model_request_count": 9,
+            "tool_call_count": 10,
+            "sec_request_count": 18,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 9,
+          "runs_with_complete_usage": 9,
+          "reported_usage_sum": {
+            "input_tokens": 4777,
+            "output_tokens": 557,
+            "total_tokens": 5334
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        },
+        "common": {
+          "runs": 16,
+          "passed": 15,
+          "failed": 1,
+          "pending_review": 0,
+          "pass_rate": 0.9375,
+          "elapsed_seconds": {
+            "p50": 0.515216,
+            "p95_nearest_rank": 1.5395
+          },
+          "counts": {
+            "model_round_count": 9,
+            "model_request_count": 9,
+            "tool_call_count": 10,
+            "sec_request_count": 18,
+            "requests_with_unknown_usage": 0
+          },
+          "runs_with_reported_usage": 9,
+          "runs_with_complete_usage": 9,
+          "reported_usage_sum": {
+            "input_tokens": 4777,
+            "output_tokens": 557,
+            "total_tokens": 5334
+          },
+          "response_models": [
+            "deepseek-flash"
+          ]
+        }
+      },
+      "frozen_failures": {
+        "route": 1,
+        "model_path": 1,
+        "planning_context": 1,
+        "metrics": 1,
+        "reconcile": 1
+      },
+      "common_failures": {
+        "answer": 1
+      }
+    }
+  }
+}

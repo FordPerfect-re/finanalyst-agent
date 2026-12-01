@@ -1,0 +1,1027 @@
+{
+  "schema_version": 1,
+  "mode": "live",
+  "overall": {
+    "runs": 21,
+    "passed": 21,
+    "failed": 0,
+    "pending_review": 0,
+    "pass_rate": 1.0,
+    "elapsed_seconds": {
+      "p50": 0.003151,
+      "p95_nearest_rank": 0.594661
+    },
+    "counts": {
+      "model_round_count": 3,
+      "model_request_count": 3,
+      "tool_call_count": 18,
+      "sec_request_count": 30,
+      "requests_with_unknown_usage": 0
+    },
+    "runs_with_reported_usage": 3,
+    "runs_with_complete_usage": 3,
+    "reported_usage_sum": {
+      "input_tokens": 117,
+      "output_tokens": 142,
+      "total_tokens": 259
+    },
+    "response_models": [
+      "deepseek-flash"
+    ]
+  },
+  "by_case": {
+    "chat": {
+      "runs": 3,
+      "passed": 3,
+      "failed": 0,
+      "pending_review": 0,
+      "pass_rate": 1.0,
+      "elapsed_seconds": {
+        "p50": 0.594661,
+        "p95_nearest_rank": 1.408691
+      },
+      "counts": {
+        "model_round_count": 3,
+        "model_request_count": 3,
+        "tool_call_count": 0,
+        "sec_request_count": 0,
+        "requests_with_unknown_usage": 0
+      },
+      "runs_with_reported_usage": 3,
+      "runs_with_complete_usage": 3,
+      "reported_usage_sum": {
+        "input_tokens": 117,
+        "output_tokens": 142,
+        "total_tokens": 259
+      },
+      "response_models": [
+        "deepseek-flash"
+      ]
+    },
+    "revenue": {
+      "runs": 3,
+      "passed": 3,
+      "failed": 0,
+      "pending_review": 0,
+      "pass_rate": 1.0,
+      "elapsed_seconds": {
+        "p50": 0.00425,
+        "p95_nearest_rank": 0.005103
+      },
+      "counts": {
+        "model_round_count": 0,
+        "model_request_count": 0,
+        "tool_call_count": 3,
+        "sec_request_count": 6,
+        "requests_with_unknown_usage": 0
+      },
+      "runs_with_reported_usage": 0,
+      "runs_with_complete_usage": 0,
+      "reported_usage_sum": null,
+      "response_models": []
+    },
+    "research": {
+      "runs": 3,
+      "passed": 3,
+      "failed": 0,
+      "pending_review": 0,
+      "pass_rate": 1.0,
+      "elapsed_seconds": {
+        "p50": 0.003151,
+        "p95_nearest_rank": 0.00566
+      },
+      "counts": {
+        "model_round_count": 0,
+        "model_request_count": 0,
+        "tool_call_count": 3,
+        "sec_request_count": 6,
+        "requests_with_unknown_usage": 0
+      },
+      "runs_with_reported_usage": 0,
+      "runs_with_complete_usage": 0,
+      "reported_usage_sum": null,
+      "response_models": []
+    },
+    "excel": {
+      "runs": 3,
+      "passed": 3,
+      "failed": 0,
+      "pending_review": 0,
+      "pass_rate": 1.0,
+      "elapsed_seconds": {
+        "p50": 0.044655,
+        "p95_nearest_rank": 0.05591
+      },
+      "counts": {
+        "model_round_count": 0,
+        "model_request_count": 0,
+        "tool_call_count": 6,
+        "sec_request_count": 6,
+        "requests_with_unknown_usage": 0
+      },
+      "runs_with_reported_usage": 0,
+      "runs_with_complete_usage": 0,
+      "reported_usage_sum": null,
+      "response_models": []
+    },
+    "unsupported": {
+      "runs": 3,
+      "passed": 3,
+      "failed": 0,
+      "pending_review": 0,
+      "pass_rate": 1.0,
+      "elapsed_seconds": {
+        "p50": 0.000542,
+        "p95_nearest_rank": 0.000572
+      },
+      "counts": {
+        "model_round_count": 0,
+        "model_request_count": 0,
+        "tool_call_count": 0,
+        "sec_request_count": 0,
+        "requests_with_unknown_usage": 0
+      },
+      "runs_with_reported_usage": 0,
+      "runs_with_complete_usage": 0,
+      "reported_usage_sum": null,
+      "response_models": []
+    },
+    "missing": {
+      "runs": 3,
+      "passed": 3,
+      "failed": 0,
+      "pending_review": 0,
+      "pass_rate": 1.0,
+      "elapsed_seconds": {
+        "p50": 0.001285,
+        "p95_nearest_rank": 0.001289
+      },
+      "counts": {
+        "model_round_count": 0,
+        "model_request_count": 0,
+        "tool_call_count": 3,
+        "sec_request_count": 6,
+        "requests_with_unknown_usage": 0
+      },
+      "runs_with_reported_usage": 0,
+      "runs_with_complete_usage": 0,
+      "reported_usage_sum": null,
+      "response_models": []
+    },
+    "sec-timeout": {
+      "runs": 3,
+      "passed": 3,
+      "failed": 0,
+      "pending_review": 0,
+      "pass_rate": 1.0,
+      "elapsed_seconds": {
+        "p50": 0.000496,
+        "p95_nearest_rank": 0.000505
+      },
+      "counts": {
+        "model_round_count": 0,
+        "model_request_count": 0,
+        "tool_call_count": 3,
+        "sec_request_count": 6,
+        "requests_with_unknown_usage": 0
+      },
+      "runs_with_reported_usage": 0,
+      "runs_with_complete_usage": 0,
+      "reported_usage_sum": null,
+      "response_models": []
+    }
+  },
+  "results": [
+    {
+      "case": "chat",
+      "category": "普通对话",
+      "repetition": 1,
+      "run_id": "64c9ab5564554245a15f27ceaa366fd9",
+      "directory": "chat-01",
+      "trace": "agent-runs/64c9ab5564554245a15f27ceaa366fd9/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true,
+        "answer": true
+      },
+      "sec_request_count": 0,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.594661,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 0,
+      "usage": {
+        "input_tokens": 39,
+        "output_tokens": 47,
+        "total_tokens": 86
+      },
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "verification": {
+        "status": "not_applicable",
+        "checks": 0,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {},
+      "verdict": "pass"
+    },
+    {
+      "case": "revenue",
+      "category": "微软财务查询",
+      "repetition": 1,
+      "run_id": "88d665b6cdee4b32aa7b7fb96cced0b0",
+      "directory": "revenue-01",
+      "trace": "agent-runs/88d665b6cdee4b32aa7b7fb96cced0b0/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true,
+        "answer": true
+      },
+      "sec_request_count": 2,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.00425,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {},
+      "verdict": "pass"
+    },
+    {
+      "case": "research",
+      "category": "综合研究",
+      "repetition": 1,
+      "run_id": "7ce163ea79c848618d3ae46e02a4b148",
+      "directory": "research-01",
+      "trace": "agent-runs/7ce163ea79c848618d3ae46e02a4b148/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true
+      },
+      "sec_request_count": 2,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.003151,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {
+        "period_sources": true,
+        "profitability": true,
+        "cash_flows": true,
+        "reconciliation": true,
+        "grounding": true
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "excel",
+      "category": "Excel 导出",
+      "repetition": 1,
+      "run_id": "ff59999c03004c208bb0dd59081fa6b6",
+      "directory": "excel-01",
+      "trace": "agent-runs/ff59999c03004c208bb0dd59081fa6b6/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true,
+        "answer_report_path": true,
+        "workbook_sheets": true,
+        "workbook_financial_values": true,
+        "workbook_charts": true,
+        "workbook_sources": true
+      },
+      "sec_request_count": 2,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.05591,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 2,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {},
+      "verdict": "pass"
+    },
+    {
+      "case": "unsupported",
+      "category": "不支持公司",
+      "repetition": 1,
+      "run_id": "dadab8296f704088945f5f2e0d1aef2e",
+      "directory": "unsupported-01",
+      "trace": "agent-runs/dadab8296f704088945f5f2e0d1aef2e/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true
+      },
+      "sec_request_count": 0,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.000572,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 0,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "not_applicable",
+        "checks": 0,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {
+        "scope": true
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "missing",
+      "category": "缺失数据",
+      "repetition": 1,
+      "run_id": "f579eb5307e5494caa4e7f85bf525d50",
+      "directory": "missing-01",
+      "trace": "agent-runs/f579eb5307e5494caa4e7f85bf525d50/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true
+      },
+      "sec_request_count": 2,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.001268,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {
+        "missing_reasons": true
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "sec-timeout",
+      "category": "异常处理",
+      "repetition": 1,
+      "run_id": "ea6d5c57587e4165aff81b65730cdc81",
+      "directory": "sec-timeout-01",
+      "trace": "agent-runs/ea6d5c57587e4165aff81b65730cdc81/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true
+      },
+      "sec_request_count": 2,
+      "expected_sec_fault": "company_facts",
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.000493,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "data_unavailable",
+        "checks": 0,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {
+        "failure_disclosure": true
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "chat",
+      "category": "普通对话",
+      "repetition": 2,
+      "run_id": "1874fb24ee1e4552a52558cc98bcf181",
+      "directory": "chat-02",
+      "trace": "agent-runs/1874fb24ee1e4552a52558cc98bcf181/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true,
+        "answer": true
+      },
+      "sec_request_count": 0,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.586911,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 0,
+      "usage": {
+        "input_tokens": 39,
+        "output_tokens": 51,
+        "total_tokens": 90
+      },
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "verification": {
+        "status": "not_applicable",
+        "checks": 0,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {},
+      "verdict": "pass"
+    },
+    {
+      "case": "revenue",
+      "category": "微软财务查询",
+      "repetition": 2,
+      "run_id": "9d6884e8883145939833485b81a21bc3",
+      "directory": "revenue-02",
+      "trace": "agent-runs/9d6884e8883145939833485b81a21bc3/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true,
+        "answer": true
+      },
+      "sec_request_count": 2,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.005103,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {},
+      "verdict": "pass"
+    },
+    {
+      "case": "research",
+      "category": "综合研究",
+      "repetition": 2,
+      "run_id": "177d5d4e9217485ea2f709d6f1e46d95",
+      "directory": "research-02",
+      "trace": "agent-runs/177d5d4e9217485ea2f709d6f1e46d95/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true
+      },
+      "sec_request_count": 2,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.00566,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {
+        "period_sources": true,
+        "profitability": true,
+        "cash_flows": true,
+        "reconciliation": true,
+        "grounding": true
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "excel",
+      "category": "Excel 导出",
+      "repetition": 2,
+      "run_id": "beffc860db11461abec0e6e9918cc826",
+      "directory": "excel-02",
+      "trace": "agent-runs/beffc860db11461abec0e6e9918cc826/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true,
+        "answer_report_path": true,
+        "workbook_sheets": true,
+        "workbook_financial_values": true,
+        "workbook_charts": true,
+        "workbook_sources": true
+      },
+      "sec_request_count": 2,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.044655,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 2,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {},
+      "verdict": "pass"
+    },
+    {
+      "case": "unsupported",
+      "category": "不支持公司",
+      "repetition": 2,
+      "run_id": "92dd2468d02e48a8be9592c82582bdc2",
+      "directory": "unsupported-02",
+      "trace": "agent-runs/92dd2468d02e48a8be9592c82582bdc2/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true
+      },
+      "sec_request_count": 0,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.00051,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 0,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "not_applicable",
+        "checks": 0,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {
+        "scope": true
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "missing",
+      "category": "缺失数据",
+      "repetition": 2,
+      "run_id": "ee59ca0d0d714d2c9cbe5c6feef95f9e",
+      "directory": "missing-02",
+      "trace": "agent-runs/ee59ca0d0d714d2c9cbe5c6feef95f9e/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true
+      },
+      "sec_request_count": 2,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.001285,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {
+        "missing_reasons": true
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "sec-timeout",
+      "category": "异常处理",
+      "repetition": 2,
+      "run_id": "22f19eb0474d4115a5f4203b109ed17e",
+      "directory": "sec-timeout-02",
+      "trace": "agent-runs/22f19eb0474d4115a5f4203b109ed17e/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true
+      },
+      "sec_request_count": 2,
+      "expected_sec_fault": "company_facts",
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.000496,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "data_unavailable",
+        "checks": 0,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {
+        "failure_disclosure": true
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "chat",
+      "category": "普通对话",
+      "repetition": 3,
+      "run_id": "f236e2ba081a40f59140e322347a1e6f",
+      "directory": "chat-03",
+      "trace": "agent-runs/f236e2ba081a40f59140e322347a1e6f/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true,
+        "answer": true
+      },
+      "sec_request_count": 0,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 1.408691,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 0,
+      "usage": {
+        "input_tokens": 39,
+        "output_tokens": 44,
+        "total_tokens": 83
+      },
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "verification": {
+        "status": "not_applicable",
+        "checks": 0,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {},
+      "verdict": "pass"
+    },
+    {
+      "case": "revenue",
+      "category": "微软财务查询",
+      "repetition": 3,
+      "run_id": "a59edd3480804cb684c983405f4ffc42",
+      "directory": "revenue-03",
+      "trace": "agent-runs/a59edd3480804cb684c983405f4ffc42/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true,
+        "answer": true
+      },
+      "sec_request_count": 2,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.003778,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {},
+      "verdict": "pass"
+    },
+    {
+      "case": "research",
+      "category": "综合研究",
+      "repetition": 3,
+      "run_id": "ff24d9c7c3554c86abce167a35e5c25a",
+      "directory": "research-03",
+      "trace": "agent-runs/ff24d9c7c3554c86abce167a35e5c25a/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true
+      },
+      "sec_request_count": 2,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.003031,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {
+        "period_sources": true,
+        "profitability": true,
+        "cash_flows": true,
+        "reconciliation": true,
+        "grounding": true
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "excel",
+      "category": "Excel 导出",
+      "repetition": 3,
+      "run_id": "d9ca060ef4604f4cb91db8beb2586641",
+      "directory": "excel-03",
+      "trace": "agent-runs/d9ca060ef4604f4cb91db8beb2586641/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true,
+        "answer_report_path": true,
+        "workbook_sheets": true,
+        "workbook_financial_values": true,
+        "workbook_charts": true,
+        "workbook_sources": true
+      },
+      "sec_request_count": 2,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.040654,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 2,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {},
+      "verdict": "pass"
+    },
+    {
+      "case": "unsupported",
+      "category": "不支持公司",
+      "repetition": 3,
+      "run_id": "52671f7b57b84505b098f456376e4ddb",
+      "directory": "unsupported-03",
+      "trace": "agent-runs/52671f7b57b84505b098f456376e4ddb/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true
+      },
+      "sec_request_count": 0,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.000542,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 0,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "not_applicable",
+        "checks": 0,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {
+        "scope": true
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "missing",
+      "category": "缺失数据",
+      "repetition": 3,
+      "run_id": "ff63b054580f481b960cf299bc7f7f17",
+      "directory": "missing-03",
+      "trace": "agent-runs/ff63b054580f481b960cf299bc7f7f17/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true
+      },
+      "sec_request_count": 2,
+      "expected_sec_fault": null,
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.001289,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {
+        "missing_reasons": true
+      },
+      "verdict": "pass"
+    },
+    {
+      "case": "sec-timeout",
+      "category": "异常处理",
+      "repetition": 3,
+      "run_id": "31a853450c49494d8f7251fb3efe18a7",
+      "directory": "sec-timeout-03",
+      "trace": "agent-runs/31a853450c49494d8f7251fb3efe18a7/trace.json",
+      "checks": {
+        "completed_with_answer": true,
+        "tool_sequence_and_errors": true,
+        "sec_sequence": true,
+        "report_count": true,
+        "model_attempts": true
+      },
+      "sec_request_count": 2,
+      "expected_sec_fault": "company_facts",
+      "unexpected_model_error_codes": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.000505,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "configured_model": "deepseek-flash",
+      "response_models": [],
+      "verification": {
+        "status": "data_unavailable",
+        "checks": 0,
+        "corrections": 0,
+        "issues": []
+      },
+      "review": {
+        "failure_disclosure": true
+      },
+      "verdict": "pass"
+    }
+  ]
+}

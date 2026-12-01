@@ -1,0 +1,149 @@
+{
+  "case": "sec",
+  "sec_transport": "direct",
+  "prompt": "比较微软与 Alphabet FY2024–FY2025 的营收和自由现金流。",
+  "started_at": "2026-12-01T15:18:03.288585+00:00",
+  "task_status": "completed",
+  "termination": "completed",
+  "planning": {
+    "route": "fast",
+    "input_bytes": 0,
+    "decision": "execute",
+    "plan": {
+      "task_type": "research",
+      "company": "PEERS",
+      "fiscal_years": [
+        2024,
+        2025
+      ],
+      "metrics": [
+        "revenue",
+        "free_cash_flow"
+      ],
+      "delivery": "answer",
+      "response_format": "markdown",
+      "money_unit": "USD",
+      "reconcile": false
+    },
+    "companies": [
+      "MSFT",
+      "GOOGL"
+    ],
+    "data_mode": "sec"
+  },
+  "coverage": {
+    "status": "complete",
+    "requested": {
+      "fiscal_years": [
+        2024,
+        2025
+      ],
+      "recent_count": null,
+      "metrics": [
+        "revenue",
+        "free_cash_flow"
+      ],
+      "delivery": "answer",
+      "reconcile": false,
+      "unsupported_delivery": false,
+      "conflicting": false,
+      "unresolved_addition": false
+    },
+    "delivered_years": [
+      2024,
+      2025
+    ],
+    "delivered_metrics": [
+      "revenue",
+      "free_cash_flow"
+    ],
+    "unavailable": [],
+    "unmet": [],
+    "companies": [
+      {
+        "ticker": "MSFT",
+        "status": "complete",
+        "fiscal_periods": [
+          [
+            2024,
+            "2023-07-01",
+            "2024-06-30"
+          ],
+          [
+            2025,
+            "2024-07-01",
+            "2025-06-30"
+          ]
+        ],
+        "delivered_metrics": [
+          "revenue",
+          "free_cash_flow"
+        ],
+        "unavailable": [],
+        "unmet": []
+      },
+      {
+        "ticker": "GOOGL",
+        "status": "complete",
+        "fiscal_periods": [
+          [
+            2024,
+            "2024-01-01",
+            "2024-12-31"
+          ],
+          [
+            2025,
+            "2025-01-01",
+            "2025-12-31"
+          ]
+        ],
+        "delivered_metrics": [
+          "revenue",
+          "free_cash_flow"
+        ],
+        "unavailable": [],
+        "unmet": []
+      }
+    ]
+  },
+  "verification": {
+    "status": "verified",
+    "checks": 2,
+    "corrections": 0,
+    "issues": []
+  },
+  "sec_attempts": [
+    "https://data.sec.gov/submissions/CIK0000789019.json",
+    "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+    "https://data.sec.gov/submissions/CIK0001652044.json",
+    "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json"
+  ],
+  "reports": [
+    "html",
+    "excel",
+    "json"
+  ],
+  "model_request_count": 0,
+  "model_attempts": [],
+  "usage": null,
+  "tools": [
+    {
+      "round_number": 0,
+      "tool_name": "analyze_msft",
+      "call_id": "plan-analyze_msft",
+      "status": "succeeded",
+      "error_code": null,
+      "elapsed_seconds": 20.000007,
+      "report_relative_path": null
+    },
+    {
+      "round_number": 0,
+      "tool_name": "analyze_googl",
+      "call_id": "plan-analyze_googl",
+      "status": "succeeded",
+      "error_code": null,
+      "elapsed_seconds": 14.108075,
+      "report_relative_path": null
+    }
+  ]
+}

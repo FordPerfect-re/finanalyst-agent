@@ -1,0 +1,39 @@
+{
+  "case": "excel",
+  "category": "Excel 导出",
+  "repetition": 1,
+  "run_id": "fe58ff3084d0440f845fe696f5f1acec",
+  "directory": "excel-01",
+  "trace": "agent-runs/fe58ff3084d0440f845fe696f5f1acec/trace.json",
+  "checks": {
+    "completed_with_answer": true,
+    "tool_sequence_and_errors": true,
+    "sec_sequence": true,
+    "report_count": true,
+    "model_attempts": true,
+    "answer_report_path": true,
+    "workbook_sheets": true,
+    "workbook_financial_values": true,
+    "workbook_charts": true,
+    "workbook_sources": true
+  },
+  "sec_request_count": 2,
+  "expected_sec_fault": null,
+  "unexpected_model_error_codes": [],
+  "status": "completed",
+  "termination": "completed",
+  "elapsed_seconds": 0.066349,
+  "model_round_count": 0,
+  "model_request_count": 0,
+  "tool_call_count": 2,
+  "usage": null,
+  "requests_with_unknown_usage": 0,
+  "configured_model": "deepseek-flash",
+  "response_models": [],
+  "verification": {
+    "status": "verified",
+    "checks": 1,
+    "corrections": 0,
+    "issues": []
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "prompt": "苹果 AAPL FY2026 的营业收入、毛利率和自由现金流，单位百万美元。",
+  "status": "completed",
+  "harness": "pev-assisted",
+  "sec_transport": "captured_live_responses",
+  "sec_sources": [
+    {
+      "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+      "capture_file": "AAPL-submissions.json",
+      "sha256": "a599a55f39ee0b4162c5635a9910e3a8926f6d5da1e11f509345a43911b741c3"
+    },
+    {
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+      "capture_file": "AAPL-facts.json",
+      "sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "requested": {
+      "fiscal_years": [
+        2026
+      ],
+      "recent_count": null,
+      "metrics": [
+        "revenue",
+        "gross_profit_margin",
+        "free_cash_flow"
+      ],
+      "delivery": "answer",
+      "reconcile": false,
+      "unsupported_delivery": false,
+      "conflicting": false,
+      "unresolved_addition": false
+    },
+    "delivered_years": [
+      2026
+    ],
+    "delivered_metrics": [
+      "revenue",
+      "gross_profit_margin",
+      "free_cash_flow"
+    ],
+    "unavailable": [],
+    "unmet": [],
+    "companies": [
+      {
+        "ticker": "AAPL",
+        "status": "complete",
+        "fiscal_periods": [
+          [
+            2026,
+            "2025-09-28",
+            "2026-09-26"
+          ]
+        ],
+        "delivered_metrics": [
+          "revenue",
+          "gross_profit_margin",
+          "free_cash_flow"
+        ],
+        "unavailable": [],
+        "unmet": []
+      }
+    ]
+  },
+  "model_request_count": 0,
+  "trace": "runs/e9fa3943216541d48a8ad016d888be5d/trace.json"
+}

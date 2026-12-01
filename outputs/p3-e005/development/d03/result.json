@@ -1,0 +1,38 @@
+{
+  "case": "d03",
+  "verdict": "fail",
+  "checks": {
+    "route": true,
+    "decision": false,
+    "finished": false,
+    "model_path": true,
+    "planning_context": true,
+    "verified": false,
+    "metrics": false,
+    "years": false,
+    "delivery": false,
+    "tools": false,
+    "sec": false
+  },
+  "trace": "d03/runs/8b2d3487e03847f38069e0b7398e0ffc/trace.json",
+  "sec_request_count": 0,
+  "planning": {
+    "route": "assisted",
+    "input_bytes": 2061
+  },
+  "status": "failed",
+  "termination": "verification_failed",
+  "elapsed_seconds": 2.271897,
+  "model_round_count": 1,
+  "model_request_count": 1,
+  "tool_call_count": 0,
+  "usage": {
+    "input_tokens": 510,
+    "output_tokens": 43,
+    "total_tokens": 553
+  },
+  "requests_with_unknown_usage": 0,
+  "response_models": [
+    "deepseek-flash"
+  ]
+}

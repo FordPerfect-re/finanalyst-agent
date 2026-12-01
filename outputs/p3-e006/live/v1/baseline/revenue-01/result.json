@@ -1,0 +1,35 @@
+{
+  "case": "revenue",
+  "category": "微软财务查询",
+  "repetition": 1,
+  "run_id": "36f855e960c545ea8554066b1f799106",
+  "directory": "revenue-01",
+  "trace": "agent-runs/36f855e960c545ea8554066b1f799106/trace.json",
+  "checks": {
+    "completed_with_answer": true,
+    "tool_sequence_and_errors": true,
+    "sec_sequence": true,
+    "report_count": true,
+    "model_attempts": true,
+    "answer": true
+  },
+  "sec_request_count": 2,
+  "expected_sec_fault": null,
+  "unexpected_model_error_codes": [],
+  "status": "completed",
+  "termination": "completed",
+  "elapsed_seconds": 1.538327,
+  "model_round_count": 2,
+  "model_request_count": 2,
+  "tool_call_count": 1,
+  "usage": {
+    "input_tokens": 8403,
+    "output_tokens": 198,
+    "total_tokens": 8601
+  },
+  "requests_with_unknown_usage": 0,
+  "configured_model": "deepseek-flash",
+  "response_models": [
+    "deepseek-flash"
+  ]
+}

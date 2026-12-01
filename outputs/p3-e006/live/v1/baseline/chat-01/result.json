@@ -1,0 +1,35 @@
+{
+  "case": "chat",
+  "category": "普通对话",
+  "repetition": 1,
+  "run_id": "58a2b75d3ca646b0927a8682e025029b",
+  "directory": "chat-01",
+  "trace": "agent-runs/58a2b75d3ca646b0927a8682e025029b/trace.json",
+  "checks": {
+    "completed_with_answer": true,
+    "tool_sequence_and_errors": true,
+    "sec_sequence": true,
+    "report_count": true,
+    "model_attempts": true,
+    "answer": true
+  },
+  "sec_request_count": 0,
+  "expected_sec_fault": null,
+  "unexpected_model_error_codes": [],
+  "status": "completed",
+  "termination": "completed",
+  "elapsed_seconds": 0.430927,
+  "model_round_count": 1,
+  "model_request_count": 1,
+  "tool_call_count": 0,
+  "usage": {
+    "input_tokens": 562,
+    "output_tokens": 6,
+    "total_tokens": 568
+  },
+  "requests_with_unknown_usage": 0,
+  "configured_model": "deepseek-flash",
+  "response_models": [
+    "deepseek-flash"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "case": "assisted",
+  "sec_transport": "recorded_fixture",
+  "prompt": "请对照微软 FY2024–FY2026 的营业收入、营业利润率和自由现金流，用十亿美元汇总金额。",
+  "started_at": "2026-12-01T15:02:44.632064+00:00",
+  "task_status": "completed",
+  "termination": "completed",
+  "planning": {
+    "route": "assisted",
+    "input_bytes": 3254,
+    "decision": "execute",
+    "plan": {
+      "task_type": "research",
+      "company": "MSFT",
+      "fiscal_years": [
+        2024,
+        2025,
+        2026
+      ],
+      "metrics": [
+        "revenue",
+        "operating_margin",
+        "free_cash_flow"
+      ],
+      "delivery": "answer",
+      "response_format": "markdown",
+      "money_unit": "USD_billion",
+      "reconcile": false
+    }
+  },
+  "coverage": {
+    "status": "complete",
+    "requested": {
+      "fiscal_years": [
+        2024,
+        2025,
+        2026
+      ],
+      "recent_count": null,
+      "metrics": [
+        "revenue",
+        "operating_margin",
+        "free_cash_flow"
+      ],
+      "delivery": "answer",
+      "reconcile": false,
+      "unsupported_delivery": false,
+      "conflicting": false,
+      "unresolved_addition": false
+    },
+    "delivered_years": [
+      2024,
+      2025,
+      2026
+    ],
+    "delivered_metrics": [
+      "revenue",
+      "operating_margin",
+      "free_cash_flow"
+    ],
+    "unavailable": [],
+    "unmet": [],
+    "companies": []
+  },
+  "verification": {
+    "status": "verified",
+    "checks": 1,
+    "corrections": 0,
+    "issues": []
+  },
+  "sec_attempts": [
+    "https://data.sec.gov/submissions/CIK0000789019.json",
+    "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json"
+  ],
+  "reports": [],
+  "model_request_count": 1,
+  "model_attempts": [
+    {
+      "round_number": 1,
+      "attempt_number": 1,
+      "model": "deepseek-flash",
+      "error_code": null,
+      "http_status": null,
+      "usage": {
+        "input_tokens": 760,
+        "output_tokens": 60,
+        "total_tokens": 820
+      },
+      "request_attempted": true
+    }
+  ],
+  "usage": {
+    "input_tokens": 760,
+    "output_tokens": 60,
+    "total_tokens": 820
+  },
+  "tools": [
+    {
+      "round_number": 0,
+      "tool_name": "analyze_msft",
+      "call_id": "plan-analysis",
+      "status": "succeeded",
+      "error_code": null,
+      "elapsed_seconds": 0.001313,
+      "report_relative_path": null
+    }
+  ]
+}

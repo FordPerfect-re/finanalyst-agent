@@ -1,0 +1,94 @@
+{
+  "baseline": {
+    "runs": 24,
+    "passed": 24,
+    "failed": 0,
+    "pending_review": 0,
+    "pass_rate": 1.0,
+    "elapsed_seconds": {
+      "p50": 0.0004455,
+      "p95_nearest_rank": 0.505162
+    },
+    "counts": {
+      "model_round_count": 42,
+      "model_request_count": 45,
+      "tool_call_count": 18,
+      "sec_request_count": 30,
+      "requests_with_unknown_usage": 45
+    },
+    "runs_with_reported_usage": 0,
+    "runs_with_complete_usage": 0,
+    "reported_usage_sum": null,
+    "response_models": [],
+    "identical_answers_with_archived_review": 12
+  },
+  "langgraph": {
+    "runs": 24,
+    "passed": 24,
+    "failed": 0,
+    "pending_review": 0,
+    "pass_rate": 1.0,
+    "elapsed_seconds": {
+      "p50": 0.0010275,
+      "p95_nearest_rank": 0.505589
+    },
+    "counts": {
+      "model_round_count": 42,
+      "model_request_count": 45,
+      "tool_call_count": 18,
+      "sec_request_count": 30,
+      "requests_with_unknown_usage": 45
+    },
+    "runs_with_reported_usage": 0,
+    "runs_with_complete_usage": 0,
+    "reported_usage_sum": null,
+    "response_models": [],
+    "identical_answers_with_archived_review": 12
+  },
+  "pev": {
+    "runs": 24,
+    "passed": 24,
+    "failed": 0,
+    "pending_review": 0,
+    "pass_rate": 1.0,
+    "elapsed_seconds": {
+      "p50": 0.0013955,
+      "p95_nearest_rank": 0.505744
+    },
+    "counts": {
+      "model_round_count": 6,
+      "model_request_count": 9,
+      "tool_call_count": 18,
+      "sec_request_count": 30,
+      "requests_with_unknown_usage": 9
+    },
+    "runs_with_reported_usage": 0,
+    "runs_with_complete_usage": 0,
+    "reported_usage_sum": null,
+    "response_models": [],
+    "identical_answers_with_archived_review": 12
+  },
+  "pev-assisted": {
+    "runs": 24,
+    "passed": 24,
+    "failed": 0,
+    "pending_review": 0,
+    "pass_rate": 1.0,
+    "elapsed_seconds": {
+      "p50": 0.001392,
+      "p95_nearest_rank": 0.505822
+    },
+    "counts": {
+      "model_round_count": 6,
+      "model_request_count": 9,
+      "tool_call_count": 18,
+      "sec_request_count": 30,
+      "requests_with_unknown_usage": 9
+    },
+    "runs_with_reported_usage": 0,
+    "runs_with_complete_usage": 0,
+    "reported_usage_sum": null,
+    "response_models": [],
+    "identical_answers_with_archived_review": 12
+  }
+}

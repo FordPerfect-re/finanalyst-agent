@@ -1,0 +1,35 @@
+{
+  "case": "d05",
+  "verdict": "pass",
+  "checks": {
+    "route": true,
+    "decision": true,
+    "finished": true,
+    "model_path": true,
+    "planning_context": true,
+    "no_tools": true,
+    "limit_disclosed": true
+  },
+  "trace": "d05/runs/3d608ad2a1fb4ee69eca4c62b17c34ba/trace.json",
+  "sec_request_count": 0,
+  "planning": {
+    "route": "assisted",
+    "input_bytes": 1988,
+    "decision": "clarify"
+  },
+  "status": "completed",
+  "termination": "completed",
+  "elapsed_seconds": 0.91881,
+  "model_round_count": 1,
+  "model_request_count": 1,
+  "tool_call_count": 0,
+  "usage": {
+    "input_tokens": 493,
+    "output_tokens": 37,
+    "total_tokens": 530
+  },
+  "requests_with_unknown_usage": 0,
+  "response_models": [
+    "deepseek-flash"
+  ]
+}

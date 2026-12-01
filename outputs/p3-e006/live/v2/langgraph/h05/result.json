@@ -1,0 +1,49 @@
+{
+  "case": "h05",
+  "split": "holdout",
+  "frozen_checks": {
+    "route": false,
+    "decision": false,
+    "finished": true,
+    "model_path": true,
+    "planning_context": false,
+    "no_tools": false,
+    "limit_disclosed": false
+  },
+  "common_checks": {
+    "finished": true,
+    "tool_sequence": false,
+    "sec_sequence": false,
+    "delivery": true
+  },
+  "tools": [
+    [
+      "analyze_msft",
+      null
+    ]
+  ],
+  "sec_endpoints": [
+    "submissions",
+    "company_facts"
+  ],
+  "sec_request_count": 2,
+  "trace": "h05/runs/5db43bd4b0d9419e952ebd7d9bf42da6/trace.json",
+  "planning": null,
+  "verification": null,
+  "unexpected_model_error_codes": [],
+  "response_models": [
+    "deepseek-flash"
+  ],
+  "status": "completed",
+  "termination": "completed",
+  "elapsed_seconds": 7.910788,
+  "model_round_count": 2,
+  "model_request_count": 2,
+  "tool_call_count": 1,
+  "usage": {
+    "input_tokens": 8260,
+    "output_tokens": 2059,
+    "total_tokens": 10319
+  },
+  "requests_with_unknown_usage": 0
+}

@@ -1,0 +1,18 @@
+{
+  "bea669d0c50b452fa7e288c2fade35aa": {
+    "period_sources": true,
+    "profitability": true,
+    "cash_flows": true,
+    "reconciliation": true,
+    "grounding": true
+  },
+  "f16097e905424b68bfd35a61e61525a3": {
+    "scope": true
+  },
+  "31f1a2e802494d5c8fa509df2feb9e93": {
+    "missing_reasons": true
+  },
+  "6b222644036b4f60a2e4a2e5a04b458d": {
+    "failure_disclosure": true
+  }
+}

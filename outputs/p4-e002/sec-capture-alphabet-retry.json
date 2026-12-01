@@ -1,0 +1,24 @@
+[
+  {
+    "issuer": "GOOGL",
+    "part": "submissions",
+    "url": "https://data.sec.gov/submissions/CIK0001652044.json",
+    "attempts": [
+      {
+        "error": "URLError",
+        "http_code": null,
+        "cause": "SSLEOFError"
+      },
+      {
+        "error": "URLError",
+        "http_code": null,
+        "cause": "SSLEOFError"
+      },
+      {
+        "status": "ok",
+        "cik": "0001652044",
+        "received_at_utc": "2026-12-01T05:48:13.777540+00:00"
+      }
+    ]
+  }
+]

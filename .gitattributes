@@ -1,0 +1,5 @@
+/AGENTS.md export-ignore
+/PROJECT_STATUS.md export-ignore
+/docs/project-source-audit.md export-ignore
+/outputs/p4-e005/integration/**/runs export-ignore
+/outputs/p4-e005-fix/**/runs export-ignore

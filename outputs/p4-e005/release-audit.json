@@ -1,0 +1,13 @@
+{
+  "candidate_ref": "9508d2c",
+  "historical_blob_objects_checked": 1159,
+  "historical_commits_checked": 15,
+  "history_findings": {
+    "internal_project_link": 2,
+    "local_user_path": 1
+  },
+  "archive_files_checked": 1568,
+  "archive_findings": {},
+  "historical_dotenv_files": 0,
+  "method": "Reachable Git blobs and source export. Exact configured-value matching and targeted credential/privacy patterns. XLSX XML and relationships inspected. Reports contain counts only."
+}

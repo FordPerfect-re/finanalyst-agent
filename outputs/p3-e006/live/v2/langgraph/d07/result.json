@@ -1,0 +1,41 @@
+{
+  "case": "d07",
+  "split": "development",
+  "frozen_checks": {
+    "route": false,
+    "decision": false,
+    "finished": true,
+    "model_path": false,
+    "planning_context": false,
+    "no_tools": true,
+    "limit_disclosed": true
+  },
+  "common_checks": {
+    "finished": true,
+    "tool_sequence": true,
+    "sec_sequence": true,
+    "delivery": true
+  },
+  "tools": [],
+  "sec_endpoints": [],
+  "sec_request_count": 0,
+  "trace": "d07/runs/f3e4d6275126418480b6ccfc38127f6e/trace.json",
+  "planning": null,
+  "verification": null,
+  "unexpected_model_error_codes": [],
+  "response_models": [
+    "deepseek-flash"
+  ],
+  "status": "completed",
+  "termination": "completed",
+  "elapsed_seconds": 1.28435,
+  "model_round_count": 1,
+  "model_request_count": 1,
+  "tool_call_count": 0,
+  "usage": {
+    "input_tokens": 567,
+    "output_tokens": 187,
+    "total_tokens": 754
+  },
+  "requests_with_unknown_usage": 0
+}

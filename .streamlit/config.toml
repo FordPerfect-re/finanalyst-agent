@@ -1,0 +1,17 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[runner]
+fastReruns = false
+
+[theme]
+base = "light"
+primaryColor = "#125c56"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f1f5f4"
+textColor = "#14242e"
+font = "sans-serif"
+showWidgetBorder = true

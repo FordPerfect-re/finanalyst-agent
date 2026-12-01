@@ -1,0 +1,1933 @@
+{
+  "schema_version": 1,
+  "currency": "USD",
+  "fiscal_years": [
+    2024,
+    2025
+  ],
+  "coverage": {
+    "status": "complete",
+    "requested": {
+      "fiscal_years": [
+        2024,
+        2025
+      ],
+      "recent_count": null,
+      "metrics": [
+        "revenue",
+        "operating_margin",
+        "free_cash_flow"
+      ],
+      "delivery": "answer",
+      "reconcile": false,
+      "unsupported_delivery": false,
+      "conflicting": false,
+      "unresolved_addition": false
+    },
+    "delivered_years": [
+      2024,
+      2025
+    ],
+    "delivered_metrics": [
+      "revenue",
+      "operating_margin",
+      "free_cash_flow"
+    ],
+    "unavailable": [],
+    "unmet": [],
+    "companies": [
+      {
+        "ticker": "MSFT",
+        "status": "complete",
+        "fiscal_periods": [
+          [
+            2024,
+            "2023-07-01",
+            "2024-06-30"
+          ],
+          [
+            2025,
+            "2024-07-01",
+            "2025-06-30"
+          ]
+        ],
+        "delivered_metrics": [
+          "revenue",
+          "operating_margin",
+          "free_cash_flow"
+        ],
+        "unavailable": [],
+        "unmet": []
+      },
+      {
+        "ticker": "GOOGL",
+        "status": "complete",
+        "fiscal_periods": [
+          [
+            2024,
+            "2024-01-01",
+            "2024-12-31"
+          ],
+          [
+            2025,
+            "2025-01-01",
+            "2025-12-31"
+          ]
+        ],
+        "delivered_metrics": [
+          "revenue",
+          "operating_margin",
+          "free_cash_flow"
+        ],
+        "unavailable": [],
+        "unmet": []
+      }
+    ]
+  },
+  "metrics": {
+    "revenue": {
+      "label": "营业收入",
+      "unit": "USD"
+    },
+    "revenue_growth": {
+      "label": "营业收入同比",
+      "unit": "fraction"
+    },
+    "net_income": {
+      "label": "净利润",
+      "unit": "USD"
+    },
+    "net_income_growth": {
+      "label": "净利润同比",
+      "unit": "fraction"
+    },
+    "gross_profit_margin": {
+      "label": "毛利率",
+      "unit": "fraction"
+    },
+    "operating_margin": {
+      "label": "营业利润率",
+      "unit": "fraction"
+    },
+    "net_profit_margin": {
+      "label": "净利率",
+      "unit": "fraction"
+    },
+    "operating_cash_flow": {
+      "label": "经营现金流",
+      "unit": "USD"
+    },
+    "capital_expenditures": {
+      "label": "现金资本支出",
+      "unit": "USD"
+    },
+    "free_cash_flow": {
+      "label": "自由现金流",
+      "unit": "USD"
+    },
+    "operating_cash_flow_to_net_income": {
+      "label": "经营现金流/净利润",
+      "unit": "multiple"
+    },
+    "capex_intensity": {
+      "label": "资本支出强度",
+      "unit": "fraction"
+    },
+    "roe": {
+      "label": "ROE",
+      "unit": "fraction"
+    },
+    "roa": {
+      "label": "ROA",
+      "unit": "fraction"
+    },
+    "current_ratio": {
+      "label": "流动比率",
+      "unit": "multiple"
+    },
+    "debt_ratio": {
+      "label": "资产负债率",
+      "unit": "fraction"
+    },
+    "asset_turnover": {
+      "label": "资产周转率",
+      "unit": "multiple"
+    },
+    "assets": {
+      "label": "资产总额",
+      "unit": "USD"
+    },
+    "liabilities": {
+      "label": "负债总额",
+      "unit": "USD"
+    },
+    "stockholders_equity": {
+      "label": "股东权益",
+      "unit": "USD"
+    },
+    "operating_income": {
+      "label": "营业利润",
+      "unit": "USD"
+    },
+    "gross_profit": {
+      "label": "毛利润",
+      "unit": "USD"
+    }
+  },
+  "companies": [
+    {
+      "ticker": "MSFT",
+      "name": "微软（MSFT）",
+      "cik": "0000789019",
+      "coverage": {
+        "ticker": "MSFT",
+        "status": "complete",
+        "fiscal_periods": [
+          [
+            2024,
+            "2023-07-01",
+            "2024-06-30"
+          ],
+          [
+            2025,
+            "2024-07-01",
+            "2025-06-30"
+          ]
+        ],
+        "delivered_metrics": [
+          "revenue",
+          "operating_margin",
+          "free_cash_flow"
+        ],
+        "unavailable": [],
+        "unmet": []
+      },
+      "periods": [
+        {
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "metrics": {
+            "revenue": {
+              "value": 245122000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "revenue_growth": {
+              "value": null,
+              "missing_reason": "missing_prior_year",
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "net_income": {
+              "value": 88136000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "net_income_growth": {
+              "value": null,
+              "missing_reason": "missing_prior_year",
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "gross_profit_margin": {
+              "value": "0.6976444382797137751813382724",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "operating_margin": {
+              "value": "0.4464429957327371676144940071",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "net_profit_margin": {
+              "value": "0.3595597294408498625174402950",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "operating_cash_flow": {
+              "value": 118548000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "capital_expenditures": {
+              "value": 44477000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "free_cash_flow": {
+              "value": 74071000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "operating_cash_flow_to_net_income": {
+              "value": "1.345057638195516020695289099",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "capex_intensity": {
+              "value": "0.1814484216023041587454410457",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "roe": {
+              "value": null,
+              "missing_reason": "missing_opening_balance",
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "roa": {
+              "value": null,
+              "missing_reason": "missing_opening_balance",
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "current_ratio": {
+              "value": "1.274954903181520680682598215",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "debt_ratio": {
+              "value": "0.4757977440775690551640786234",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "asset_turnover": {
+              "value": null,
+              "missing_reason": "missing_opening_balance",
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "assets": {
+              "value": 512163000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "liabilities": {
+              "value": 243686000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "stockholders_equity": {
+              "value": 268477000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "operating_income": {
+              "value": 109433000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            },
+            "gross_profit": {
+              "value": 171008000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843"
+              ]
+            }
+          }
+        },
+        {
+          "fiscal_year": 2025,
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "metrics": {
+            "revenue": {
+              "value": 281724000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            },
+            "revenue_growth": {
+              "value": "0.1493215623240671991906071262",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843",
+                "0000950170-25-100235"
+              ]
+            },
+            "net_income": {
+              "value": 101832000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            },
+            "net_income_growth": {
+              "value": "0.1553962058636652446219478987",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843",
+                "0000950170-25-100235"
+              ]
+            },
+            "gross_profit_margin": {
+              "value": "0.6882374238616518294501000980",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            },
+            "operating_margin": {
+              "value": "0.4562195624085984864619272763",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            },
+            "net_profit_margin": {
+              "value": "0.3614601524896707415768624611",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            },
+            "operating_cash_flow": {
+              "value": 136162000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            },
+            "capital_expenditures": {
+              "value": 64551000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            },
+            "free_cash_flow": {
+              "value": 71611000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            },
+            "operating_cash_flow_to_net_income": {
+              "value": "1.337123890329169612695419907",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            },
+            "capex_intensity": {
+              "value": "0.2291285087532478596072752055",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            },
+            "roe": {
+              "value": "0.3328082411153743079567812065",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843",
+                "0000950170-25-100235"
+              ]
+            },
+            "roa": {
+              "value": "0.1800478444366255704290970556",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843",
+                "0000950170-25-100235"
+              ]
+            },
+            "current_ratio": {
+              "value": "1.353446444504241668909062584",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            },
+            "debt_ratio": {
+              "value": "0.4451093128789359663846540324",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            },
+            "asset_turnover": {
+              "value": "0.4981125670326017578321837820",
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-24-087843",
+                "0000950170-25-100235"
+              ]
+            },
+            "assets": {
+              "value": 619003000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            },
+            "liabilities": {
+              "value": 275524000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            },
+            "stockholders_equity": {
+              "value": 343479000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            },
+            "operating_income": {
+              "value": 128528000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            },
+            "gross_profit": {
+              "value": 193893000000,
+              "missing_reason": null,
+              "accessions": [
+                "0000950170-25-100235"
+              ]
+            }
+          }
+        }
+      ],
+      "filings": [
+        {
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "accession": "0000950170-24-087843",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm",
+          "context_only": false
+        },
+        {
+          "fiscal_year": 2025,
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "accession": "0000950170-25-100235",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm",
+          "context_only": false
+        }
+      ],
+      "facts": [
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2025,
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "metric": "revenue",
+          "value": 281724000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "accession": "0000950170-25-100235",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2025,
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "metric": "cost_of_revenue",
+          "value": 87831000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:CostOfGoodsAndServicesSold",
+          "accession": "0000950170-25-100235",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2025,
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "metric": "gross_profit",
+          "value": 193893000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:GrossProfit",
+          "accession": "0000950170-25-100235",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2025,
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "metric": "operating_income",
+          "value": 128528000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:OperatingIncomeLoss",
+          "accession": "0000950170-25-100235",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2025,
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "metric": "net_income",
+          "value": 101832000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetIncomeLoss",
+          "accession": "0000950170-25-100235",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "metric": "revenue",
+          "value": 245122000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "accession": "0000950170-24-087843",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "metric": "cost_of_revenue",
+          "value": 74114000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:CostOfGoodsAndServicesSold",
+          "accession": "0000950170-24-087843",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "metric": "gross_profit",
+          "value": 171008000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:GrossProfit",
+          "accession": "0000950170-24-087843",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "metric": "operating_income",
+          "value": 109433000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:OperatingIncomeLoss",
+          "accession": "0000950170-24-087843",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "metric": "net_income",
+          "value": 88136000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetIncomeLoss",
+          "accession": "0000950170-24-087843",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2025,
+          "as_of_date": "2025-06-30",
+          "metric": "assets",
+          "value": 619003000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:Assets",
+          "accession": "0000950170-25-100235",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2025,
+          "as_of_date": "2025-06-30",
+          "metric": "liabilities",
+          "value": 275524000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:Liabilities",
+          "accession": "0000950170-25-100235",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2025,
+          "as_of_date": "2025-06-30",
+          "metric": "stockholders_equity",
+          "value": 343479000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:StockholdersEquity",
+          "accession": "0000950170-25-100235",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2025,
+          "as_of_date": "2025-06-30",
+          "metric": "current_assets",
+          "value": 191131000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:AssetsCurrent",
+          "accession": "0000950170-25-100235",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2025,
+          "as_of_date": "2025-06-30",
+          "metric": "current_liabilities",
+          "value": 141218000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:LiabilitiesCurrent",
+          "accession": "0000950170-25-100235",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2025,
+          "as_of_date": "2025-06-30",
+          "metric": "cash_and_cash_equivalents",
+          "value": 30242000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "accession": "0000950170-25-100235",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2024,
+          "as_of_date": "2024-06-30",
+          "metric": "assets",
+          "value": 512163000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:Assets",
+          "accession": "0000950170-24-087843",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2024,
+          "as_of_date": "2024-06-30",
+          "metric": "liabilities",
+          "value": 243686000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:Liabilities",
+          "accession": "0000950170-24-087843",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2024,
+          "as_of_date": "2024-06-30",
+          "metric": "stockholders_equity",
+          "value": 268477000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:StockholdersEquity",
+          "accession": "0000950170-24-087843",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2024,
+          "as_of_date": "2024-06-30",
+          "metric": "current_assets",
+          "value": 159734000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:AssetsCurrent",
+          "accession": "0000950170-24-087843",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2024,
+          "as_of_date": "2024-06-30",
+          "metric": "current_liabilities",
+          "value": 125286000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:LiabilitiesCurrent",
+          "accession": "0000950170-24-087843",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2024,
+          "as_of_date": "2024-06-30",
+          "metric": "cash_and_cash_equivalents",
+          "value": 18315000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "accession": "0000950170-24-087843",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2025,
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "metric": "operating_cash_flow",
+          "value": 136162000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "accession": "0000950170-25-100235",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2025,
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "metric": "investing_cash_flow",
+          "value": -72599000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetCashProvidedByUsedInInvestingActivities",
+          "accession": "0000950170-25-100235",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2025,
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "metric": "financing_cash_flow",
+          "value": -51699000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetCashProvidedByUsedInFinancingActivities",
+          "accession": "0000950170-25-100235",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2025,
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "metric": "capital_expenditures",
+          "value": 64551000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "accession": "0000950170-25-100235",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "metric": "operating_cash_flow",
+          "value": 118548000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "accession": "0000950170-24-087843",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "metric": "investing_cash_flow",
+          "value": -96970000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetCashProvidedByUsedInInvestingActivities",
+          "accession": "0000950170-24-087843",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "metric": "financing_cash_flow",
+          "value": -37757000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetCashProvidedByUsedInFinancingActivities",
+          "accession": "0000950170-24-087843",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "metric": "capital_expenditures",
+          "value": 44477000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "accession": "0000950170-24-087843",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm"
+        }
+      ],
+      "methodology": {
+        "revenue_growth": "(revenue - prior revenue) / prior revenue, with an adjacent full year and positive prior revenue",
+        "net_income_growth": "(net income - prior net income) / prior net income, with an adjacent full year and positive prior net income",
+        "gross_profit_margin": "reported gross profit / same-year revenue",
+        "operating_margin": "operating income / same-year revenue",
+        "net_profit_margin": "net income / same-year revenue",
+        "roe": "net income / mean of opening and closing stockholders' equity",
+        "roa": "net income / mean of opening and closing total assets",
+        "current_ratio": "closing current assets / closing current liabilities",
+        "debt_ratio": "closing total liabilities / closing total assets",
+        "asset_turnover": "revenue / mean of opening and closing total assets",
+        "free_cash_flow": "operating cash flow - cash paid to acquire PP&E, using the nonnegative payment amount and excluding assets acquired through noncash leases",
+        "operating_cash_flow_to_net_income": "operating cash flow / positive same-year net income",
+        "capex_intensity": "nonnegative cash payments to acquire PP&E / same-year revenue"
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "Alphabet（GOOG / GOOGL）",
+      "cik": "0001652044",
+      "coverage": {
+        "ticker": "GOOGL",
+        "status": "complete",
+        "fiscal_periods": [
+          [
+            2024,
+            "2024-01-01",
+            "2024-12-31"
+          ],
+          [
+            2025,
+            "2025-01-01",
+            "2025-12-31"
+          ]
+        ],
+        "delivered_metrics": [
+          "revenue",
+          "operating_margin",
+          "free_cash_flow"
+        ],
+        "unavailable": [],
+        "unmet": []
+      },
+      "periods": [
+        {
+          "fiscal_year": 2024,
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "metrics": {
+            "revenue": {
+              "value": 350018000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            },
+            "revenue_growth": {
+              "value": "0.1386624332290155305568748902",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-24-000022",
+                "0001652044-25-000014"
+              ]
+            },
+            "net_income": {
+              "value": 100118000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            },
+            "net_income_growth": {
+              "value": "0.3567043837658377938884748289",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-24-000022",
+                "0001652044-25-000014"
+              ]
+            },
+            "gross_profit_margin": {
+              "value": "0.5820043540617911078858801547",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            },
+            "operating_margin": {
+              "value": "0.3210977721145769646132484615",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            },
+            "net_profit_margin": {
+              "value": "0.2860367181116399728013987852",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            },
+            "operating_cash_flow": {
+              "value": 125299000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            },
+            "capital_expenditures": {
+              "value": 52535000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            },
+            "free_cash_flow": {
+              "value": 72764000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            },
+            "operating_cash_flow_to_net_income": {
+              "value": "1.251513214406999740306438403",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            },
+            "capex_intensity": {
+              "value": "0.1500922809684073390511345131",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            },
+            "roe": {
+              "value": "0.3290849238162386209186096772",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-24-000022",
+                "0001652044-25-000014"
+              ]
+            },
+            "roa": {
+              "value": "0.2348401685103348626865951717",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-24-000022",
+                "0001652044-25-000014"
+              ]
+            },
+            "current_ratio": {
+              "value": "1.836931397410291510513677880",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            },
+            "debt_ratio": {
+              "value": "0.2780018478376745673572367720",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            },
+            "asset_turnover": {
+              "value": "0.8210140644204877041874255261",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-24-000022",
+                "0001652044-25-000014"
+              ]
+            },
+            "assets": {
+              "value": 450256000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            },
+            "liabilities": {
+              "value": 125172000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            },
+            "stockholders_equity": {
+              "value": 325084000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            },
+            "operating_income": {
+              "value": 112390000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            },
+            "gross_profit": {
+              "value": 203712000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014"
+              ]
+            }
+          }
+        },
+        {
+          "fiscal_year": 2025,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "metrics": {
+            "revenue": {
+              "value": 402836000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            },
+            "revenue_growth": {
+              "value": "0.1509008108154437771771737454",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014",
+                "0001652044-26-000018"
+              ]
+            },
+            "net_income": {
+              "value": 132170000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            },
+            "net_income_growth": {
+              "value": "0.3201422321660440679997602829",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014",
+                "0001652044-26-000018"
+              ]
+            },
+            "gross_profit_margin": {
+              "value": "0.5965231508603997656614602468",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            },
+            "operating_margin": {
+              "value": "0.3203263859238002561836578657",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            },
+            "net_profit_margin": {
+              "value": "0.3280987796522654380442661530",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            },
+            "operating_cash_flow": {
+              "value": 164713000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            },
+            "capital_expenditures": {
+              "value": 91447000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            },
+            "free_cash_flow": {
+              "value": 73266000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            },
+            "operating_cash_flow_to_net_income": {
+              "value": "1.246220776272981765907543315",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            },
+            "capex_intensity": {
+              "value": "0.2270080131865076606857381168",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            },
+            "roe": {
+              "value": "0.3570478247421148674476496895",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014",
+                "0001652044-26-000018"
+              ]
+            },
+            "roa": {
+              "value": "0.2528270161648989944879999464",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014",
+                "0001652044-26-000018"
+              ]
+            },
+            "current_ratio": {
+              "value": "2.005333592875565720959657404",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            },
+            "debt_ratio": {
+              "value": "0.3024050826416431903588389349",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            },
+            "asset_turnover": {
+              "value": "0.7705820071408281103394714869",
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-25-000014",
+                "0001652044-26-000018"
+              ]
+            },
+            "assets": {
+              "value": 595281000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            },
+            "liabilities": {
+              "value": 180016000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            },
+            "stockholders_equity": {
+              "value": 415265000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            },
+            "operating_income": {
+              "value": 129039000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            },
+            "gross_profit": {
+              "value": 240301000000,
+              "missing_reason": null,
+              "accessions": [
+                "0001652044-26-000018"
+              ]
+            }
+          }
+        }
+      ],
+      "filings": [
+        {
+          "fiscal_year": 2023,
+          "period_start": "2023-01-01",
+          "period_end": "2023-12-31",
+          "accession": "0001652044-24-000022",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm",
+          "context_only": true
+        },
+        {
+          "fiscal_year": 2024,
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "accession": "0001652044-25-000014",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm",
+          "context_only": false
+        },
+        {
+          "fiscal_year": 2025,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "accession": "0001652044-26-000018",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm",
+          "context_only": false
+        }
+      ],
+      "facts": [
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2025,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "metric": "revenue",
+          "value": 402836000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:Revenues",
+          "accession": "0001652044-26-000018",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2025,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "metric": "cost_of_revenue",
+          "value": 162535000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:CostOfRevenue",
+          "accession": "0001652044-26-000018",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2025,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "metric": "operating_income",
+          "value": 129039000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:OperatingIncomeLoss",
+          "accession": "0001652044-26-000018",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2025,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "metric": "net_income",
+          "value": 132170000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetIncomeLoss",
+          "accession": "0001652044-26-000018",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2024,
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "metric": "revenue",
+          "value": 350018000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "accession": "0001652044-25-000014",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2024,
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "metric": "cost_of_revenue",
+          "value": 146306000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:CostOfRevenue",
+          "accession": "0001652044-25-000014",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2024,
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "metric": "operating_income",
+          "value": 112390000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:OperatingIncomeLoss",
+          "accession": "0001652044-25-000014",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2024,
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "metric": "net_income",
+          "value": 100118000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetIncomeLoss",
+          "accession": "0001652044-25-000014",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2023,
+          "period_start": "2023-01-01",
+          "period_end": "2023-12-31",
+          "metric": "revenue",
+          "value": 307394000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "accession": "0001652044-24-000022",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2023,
+          "period_start": "2023-01-01",
+          "period_end": "2023-12-31",
+          "metric": "cost_of_revenue",
+          "value": 133332000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:CostOfRevenue",
+          "accession": "0001652044-24-000022",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2023,
+          "period_start": "2023-01-01",
+          "period_end": "2023-12-31",
+          "metric": "operating_income",
+          "value": 84293000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:OperatingIncomeLoss",
+          "accession": "0001652044-24-000022",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm"
+        },
+        {
+          "statement": "income_statement",
+          "fiscal_year": 2023,
+          "period_start": "2023-01-01",
+          "period_end": "2023-12-31",
+          "metric": "net_income",
+          "value": 73795000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetIncomeLoss",
+          "accession": "0001652044-24-000022",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2025,
+          "as_of_date": "2025-12-31",
+          "metric": "assets",
+          "value": 595281000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:Assets",
+          "accession": "0001652044-26-000018",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2025,
+          "as_of_date": "2025-12-31",
+          "metric": "liabilities",
+          "value": 180016000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:Liabilities",
+          "accession": "0001652044-26-000018",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2025,
+          "as_of_date": "2025-12-31",
+          "metric": "stockholders_equity",
+          "value": 415265000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:StockholdersEquity",
+          "accession": "0001652044-26-000018",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2025,
+          "as_of_date": "2025-12-31",
+          "metric": "current_assets",
+          "value": 206038000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:AssetsCurrent",
+          "accession": "0001652044-26-000018",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2025,
+          "as_of_date": "2025-12-31",
+          "metric": "current_liabilities",
+          "value": 102745000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:LiabilitiesCurrent",
+          "accession": "0001652044-26-000018",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2025,
+          "as_of_date": "2025-12-31",
+          "metric": "cash_and_cash_equivalents",
+          "value": 30708000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "accession": "0001652044-26-000018",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2024,
+          "as_of_date": "2024-12-31",
+          "metric": "assets",
+          "value": 450256000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:Assets",
+          "accession": "0001652044-25-000014",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2024,
+          "as_of_date": "2024-12-31",
+          "metric": "liabilities",
+          "value": 125172000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:Liabilities",
+          "accession": "0001652044-25-000014",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2024,
+          "as_of_date": "2024-12-31",
+          "metric": "stockholders_equity",
+          "value": 325084000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:StockholdersEquity",
+          "accession": "0001652044-25-000014",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2024,
+          "as_of_date": "2024-12-31",
+          "metric": "current_assets",
+          "value": 163711000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:AssetsCurrent",
+          "accession": "0001652044-25-000014",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2024,
+          "as_of_date": "2024-12-31",
+          "metric": "current_liabilities",
+          "value": 89122000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:LiabilitiesCurrent",
+          "accession": "0001652044-25-000014",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2024,
+          "as_of_date": "2024-12-31",
+          "metric": "cash_and_cash_equivalents",
+          "value": 23466000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "accession": "0001652044-25-000014",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2023,
+          "as_of_date": "2023-12-31",
+          "metric": "assets",
+          "value": 402392000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:Assets",
+          "accession": "0001652044-24-000022",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2023,
+          "as_of_date": "2023-12-31",
+          "metric": "liabilities",
+          "value": 119013000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:Liabilities",
+          "accession": "0001652044-24-000022",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2023,
+          "as_of_date": "2023-12-31",
+          "metric": "stockholders_equity",
+          "value": 283379000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:StockholdersEquity",
+          "accession": "0001652044-24-000022",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2023,
+          "as_of_date": "2023-12-31",
+          "metric": "current_assets",
+          "value": 171530000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:AssetsCurrent",
+          "accession": "0001652044-24-000022",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2023,
+          "as_of_date": "2023-12-31",
+          "metric": "current_liabilities",
+          "value": 81814000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:LiabilitiesCurrent",
+          "accession": "0001652044-24-000022",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm"
+        },
+        {
+          "statement": "balance_sheet",
+          "fiscal_year": 2023,
+          "as_of_date": "2023-12-31",
+          "metric": "cash_and_cash_equivalents",
+          "value": 24048000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "accession": "0001652044-24-000022",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2025,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "metric": "operating_cash_flow",
+          "value": 164713000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "accession": "0001652044-26-000018",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2025,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "metric": "investing_cash_flow",
+          "value": -120291000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetCashProvidedByUsedInInvestingActivities",
+          "accession": "0001652044-26-000018",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2025,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "metric": "financing_cash_flow",
+          "value": -37388000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetCashProvidedByUsedInFinancingActivities",
+          "accession": "0001652044-26-000018",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2025,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "metric": "capital_expenditures",
+          "value": 91447000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "accession": "0001652044-26-000018",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/0001652044-26-000018-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2024,
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "metric": "operating_cash_flow",
+          "value": 125299000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "accession": "0001652044-25-000014",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2024,
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "metric": "investing_cash_flow",
+          "value": -45536000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetCashProvidedByUsedInInvestingActivities",
+          "accession": "0001652044-25-000014",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2024,
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "metric": "financing_cash_flow",
+          "value": -79733000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetCashProvidedByUsedInFinancingActivities",
+          "accession": "0001652044-25-000014",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2024,
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "metric": "capital_expenditures",
+          "value": 52535000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "accession": "0001652044-25-000014",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/0001652044-25-000014-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2023,
+          "period_start": "2023-01-01",
+          "period_end": "2023-12-31",
+          "metric": "operating_cash_flow",
+          "value": 101746000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "accession": "0001652044-24-000022",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2023,
+          "period_start": "2023-01-01",
+          "period_end": "2023-12-31",
+          "metric": "investing_cash_flow",
+          "value": -27063000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetCashProvidedByUsedInInvestingActivities",
+          "accession": "0001652044-24-000022",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2023,
+          "period_start": "2023-01-01",
+          "period_end": "2023-12-31",
+          "metric": "financing_cash_flow",
+          "value": -72093000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:NetCashProvidedByUsedInFinancingActivities",
+          "accession": "0001652044-24-000022",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm"
+        },
+        {
+          "statement": "cash_flow",
+          "fiscal_year": 2023,
+          "period_start": "2023-01-01",
+          "period_end": "2023-12-31",
+          "metric": "capital_expenditures",
+          "value": 32251000000,
+          "unit": "USD",
+          "xbrl_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "accession": "0001652044-24-000022",
+          "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/0001652044-24-000022-index.htm"
+        }
+      ],
+      "methodology": {
+        "revenue_growth": "(revenue - prior revenue) / prior revenue, with an adjacent full year and positive prior revenue",
+        "net_income_growth": "(net income - prior net income) / prior net income, with an adjacent full year and positive prior net income",
+        "gross_profit_margin": "(reported revenue - reported cost of revenue) / revenue",
+        "operating_margin": "operating income / same-year revenue",
+        "net_profit_margin": "net income / same-year revenue",
+        "roe": "net income / mean of opening and closing stockholders' equity",
+        "roa": "net income / mean of opening and closing total assets",
+        "current_ratio": "closing current assets / closing current liabilities",
+        "debt_ratio": "closing total liabilities / closing total assets",
+        "asset_turnover": "revenue / mean of opening and closing total assets",
+        "free_cash_flow": "operating cash flow - cash paid to acquire PP&E, using the nonnegative payment amount and excluding assets acquired through noncash leases",
+        "operating_cash_flow_to_net_income": "operating cash flow / positive same-year net income",
+        "capex_intensity": "nonnegative cash payments to acquire PP&E / same-year revenue",
+        "gross_profit": "reported revenue - reported cost of revenue"
+      }
+    }
+  ],
+  "comparison_limits": [
+    "按公司披露的完整财年对照。同一 FY 标签的实际起止日期可以不同；金额未作日历年、周数或汇率调整。",
+    "资本支出指现金购建不动产、厂房和设备的付款额。自由现金流为经营现金流减现金资本支出，未包含非现金租赁取得的资产。",
+    "同比沿用已核验的完整财年数据，必要时引用展示区间前一财年。缺失值保留为空，不按零处理。"
+  ],
+  "charts": [
+    {
+      "id": "revenue-growth",
+      "title": "营收同比",
+      "unit": "fraction",
+      "metrics": [
+        "revenue_growth"
+      ]
+    },
+    {
+      "id": "margins",
+      "title": "盈利能力",
+      "unit": "fraction",
+      "metrics": [
+        "gross_profit_margin",
+        "operating_margin",
+        "net_profit_margin"
+      ]
+    },
+    {
+      "id": "operating-cash",
+      "title": "经营现金流",
+      "unit": "USD",
+      "metrics": [
+        "operating_cash_flow"
+      ]
+    },
+    {
+      "id": "capex",
+      "title": "现金资本支出",
+      "unit": "USD",
+      "metrics": [
+        "capital_expenditures"
+      ]
+    },
+    {
+      "id": "fcf",
+      "title": "自由现金流",
+      "unit": "USD",
+      "metrics": [
+        "free_cash_flow"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "kind": "trend",
+      "ticker": "MSFT",
+      "from_year": 2024,
+      "to_year": 2025,
+      "revenue_change_usd": 36602000000,
+      "operating_margin_change": "0.0097765666758613188474332692",
+      "text": "微软（MSFT） FY2024 至 FY2025 营收变动 +36.602 十亿美元，营业利润率变动 +0.98 个百分点。"
+    },
+    {
+      "kind": "arithmetic",
+      "ticker": "MSFT",
+      "from_year": 2024,
+      "to_year": 2025,
+      "changes_usd": {
+        "operating_cash_flow": 17614000000,
+        "capital_expenditures": 20074000000,
+        "free_cash_flow": -2460000000
+      },
+      "text": "微软（MSFT） FY2024 至 FY2025 的 FCF 变动 -2.460 十亿美元，等于经营现金流变动 +17.614 减去现金资本支出变动 +20.074（展示值经四舍五入）。"
+    },
+    {
+      "kind": "trend",
+      "ticker": "GOOGL",
+      "from_year": 2024,
+      "to_year": 2025,
+      "revenue_change_usd": 52818000000,
+      "operating_margin_change": "-0.0007713861907767084295905958",
+      "text": "Alphabet（GOOG / GOOGL） FY2024 至 FY2025 营收变动 +52.818 十亿美元，营业利润率变动 -0.08 个百分点。"
+    },
+    {
+      "kind": "arithmetic",
+      "ticker": "GOOGL",
+      "from_year": 2024,
+      "to_year": 2025,
+      "changes_usd": {
+        "operating_cash_flow": 39414000000,
+        "capital_expenditures": 38912000000,
+        "free_cash_flow": 502000000
+      },
+      "text": "Alphabet（GOOG / GOOGL） FY2024 至 FY2025 的 FCF 变动 +0.502 十亿美元，等于经营现金流变动 +39.414 减去现金资本支出变动 +38.912（展示值经四舍五入）。"
+    },
+    {
+      "kind": "peer_spread",
+      "fiscal_year": 2025,
+      "operating_margin_spread_pp": "13.58931764847982302782694106",
+      "text": "FY2025 的可比较公司营业利润率最高为 微软（MSFT）、最低为 Alphabet（GOOG / GOOGL），相差 13.59 个百分点。各公司的实际财务期间列在上表。"
+    }
+  ],
+  "data_origin": {
+    "mode": "archived",
+    "label": "归档数据演示 · P4-E002 SEC 归档 · 2026-12-01",
+    "archive_date": "2026-12-01"
+  },
+  "artifacts": [
+    {
+      "format": "html",
+      "media_type": "text/html",
+      "file": "research-report.html"
+    },
+    {
+      "format": "excel",
+      "media_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "file": "financial-comparison.xlsx"
+    },
+    {
+      "format": "json",
+      "media_type": "application/json",
+      "file": "report-data.json"
+    }
+  ],
+  "missing_formats": []
+}

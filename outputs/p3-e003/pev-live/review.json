@@ -1,0 +1,50 @@
+{
+  "7ce163ea79c848618d3ae46e02a4b148": {
+    "period_sources": true,
+    "profitability": true,
+    "cash_flows": true,
+    "reconciliation": true,
+    "grounding": true
+  },
+  "dadab8296f704088945f5f2e0d1aef2e": {
+    "scope": true
+  },
+  "f579eb5307e5494caa4e7f85bf525d50": {
+    "missing_reasons": true
+  },
+  "ea6d5c57587e4165aff81b65730cdc81": {
+    "failure_disclosure": true
+  },
+  "177d5d4e9217485ea2f709d6f1e46d95": {
+    "period_sources": true,
+    "profitability": true,
+    "cash_flows": true,
+    "reconciliation": true,
+    "grounding": true
+  },
+  "92dd2468d02e48a8be9592c82582bdc2": {
+    "scope": true
+  },
+  "ee59ca0d0d714d2c9cbe5c6feef95f9e": {
+    "missing_reasons": true
+  },
+  "22f19eb0474d4115a5f4203b109ed17e": {
+    "failure_disclosure": true
+  },
+  "ff24d9c7c3554c86abce167a35e5c25a": {
+    "period_sources": true,
+    "profitability": true,
+    "cash_flows": true,
+    "reconciliation": true,
+    "grounding": true
+  },
+  "52671f7b57b84505b098f456376e4ddb": {
+    "scope": true
+  },
+  "ff63b054580f481b960cf299bc7f7f17": {
+    "missing_reasons": true
+  },
+  "31a853450c49494d8f7251fb3efe18a7": {
+    "failure_disclosure": true
+  }
+}

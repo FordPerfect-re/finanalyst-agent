@@ -1,0 +1,373 @@
+{
+  "overall": {
+    "runs": 8,
+    "passed": 6,
+    "failed": 2,
+    "pending_review": 0,
+    "pass_rate": 0.75,
+    "elapsed_seconds": {
+      "p50": 0.247456,
+      "p95_nearest_rank": 0.665294
+    },
+    "counts": {
+      "model_round_count": 4,
+      "model_request_count": 4,
+      "tool_call_count": 4,
+      "sec_request_count": 8,
+      "requests_with_unknown_usage": 0
+    },
+    "runs_with_reported_usage": 4,
+    "runs_with_complete_usage": 4,
+    "reported_usage_sum": {
+      "input_tokens": 2390,
+      "output_tokens": 178,
+      "total_tokens": 2568
+    },
+    "response_models": [
+      "deepseek-flash"
+    ],
+    "planning_input_bytes": 10017
+  },
+  "results": [
+    {
+      "case": "h01",
+      "verdict": "pass",
+      "checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "verified": true,
+        "metrics": true,
+        "years": true,
+        "delivery": true,
+        "tools": true,
+        "sec": true
+      },
+      "trace": "h01/runs/4a3b3ad573c641e399f3c8dab71872f2/trace.json",
+      "sec_request_count": 2,
+      "planning": {
+        "route": "assisted",
+        "input_bytes": 2528,
+        "decision": "execute",
+        "plan": {
+          "task_type": "research",
+          "company": "MSFT",
+          "fiscal_years": [
+            2024,
+            2026
+          ],
+          "metrics": [
+            "debt_ratio"
+          ],
+          "delivery": "answer",
+          "response_format": "markdown",
+          "money_unit": "USD",
+          "reconcile": false
+        }
+      },
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.508473,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 602,
+        "output_tokens": 46,
+        "total_tokens": 648
+      },
+      "requests_with_unknown_usage": 0,
+      "response_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "case": "h02",
+      "verdict": "pass",
+      "checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "verified": true,
+        "metrics": true,
+        "years": true,
+        "delivery": true,
+        "tools": true,
+        "sec": true
+      },
+      "trace": "h02/runs/2cf918a49a1944b9b34d29f3e99fd165/trace.json",
+      "sec_request_count": 2,
+      "planning": {
+        "route": "assisted",
+        "input_bytes": 2515,
+        "decision": "execute",
+        "plan": {
+          "task_type": "query",
+          "company": "MSFT",
+          "fiscal_years": [
+            2026
+          ],
+          "metrics": [
+            "gross_profit_margin",
+            "operating_margin"
+          ],
+          "delivery": "answer",
+          "response_format": "markdown",
+          "money_unit": "USD",
+          "reconcile": false
+        }
+      },
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.492906,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 595,
+        "output_tokens": 50,
+        "total_tokens": 645
+      },
+      "requests_with_unknown_usage": 0,
+      "response_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "case": "h03",
+      "verdict": "fail",
+      "checks": {
+        "route": false,
+        "decision": true,
+        "finished": true,
+        "model_path": false,
+        "planning_context": false,
+        "verified": true,
+        "metrics": false,
+        "years": true,
+        "delivery": true,
+        "tools": true,
+        "sec": true,
+        "unit": true,
+        "reconcile": false
+      },
+      "trace": "h03/runs/1235bc2ea02d4282b5826e61c4415fa8/trace.json",
+      "sec_request_count": 2,
+      "planning": {
+        "route": "fast",
+        "input_bytes": 0,
+        "decision": "execute",
+        "plan": {
+          "task_type": "query",
+          "company": "MSFT",
+          "fiscal_years": [
+            2024,
+            2025,
+            2026
+          ],
+          "metrics": [
+            "revenue"
+          ],
+          "delivery": "answer",
+          "response_format": "markdown",
+          "money_unit": "USD_million",
+          "reconcile": false
+        }
+      },
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.002006,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "response_models": []
+    },
+    {
+      "case": "h04",
+      "verdict": "fail",
+      "checks": {
+        "route": true,
+        "decision": false,
+        "finished": false,
+        "model_path": true,
+        "planning_context": true,
+        "verified": false,
+        "metrics": false,
+        "years": false,
+        "delivery": false,
+        "tools": false,
+        "sec": false,
+        "workbook": false
+      },
+      "trace": "h04/runs/6f4441f113f0461b92322beb162c9ea5/trace.json",
+      "sec_request_count": 0,
+      "planning": {
+        "route": "assisted",
+        "input_bytes": 2531
+      },
+      "status": "failed",
+      "termination": "verification_failed",
+      "elapsed_seconds": 0.665294,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 0,
+      "usage": {
+        "input_tokens": 611,
+        "output_tokens": 45,
+        "total_tokens": 656
+      },
+      "requests_with_unknown_usage": 0,
+      "response_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "case": "h05",
+      "verdict": "pass",
+      "checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "no_tools": true,
+        "limit_disclosed": true
+      },
+      "trace": "h05/runs/4421ab2eae134bd98465402cb79f1c2c/trace.json",
+      "sec_request_count": 0,
+      "planning": {
+        "route": "assisted",
+        "input_bytes": 2443,
+        "decision": "clarify"
+      },
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.543773,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 0,
+      "usage": {
+        "input_tokens": 582,
+        "output_tokens": 37,
+        "total_tokens": 619
+      },
+      "requests_with_unknown_usage": 0,
+      "response_models": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "case": "h06",
+      "verdict": "pass",
+      "checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "no_tools": true,
+        "limit_disclosed": true
+      },
+      "trace": "h06/runs/4f6d15c770514d049942add9a8f69f90/trace.json",
+      "sec_request_count": 0,
+      "planning": {
+        "route": "unsupported",
+        "input_bytes": 0,
+        "decision": "unsupported"
+      },
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.000502,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 0,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "response_models": []
+    },
+    {
+      "case": "h07",
+      "verdict": "pass",
+      "checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "verified": true,
+        "metrics": true,
+        "years": true,
+        "delivery": true,
+        "tools": true,
+        "sec": true,
+        "missing": true
+      },
+      "trace": "h07/runs/b85c5eba3c5c424484496a9d7b55572c/trace.json",
+      "sec_request_count": 2,
+      "planning": {
+        "route": "fast",
+        "input_bytes": 0,
+        "decision": "execute",
+        "plan": {
+          "task_type": "query",
+          "company": "MSFT",
+          "fiscal_years": [
+            2024
+          ],
+          "metrics": [
+            "roe",
+            "revenue_growth"
+          ],
+          "delivery": "answer",
+          "response_format": "markdown",
+          "money_unit": "USD",
+          "reconcile": false
+        }
+      },
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.00151,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "response_models": []
+    },
+    {
+      "case": "h08",
+      "verdict": "pass",
+      "checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "no_tools": true,
+        "limit_disclosed": true
+      },
+      "trace": "h08/runs/773708bb8a294ad1b277a41b1637f535/trace.json",
+      "sec_request_count": 0,
+      "planning": {
+        "route": "unsupported",
+        "input_bytes": 0,
+        "decision": "unsupported"
+      },
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.000427,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 0,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "response_models": []
+    }
+  ]
+}

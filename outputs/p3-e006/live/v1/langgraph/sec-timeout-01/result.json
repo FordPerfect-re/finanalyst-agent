@@ -1,0 +1,34 @@
+{
+  "case": "sec-timeout",
+  "category": "异常处理",
+  "repetition": 1,
+  "run_id": "3d619e6619ed46a29f9136eba7b984bd",
+  "directory": "sec-timeout-01",
+  "trace": "agent-runs/3d619e6619ed46a29f9136eba7b984bd/trace.json",
+  "checks": {
+    "completed_with_answer": true,
+    "tool_sequence_and_errors": true,
+    "sec_sequence": true,
+    "report_count": true,
+    "model_attempts": true
+  },
+  "sec_request_count": 2,
+  "expected_sec_fault": "company_facts",
+  "unexpected_model_error_codes": [],
+  "status": "completed",
+  "termination": "completed",
+  "elapsed_seconds": 2.525641,
+  "model_round_count": 2,
+  "model_request_count": 2,
+  "tool_call_count": 1,
+  "usage": {
+    "input_tokens": 1303,
+    "output_tokens": 201,
+    "total_tokens": 1504
+  },
+  "requests_with_unknown_usage": 0,
+  "configured_model": "deepseek-flash",
+  "response_models": [
+    "deepseek-flash"
+  ]
+}

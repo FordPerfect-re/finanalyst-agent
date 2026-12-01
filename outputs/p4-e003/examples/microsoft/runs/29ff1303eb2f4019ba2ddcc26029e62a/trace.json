@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "run_id": "29ff1303eb2f4019ba2ddcc26029e62a",
+  "status": "completed",
+  "termination": "completed",
+  "started_at": "2026-12-01T06:15:18.773075+00:00",
+  "ended_at": "2026-12-01T06:15:18.776265+00:00",
+  "elapsed_seconds": 0.003188,
+  "configured_model": "offline-report",
+  "model_round_count": 0,
+  "model_request_count": 0,
+  "tool_call_count": 1,
+  "usage": null,
+  "requests_with_unknown_usage": 0,
+  "limits": {
+    "model_rounds": 5,
+    "model_requests": 5,
+    "tool_calls": 4,
+    "retries_per_round": 2
+  },
+  "model_attempts": [],
+  "tools": [
+    {
+      "round_number": 0,
+      "tool_name": "analyze_msft",
+      "call_id": "plan-analyze_msft",
+      "status": "succeeded",
+      "error_code": null,
+      "elapsed_seconds": 9.7e-05,
+      "report_relative_path": null
+    }
+  ],
+  "partial_analysis": null,
+  "verification": {
+    "status": "verified",
+    "checks": 1,
+    "corrections": 0,
+    "issues": []
+  },
+  "planning": {
+    "route": "fast",
+    "input_bytes": 0,
+    "decision": "execute",
+    "plan": {
+      "task_type": "research",
+      "company": "MSFT",
+      "fiscal_years": [
+        2024,
+        2025,
+        2026
+      ],
+      "metrics": [
+        "gross_profit_margin",
+        "operating_margin",
+        "net_income",
+        "operating_cash_flow",
+        "capital_expenditures",
+        "free_cash_flow",
+        "operating_cash_flow_to_net_income"
+      ],
+      "delivery": "excel",
+      "response_format": "markdown",
+      "money_unit": "USD",
+      "reconcile": false
+    },
+    "companies": [
+      "MSFT"
+    ]
+  },
+  "coverage": {
+    "status": "complete",
+    "requested": {
+      "fiscal_years": [
+        2024,
+        2025,
+        2026
+      ],
+      "recent_count": null,
+      "metrics": [
+        "gross_profit_margin",
+        "operating_margin",
+        "net_income",
+        "operating_cash_flow",
+        "capital_expenditures",
+        "free_cash_flow",
+        "operating_cash_flow_to_net_income"
+      ],
+      "delivery": "excel",
+      "reconcile": false,
+      "unsupported_delivery": false,
+      "conflicting": false,
+      "unresolved_addition": false
+    },
+    "delivered_years": [
+      2024,
+      2025,
+      2026
+    ],
+    "delivered_metrics": [
+      "gross_profit_margin",
+      "operating_margin",
+      "net_income",
+      "operating_cash_flow",
+      "capital_expenditures",
+      "free_cash_flow",
+      "operating_cash_flow_to_net_income"
+    ],
+    "unavailable": [],
+    "unmet": [],
+    "companies": [
+      {
+        "ticker": "MSFT",
+        "status": "complete",
+        "fiscal_periods": [
+          [
+            2024,
+            "2023-07-01",
+            "2024-06-30"
+          ],
+          [
+            2025,
+            "2024-07-01",
+            "2025-06-30"
+          ],
+          [
+            2026,
+            "2025-07-01",
+            "2026-06-30"
+          ]
+        ],
+        "delivered_metrics": [
+          "gross_profit_margin",
+          "operating_margin",
+          "net_income",
+          "operating_cash_flow",
+          "capital_expenditures",
+          "free_cash_flow",
+          "operating_cash_flow_to_net_income"
+        ],
+        "unavailable": [],
+        "unmet": []
+      }
+    ]
+  },
+  "task_status": "completed"
+}

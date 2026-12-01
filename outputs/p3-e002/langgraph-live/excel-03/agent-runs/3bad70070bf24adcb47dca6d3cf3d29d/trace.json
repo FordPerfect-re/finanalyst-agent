@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "run_id": "3bad70070bf24adcb47dca6d3cf3d29d",
+  "status": "completed",
+  "termination": "completed",
+  "started_at": "2026-11-28T09:39:50.687606+00:00",
+  "ended_at": "2026-11-28T09:39:52.715460+00:00",
+  "elapsed_seconds": 2.027817,
+  "configured_model": "deepseek-flash",
+  "model_round_count": 3,
+  "model_request_count": 3,
+  "tool_call_count": 2,
+  "usage": {
+    "input_tokens": 16010,
+    "output_tokens": 84,
+    "total_tokens": 16094
+  },
+  "requests_with_unknown_usage": 0,
+  "limits": {
+    "model_rounds": 5,
+    "model_requests": 5,
+    "tool_calls": 4,
+    "retries_per_round": 2
+  },
+  "model_attempts": [
+    {
+      "round_number": 1,
+      "attempt_number": 1,
+      "status": "succeeded",
+      "model": "deepseek-flash",
+      "request_id": null,
+      "request_attempted": true,
+      "elapsed_seconds": 0.778811,
+      "usage": {
+        "input_tokens": 585,
+        "output_tokens": 38,
+        "total_tokens": 623
+      },
+      "error_code": null,
+      "http_status": null,
+      "retry_in_seconds": null
+    },
+    {
+      "round_number": 2,
+      "attempt_number": 1,
+      "status": "succeeded",
+      "model": "deepseek-flash",
+      "request_id": null,
+      "request_attempted": true,
+      "elapsed_seconds": 0.650618,
+      "usage": {
+        "input_tokens": 7679,
+        "output_tokens": 28,
+        "total_tokens": 7707
+      },
+      "error_code": null,
+      "http_status": null,
+      "retry_in_seconds": null
+    },
+    {
+      "round_number": 3,
+      "attempt_number": 1,
+      "status": "succeeded",
+      "model": "deepseek-flash",
+      "request_id": null,
+      "request_attempted": true,
+      "elapsed_seconds": 0.524296,
+      "usage": {
+        "input_tokens": 7746,
+        "output_tokens": 18,
+        "total_tokens": 7764
+      },
+      "error_code": null,
+      "http_status": null,
+      "retry_in_seconds": null
+    }
+  ],
+  "tools": [
+    {
+      "round_number": 1,
+      "tool_name": "analyze_msft",
+      "call_id": "call_00_vFvOMPm8eDoDzmLTewyl7701",
+      "status": "succeeded",
+      "error_code": null,
+      "elapsed_seconds": 0.001467,
+      "report_relative_path": null
+    },
+    {
+      "round_number": 2,
+      "tool_name": "export_msft_excel",
+      "call_id": "call_00_N1rCX5bKHVnDPPU69RHp6938",
+      "status": "succeeded",
+      "error_code": null,
+      "elapsed_seconds": 0.068479,
+      "report_relative_path": "msft-im1e2_69/MSFT_Financial_Analysis.xlsx"
+    }
+  ],
+  "partial_analysis": null
+}

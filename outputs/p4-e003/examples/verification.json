@@ -1,0 +1,210 @@
+{
+  "microsoft": {
+    "prompt": "生成微软 FY2024–FY2026 的 HTML 研究报告和 Excel。",
+    "research_status": "completed",
+    "requested_and_delivered": {
+      "status": "complete",
+      "requested": {
+        "fiscal_years": [
+          2024,
+          2025,
+          2026
+        ],
+        "recent_count": null,
+        "metrics": [
+          "gross_profit_margin",
+          "operating_margin",
+          "net_income",
+          "operating_cash_flow",
+          "capital_expenditures",
+          "free_cash_flow",
+          "operating_cash_flow_to_net_income"
+        ],
+        "delivery": "excel",
+        "reconcile": false,
+        "unsupported_delivery": false,
+        "conflicting": false,
+        "unresolved_addition": false
+      },
+      "delivered_years": [
+        2024,
+        2025,
+        2026
+      ],
+      "delivered_metrics": [
+        "gross_profit_margin",
+        "operating_margin",
+        "net_income",
+        "operating_cash_flow",
+        "capital_expenditures",
+        "free_cash_flow",
+        "operating_cash_flow_to_net_income"
+      ],
+      "unavailable": [],
+      "unmet": [],
+      "companies": [
+        {
+          "ticker": "MSFT",
+          "status": "complete",
+          "fiscal_periods": [
+            [
+              2024,
+              "2023-07-01",
+              "2024-06-30"
+            ],
+            [
+              2025,
+              "2024-07-01",
+              "2025-06-30"
+            ],
+            [
+              2026,
+              "2025-07-01",
+              "2026-06-30"
+            ]
+          ],
+          "delivered_metrics": [
+            "gross_profit_margin",
+            "operating_margin",
+            "net_income",
+            "operating_cash_flow",
+            "capital_expenditures",
+            "free_cash_flow",
+            "operating_cash_flow_to_net_income"
+          ],
+          "unavailable": [],
+          "unmet": []
+        }
+      ]
+    },
+    "source": "p4-e002/real-sec-capture/msft-alphabet-fy2025",
+    "verification": {
+      "status": "verified",
+      "checks": 1,
+      "corrections": 0,
+      "issues": []
+    },
+    "model_requests": 0,
+    "trace": "microsoft/runs/29ff1303eb2f4019ba2ddcc26029e62a/trace.json",
+    "checks": {
+      "sec_facts": 45,
+      "report_values": 66,
+      "chart_points_per_format": 20,
+      "workbook_comparison_values": 27
+    }
+  },
+  "microsoft-alphabet": {
+    "prompt": "生成微软与 Alphabet FY2024–FY2025 的同业比较 HTML 研究报告和 Excel。",
+    "research_status": "completed",
+    "requested_and_delivered": {
+      "status": "complete",
+      "requested": {
+        "fiscal_years": [
+          2024,
+          2025
+        ],
+        "recent_count": null,
+        "metrics": [
+          "gross_profit_margin",
+          "operating_margin",
+          "net_income",
+          "operating_cash_flow",
+          "capital_expenditures",
+          "free_cash_flow",
+          "operating_cash_flow_to_net_income"
+        ],
+        "delivery": "excel",
+        "reconcile": false,
+        "unsupported_delivery": false,
+        "conflicting": false,
+        "unresolved_addition": false
+      },
+      "delivered_years": [
+        2024,
+        2025
+      ],
+      "delivered_metrics": [
+        "gross_profit_margin",
+        "operating_margin",
+        "net_income",
+        "operating_cash_flow",
+        "capital_expenditures",
+        "free_cash_flow",
+        "operating_cash_flow_to_net_income"
+      ],
+      "unavailable": [],
+      "unmet": [],
+      "companies": [
+        {
+          "ticker": "MSFT",
+          "status": "complete",
+          "fiscal_periods": [
+            [
+              2024,
+              "2023-07-01",
+              "2024-06-30"
+            ],
+            [
+              2025,
+              "2024-07-01",
+              "2025-06-30"
+            ]
+          ],
+          "delivered_metrics": [
+            "gross_profit_margin",
+            "operating_margin",
+            "net_income",
+            "operating_cash_flow",
+            "capital_expenditures",
+            "free_cash_flow",
+            "operating_cash_flow_to_net_income"
+          ],
+          "unavailable": [],
+          "unmet": []
+        },
+        {
+          "ticker": "GOOGL",
+          "status": "complete",
+          "fiscal_periods": [
+            [
+              2024,
+              "2024-01-01",
+              "2024-12-31"
+            ],
+            [
+              2025,
+              "2025-01-01",
+              "2025-12-31"
+            ]
+          ],
+          "delivered_metrics": [
+            "gross_profit_margin",
+            "operating_margin",
+            "net_income",
+            "operating_cash_flow",
+            "capital_expenditures",
+            "free_cash_flow",
+            "operating_cash_flow_to_net_income"
+          ],
+          "unavailable": [],
+          "unmet": []
+        }
+      ]
+    },
+    "source": "p4-e002/real-sec-capture/msft-alphabet-fy2025",
+    "verification": {
+      "status": "verified",
+      "checks": 2,
+      "corrections": 0,
+      "issues": []
+    },
+    "model_requests": 0,
+    "trace": "microsoft-alphabet/runs/6b297818e820446e82fc83f7a1cf3583/trace.json",
+    "checks": {
+      "sec_facts": 72,
+      "report_values": 88,
+      "chart_points_per_format": 27,
+      "workbook_comparison_values": 36
+    }
+  }
+}

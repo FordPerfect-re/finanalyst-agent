@@ -1,0 +1,56 @@
+{
+  "input": "fixed SEC FY2024\u2013FY2026",
+  "exit_after_analysis_journal": 71,
+  "after_exit": {
+    "task_id": "5dddeaeeb35545c592f7e14d426178a2",
+    "status": "paused",
+    "next": [
+      "executor"
+    ],
+    "model_request_count": 0,
+    "tool_call_count": 1,
+    "max_tool_calls": 4,
+    "max_model_requests": 5,
+    "max_rounds": 5
+  },
+  "after_report_pause": {
+    "task_id": "5dddeaeeb35545c592f7e14d426178a2",
+    "status": "paused",
+    "next": [
+      "finalize"
+    ],
+    "model_request_count": 0,
+    "tool_call_count": 2,
+    "max_tool_calls": 4,
+    "max_model_requests": 5,
+    "max_rounds": 5
+  },
+  "completion": {
+    "task_id": "5dddeaeeb35545c592f7e14d426178a2",
+    "status": "completed",
+    "tool_call_count": 2,
+    "model_request_count": 0,
+    "max_tool_calls": 4,
+    "verification": {
+      "status": "verified",
+      "checks": 1,
+      "corrections": 0,
+      "issues": []
+    }
+  },
+  "workbook_sha256_before_and_after_final_resume": "4cb916f082426dc3426191d88dd5099e9bbd6abc52db8e4c480818f066894d15",
+  "operations": [
+    {
+      "pid": 92687,
+      "operation": "submissions"
+    },
+    {
+      "pid": 92687,
+      "operation": "facts"
+    },
+    {
+      "pid": 92706,
+      "operation": "export"
+    }
+  ]
+}

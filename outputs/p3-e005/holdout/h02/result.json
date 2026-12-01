@@ -1,0 +1,54 @@
+{
+  "case": "h02",
+  "verdict": "pass",
+  "checks": {
+    "route": true,
+    "decision": true,
+    "finished": true,
+    "model_path": true,
+    "planning_context": true,
+    "verified": true,
+    "metrics": true,
+    "years": true,
+    "delivery": true,
+    "tools": true,
+    "sec": true
+  },
+  "trace": "h02/runs/2cf918a49a1944b9b34d29f3e99fd165/trace.json",
+  "sec_request_count": 2,
+  "planning": {
+    "route": "assisted",
+    "input_bytes": 2515,
+    "decision": "execute",
+    "plan": {
+      "task_type": "query",
+      "company": "MSFT",
+      "fiscal_years": [
+        2026
+      ],
+      "metrics": [
+        "gross_profit_margin",
+        "operating_margin"
+      ],
+      "delivery": "answer",
+      "response_format": "markdown",
+      "money_unit": "USD",
+      "reconcile": false
+    }
+  },
+  "status": "completed",
+  "termination": "completed",
+  "elapsed_seconds": 0.492906,
+  "model_round_count": 1,
+  "model_request_count": 1,
+  "tool_call_count": 1,
+  "usage": {
+    "input_tokens": 595,
+    "output_tokens": 50,
+    "total_tokens": 645
+  },
+  "requests_with_unknown_usage": 0,
+  "response_models": [
+    "deepseek-flash"
+  ]
+}

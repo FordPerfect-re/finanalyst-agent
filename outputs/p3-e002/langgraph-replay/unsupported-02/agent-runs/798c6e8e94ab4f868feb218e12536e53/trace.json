@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "run_id": "798c6e8e94ab4f868feb218e12536e53",
+  "status": "completed",
+  "termination": "completed",
+  "started_at": "2026-11-28T09:38:36.129483+00:00",
+  "ended_at": "2026-11-28T09:38:36.129977+00:00",
+  "elapsed_seconds": 0.000493,
+  "configured_model": null,
+  "model_round_count": 1,
+  "model_request_count": 1,
+  "tool_call_count": 0,
+  "usage": null,
+  "requests_with_unknown_usage": 1,
+  "limits": {
+    "model_rounds": 5,
+    "model_requests": 5,
+    "tool_calls": 4,
+    "retries_per_round": 2
+  },
+  "model_attempts": [
+    {
+      "round_number": 1,
+      "attempt_number": 1,
+      "status": "succeeded",
+      "model": null,
+      "request_id": null,
+      "request_attempted": true,
+      "elapsed_seconds": 5.6e-05,
+      "usage": null,
+      "error_code": null,
+      "http_status": null,
+      "retry_in_seconds": null
+    }
+  ],
+  "tools": [],
+  "partial_analysis": null
+}

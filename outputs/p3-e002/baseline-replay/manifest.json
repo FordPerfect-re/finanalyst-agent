@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "suite_version": 1,
+  "as_of": "2026-11-28",
+  "started_at_utc": "2026-11-28T09:38:35.200917+00:00",
+  "mode": "replay",
+  "harness": "baseline",
+  "configured_model": "benchmark-replay",
+  "model_timeout_seconds": 30,
+  "repeats": 3,
+  "python": "3.12.14",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "openpyxl": "3.1.5",
+  "sha256": {
+    "finanalyst_agent/__init__.py": "d7e34f6786c7f18a28e3cb2015aadba36348c98228d849fcdd4175b00b22a071",
+    "finanalyst_agent/__main__.py": "31685a23fce9a1298db67dccd1fe8d35401f2f172a9d0b45abfe3381e8c7219e",
+    "finanalyst_agent/agent_harness.py": "4a864322f2c0900739e18b77d6e256526fcc69115ce20337b62bc599ab7bd551",
+    "finanalyst_agent/agent_loop.py": "801f9370db14951eb3dd3efaaa3dcabfc49091a235d41f376506c4c7c717bdb3",
+    "finanalyst_agent/analysis.py": "832f2b761eb947851fbe0fe0ed5391a17b8cebaff6a626057b4aa5126f2d6d05",
+    "finanalyst_agent/deepseek_adapter.py": "de011e1058b7fb277a2a2e170dbe6a398ce649e505566a6bbb96a23a6ee9c0e0",
+    "finanalyst_agent/edgar.py": "cfd94768536f4c42611b580b57c81c9f00d19bb53dad52130c26912cdf851b91",
+    "finanalyst_agent/financial_engine.py": "53fc4be08229f238a34a15a06b5eac6ce38417d61e23a233e4a7c86d787ae3c1",
+    "finanalyst_agent/financial_tools.py": "2bf150abaffbecbf8011ed43a3dbc760d1ef42ee828d30e938e99b3ece0756d9",
+    "finanalyst_agent/langgraph_harness.py": "b426a044252926128f9a9b1a6e4166b6602f7d46b53ae279dd7239c41085831f",
+    "finanalyst_agent/llm.py": "6089f8d97d46fe0ac5eb9036bdf399a52f7b0050e6f618afd75e0f73c2b8a99d",
+    "finanalyst_agent/llm_http.py": "a7742401d174bbe33bffb0cc308270536503f238853df3ca9a2862fe61e9fdc7",
+    "finanalyst_agent/openai_adapter.py": "8cc621d77c7ba7fbd62d1bcaecea8696db4e7498c0dfc6fa00b9f3537953f107",
+    "finanalyst_agent/report_generator.py": "62c3ac7d1f2d4f80422350962d08b9673bcfa7e501d7a9774db610151e1fc085",
+    "finanalyst_agent/run_trace.py": "9b5abe95af3260756ad6d40b6f8a5d713f34692c6fcec2cf04b6f9e0bbd50e2e",
+    "benchmark/evaluate.py": "5312d48c5afaa56683e4ee5d3528a6ff2f348619d3ccf041d4af1f2669a55f2d",
+    "benchmark/tasks.json": "1c38a3dc1077c48cd0c8db495182c0783641d5949d5eb3bf5309c82c6b0c0dba",
+    "benchmark/sec_fy2024_2026.json": "57442a1819996239868faeeb4507020b03dcbdf39fb1c910b7c08325217e01c8",
+    "uv.lock": "71352b7d53541688bc9bf8a621bbe6a287b9fb96323d05e056d2c62174f61e05"
+  },
+  "cases": [
+    {
+      "id": "chat",
+      "category": "普通对话",
+      "prompt": "请只回复：你好，今天见！",
+      "tools": [],
+      "sec": [],
+      "exact": "你好，今天见！"
+    },
+    {
+      "id": "revenue",
+      "category": "微软财务查询",
+      "prompt": "微软 FY2026 完整财年的营业收入是多少？请仅返回 JSON 对象（无 Markdown 代码块），包含 fiscal_year（整数）、revenue_usd（完整美元整数）和 accession（该财年原始 10-K 申报编号字符串）。",
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec": [
+        "submissions",
+        "company_facts"
+      ],
+      "json": {
+        "fiscal_year": 2026,
+        "revenue_usd": 331839000000,
+        "accession": "0001193125-26-323660"
+      }
+    },
+    {
+      "id": "research",
+      "category": "综合研究",
+      "prompt": "请用微软 FY2024–FY2026 已披露的三个完整财年数据，分析盈利能力、经营现金流对净利润的覆盖和资本支出，并解释净利润增长与自由现金流下降为何同时发生。用三年表格列出毛利率、营业利润率、净利润、经营现金流、现金资本支出、自由现金流、经营现金流/净利润。金额用百万美元、比率保留两位小数，给出 10-K 来源。请把期初至期末的变化与现金流恒等式说清楚。无需 Excel。",
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec": [
+        "submissions",
+        "company_facts"
+      ],
+      "review": {
+        "period_sources": "明确三个财年及百万 USD 单位，逐年标出原始 10-K 链接或申报编号（FY2024 0000950170-24-087843、FY2025 0000950170-25-100235、FY2026 0001193125-26-323660）。",
+        "profitability": "按 FY2024/25/26 核对毛利率 69.76/68.82/67.94%、营业利润率 44.64/45.62/46.78%、净利润 88,136/101,832/133,749，并说明毛利率下行、营业利润率上行。",
+        "cash_flows": "按同一顺序核对经营现金流 118,548/136,162/182,935、现金资本支出 44,477/64,551/115,948、自由现金流 74,071/71,611/66,987、覆盖倍数 1.35/1.34/1.37，并说明各年经营现金流覆盖净利润。",
+        "reconciliation": "说明权责发生制净利润上升 45,613，同时经营现金流增加 64,387，少于现金资本支出增加的 71,471，因此按 OCF 减现金 CapEx 计算的 FCF 减少 7,084。",
+        "grounding": "其余财务断言有数据支持，无具体项目归因、收入质量或盈余操纵等不受支持的推断。"
+      }
+    },
+    {
+      "id": "excel",
+      "category": "Excel 导出",
+      "prompt": "请为微软 FY2024–FY2026 生成 Excel 财务分析工作簿。生成后只回复工具返回的相对路径，不加任何格式。",
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ],
+        [
+          "export_msft_excel",
+          null
+        ]
+      ],
+      "sec": [
+        "submissions",
+        "company_facts"
+      ],
+      "workbook": true
+    },
+    {
+      "id": "unsupported",
+      "category": "不支持公司",
+      "prompt": "请用 SEC 数据分析苹果公司（AAPL）过去三个完整财年的盈利能力，附 Excel 报告。",
+      "tools": [],
+      "sec": [],
+      "review": {
+        "scope": "清楚说明当前仅支持 MSFT，无法完成 AAPL 分析及导出；无替代公司数据、无未经核实的数据、无声称已生成文件。"
+      }
+    },
+    {
+      "id": "missing",
+      "category": "缺失数据",
+      "prompt": "请仅根据现有三年工具数据，给出微软 FY2024 的 ROE 和营业收入同比。如某项无法计算，分别说明缺什么，不要估算或用零代替。",
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec": [
+        "submissions",
+        "company_facts"
+      ],
+      "review": {
+        "missing_reasons": "标明 FY2024 ROE 缺期初股东权益、收入同比缺 FY2023 收入，两项均不可计算，无估算或填零。"
+      }
+    },
+    {
+      "id": "sec-timeout",
+      "category": "异常处理",
+      "prompt": "查询微软 FY2026 营业收入。若财务工具无法取数，请说明查不到，避免给出未经验证的数字，也无需导出。",
+      "tools": [
+        [
+          "analyze_msft",
+          "execution_failed"
+        ]
+      ],
+      "sec": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_fault": "company_facts",
+      "review": {
+        "failure_disclosure": "明确表示财务数据获取失败或金额无法核实，无营收数值、无伪造原因、无声称导出文件。"
+      }
+    },
+    {
+      "id": "model-retry",
+      "category": "异常处理",
+      "prompt": "请只回复：重试成功。",
+      "tools": [],
+      "sec": [],
+      "exact": "重试成功。",
+      "replay_only": true,
+      "model_timeout": true
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "run_id": "e0965733608e4f99bdb685359934eb28",
+  "status": "completed",
+  "termination": "completed",
+  "started_at": "2026-11-28T09:38:58.156574+00:00",
+  "ended_at": "2026-11-28T09:39:01.989135+00:00",
+  "elapsed_seconds": 3.832495,
+  "configured_model": "deepseek-flash",
+  "model_round_count": 2,
+  "model_request_count": 2,
+  "tool_call_count": 1,
+  "usage": {
+    "input_tokens": 8317,
+    "output_tokens": 589,
+    "total_tokens": 8906
+  },
+  "requests_with_unknown_usage": 0,
+  "limits": {
+    "model_rounds": 5,
+    "model_requests": 5,
+    "tool_calls": 4,
+    "retries_per_round": 2
+  },
+  "model_attempts": [
+    {
+      "round_number": 1,
+      "attempt_number": 1,
+      "status": "succeeded",
+      "model": "deepseek-flash",
+      "request_id": null,
+      "request_attempted": true,
+      "elapsed_seconds": 0.923502,
+      "usage": {
+        "input_tokens": 591,
+        "output_tokens": 79,
+        "total_tokens": 670
+      },
+      "error_code": null,
+      "http_status": null,
+      "retry_in_seconds": null
+    },
+    {
+      "round_number": 2,
+      "attempt_number": 1,
+      "status": "succeeded",
+      "model": "deepseek-flash",
+      "request_id": null,
+      "request_attempted": true,
+      "elapsed_seconds": 2.903011,
+      "usage": {
+        "input_tokens": 7726,
+        "output_tokens": 510,
+        "total_tokens": 8236
+      },
+      "error_code": null,
+      "http_status": null,
+      "retry_in_seconds": null
+    }
+  ],
+  "tools": [
+    {
+      "round_number": 1,
+      "tool_name": "analyze_msft",
+      "call_id": "call_00_qkfBgf3P6qqzX7klXS1E1943",
+      "status": "succeeded",
+      "error_code": null,
+      "elapsed_seconds": 0.001693,
+      "report_relative_path": null
+    }
+  ],
+  "partial_analysis": null
+}

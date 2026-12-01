@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "run_id": "bea669d0c50b452fa7e288c2fade35aa",
+  "status": "completed",
+  "termination": "completed",
+  "started_at": "2026-11-29T08:27:04.794140+00:00",
+  "ended_at": "2026-11-29T08:27:04.797089+00:00",
+  "elapsed_seconds": 0.002947,
+  "configured_model": "deepseek-flash",
+  "model_round_count": 0,
+  "model_request_count": 0,
+  "tool_call_count": 1,
+  "usage": null,
+  "requests_with_unknown_usage": 0,
+  "limits": {
+    "model_rounds": 5,
+    "model_requests": 5,
+    "tool_calls": 4,
+    "retries_per_round": 2
+  },
+  "model_attempts": [],
+  "tools": [
+    {
+      "round_number": 0,
+      "tool_name": "analyze_msft",
+      "call_id": "plan-analysis",
+      "status": "succeeded",
+      "error_code": null,
+      "elapsed_seconds": 0.000551,
+      "report_relative_path": null
+    }
+  ],
+  "partial_analysis": null,
+  "verification": {
+    "status": "verified",
+    "checks": 1,
+    "corrections": 0,
+    "issues": []
+  }
+}

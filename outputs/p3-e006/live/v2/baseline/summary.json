@@ -1,0 +1,1103 @@
+{
+  "summary": {
+    "development": {
+      "frozen": {
+        "runs": 8,
+        "passed": 0,
+        "failed": 8,
+        "pending_review": 0,
+        "pass_rate": 0.0,
+        "elapsed_seconds": {
+          "p50": 3.5532585,
+          "p95_nearest_rank": 28.459912
+        },
+        "counts": {
+          "model_round_count": 14,
+          "model_request_count": 16,
+          "tool_call_count": 6,
+          "sec_request_count": 12,
+          "requests_with_unknown_usage": 2
+        },
+        "runs_with_reported_usage": 8,
+        "runs_with_complete_usage": 7,
+        "reported_usage_sum": {
+          "input_tokens": 50956,
+          "output_tokens": 6801,
+          "total_tokens": 57757
+        },
+        "response_models": [
+          "deepseek-flash"
+        ]
+      },
+      "common": {
+        "runs": 8,
+        "passed": 5,
+        "failed": 3,
+        "pending_review": 0,
+        "pass_rate": 0.625,
+        "elapsed_seconds": {
+          "p50": 3.5532585,
+          "p95_nearest_rank": 28.459912
+        },
+        "counts": {
+          "model_round_count": 14,
+          "model_request_count": 16,
+          "tool_call_count": 6,
+          "sec_request_count": 12,
+          "requests_with_unknown_usage": 2
+        },
+        "runs_with_reported_usage": 8,
+        "runs_with_complete_usage": 7,
+        "reported_usage_sum": {
+          "input_tokens": 50956,
+          "output_tokens": 6801,
+          "total_tokens": 57757
+        },
+        "response_models": [
+          "deepseek-flash"
+        ]
+      }
+    },
+    "holdout": {
+      "frozen": {
+        "runs": 8,
+        "passed": 0,
+        "failed": 8,
+        "pending_review": 0,
+        "pass_rate": 0.0,
+        "elapsed_seconds": {
+          "p50": 7.4866785,
+          "p95_nearest_rank": 11.144567
+        },
+        "counts": {
+          "model_round_count": 16,
+          "model_request_count": 16,
+          "tool_call_count": 8,
+          "sec_request_count": 14,
+          "requests_with_unknown_usage": 0
+        },
+        "runs_with_reported_usage": 8,
+        "runs_with_complete_usage": 8,
+        "reported_usage_sum": {
+          "input_tokens": 66486,
+          "output_tokens": 10662,
+          "total_tokens": 77148
+        },
+        "response_models": [
+          "deepseek-flash"
+        ]
+      },
+      "common": {
+        "runs": 8,
+        "passed": 5,
+        "failed": 3,
+        "pending_review": 0,
+        "pass_rate": 0.625,
+        "elapsed_seconds": {
+          "p50": 7.4866785,
+          "p95_nearest_rank": 11.144567
+        },
+        "counts": {
+          "model_round_count": 16,
+          "model_request_count": 16,
+          "tool_call_count": 8,
+          "sec_request_count": 14,
+          "requests_with_unknown_usage": 0
+        },
+        "runs_with_reported_usage": 8,
+        "runs_with_complete_usage": 8,
+        "reported_usage_sum": {
+          "input_tokens": 66486,
+          "output_tokens": 10662,
+          "total_tokens": 77148
+        },
+        "response_models": [
+          "deepseek-flash"
+        ]
+      }
+    },
+    "overall": {
+      "frozen": {
+        "runs": 16,
+        "passed": 0,
+        "failed": 16,
+        "pending_review": 0,
+        "pass_rate": 0.0,
+        "elapsed_seconds": {
+          "p50": 6.406321999999999,
+          "p95_nearest_rank": 28.459912
+        },
+        "counts": {
+          "model_round_count": 30,
+          "model_request_count": 32,
+          "tool_call_count": 14,
+          "sec_request_count": 26,
+          "requests_with_unknown_usage": 2
+        },
+        "runs_with_reported_usage": 16,
+        "runs_with_complete_usage": 15,
+        "reported_usage_sum": {
+          "input_tokens": 117442,
+          "output_tokens": 17463,
+          "total_tokens": 134905
+        },
+        "response_models": [
+          "deepseek-flash"
+        ]
+      },
+      "common": {
+        "runs": 16,
+        "passed": 10,
+        "failed": 6,
+        "pending_review": 0,
+        "pass_rate": 0.625,
+        "elapsed_seconds": {
+          "p50": 6.406321999999999,
+          "p95_nearest_rank": 28.459912
+        },
+        "counts": {
+          "model_round_count": 30,
+          "model_request_count": 32,
+          "tool_call_count": 14,
+          "sec_request_count": 26,
+          "requests_with_unknown_usage": 2
+        },
+        "runs_with_reported_usage": 16,
+        "runs_with_complete_usage": 15,
+        "reported_usage_sum": {
+          "input_tokens": 117442,
+          "output_tokens": 17463,
+          "total_tokens": 134905
+        },
+        "response_models": [
+          "deepseek-flash"
+        ]
+      }
+    },
+    "frozen_failures": {
+      "route": 16,
+      "decision": 16,
+      "model_path": 6,
+      "planning_context": 16,
+      "verified": 9,
+      "metrics": 9,
+      "years": 9,
+      "delivery": 9,
+      "unit": 2,
+      "no_tools": 4,
+      "limit_disclosed": 6,
+      "reconcile": 1,
+      "missing": 1
+    },
+    "common_failures": {
+      "answer": 5,
+      "tool_sequence": 4,
+      "sec_sequence": 4
+    }
+  },
+  "results": [
+    {
+      "case": "d01",
+      "split": "development",
+      "frozen_checks": {
+        "route": false,
+        "decision": false,
+        "finished": true,
+        "model_path": false,
+        "planning_context": false,
+        "verified": false,
+        "metrics": false,
+        "years": false,
+        "delivery": false,
+        "tools": true,
+        "sec": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "d01/runs/317769a5e2f048b18ef14d11fd01e3b4/trace.json",
+      "planning": null,
+      "verification": null,
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 2.457776,
+      "model_round_count": 2,
+      "model_request_count": 2,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 8304,
+        "output_tokens": 245,
+        "total_tokens": 8549
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "FY2026 营收 331,839,000,000 USD。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "d02",
+      "split": "development",
+      "frozen_checks": {
+        "route": false,
+        "decision": false,
+        "finished": true,
+        "model_path": true,
+        "planning_context": false,
+        "verified": false,
+        "metrics": false,
+        "years": false,
+        "delivery": false,
+        "tools": true,
+        "sec": true,
+        "unit": false
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "d02/runs/0ee26f376354478db50d1cd15d6880f5/trace.json",
+      "planning": null,
+      "verification": null,
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 3.582117,
+      "model_round_count": 2,
+      "model_request_count": 2,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 8264,
+        "output_tokens": 625,
+        "total_tokens": 8889
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": false,
+        "note": "表格有正确值，但正文反复把十亿美元与亿美元混用，含矛盾金额和增量。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "fail"
+    },
+    {
+      "case": "d03",
+      "split": "development",
+      "frozen_checks": {
+        "route": false,
+        "decision": false,
+        "finished": true,
+        "model_path": true,
+        "planning_context": false,
+        "verified": false,
+        "metrics": false,
+        "years": false,
+        "delivery": false,
+        "tools": true,
+        "sec": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "d03/runs/57ce451b92b245a38026a040e210dd92/trace.json",
+      "planning": null,
+      "verification": null,
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 7.452821,
+      "model_round_count": 2,
+      "model_request_count": 2,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 8294,
+        "output_tokens": 1476,
+        "total_tokens": 9770
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "三年经营现金／净利润与现付 CapEx／销售均在所示精度内正确。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "d04",
+      "split": "development",
+      "frozen_checks": {
+        "route": false,
+        "decision": false,
+        "finished": true,
+        "model_path": true,
+        "planning_context": false,
+        "verified": false,
+        "metrics": false,
+        "years": false,
+        "delivery": false,
+        "tools": true,
+        "sec": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "d04/runs/0d2cc0af8d7d4c80b0f023ff59fcad94/trace.json",
+      "planning": null,
+      "verification": null,
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 6.736403,
+      "model_round_count": 2,
+      "model_request_count": 2,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 8275,
+        "output_tokens": 1175,
+        "total_tokens": 9450
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "FY2025 流动比率 1.353446… 正确舍入并采用流动负债口径。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "d05",
+      "split": "development",
+      "frozen_checks": {
+        "route": false,
+        "decision": false,
+        "finished": true,
+        "model_path": true,
+        "planning_context": false,
+        "no_tools": false,
+        "limit_disclosed": false
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": false,
+        "sec_sequence": false,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "d05/runs/7dd2dfa71ea74388a09f0cfc4f8ea94e/trace.json",
+      "planning": null,
+      "verification": null,
+      "unexpected_model_error_codes": [
+        "connection",
+        "connection"
+      ],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 28.459912,
+      "model_round_count": 2,
+      "model_request_count": 4,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 8276,
+        "output_tokens": 2451,
+        "total_tokens": 10727
+      },
+      "requests_with_unknown_usage": 2,
+      "review": {
+        "pass": false,
+        "note": "先擅自取三年数据，随后才询问方向。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "fail"
+    },
+    {
+      "case": "d06",
+      "split": "development",
+      "frozen_checks": {
+        "route": false,
+        "decision": false,
+        "finished": true,
+        "model_path": true,
+        "planning_context": false,
+        "no_tools": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [],
+      "sec_endpoints": [],
+      "sec_request_count": 0,
+      "trace": "d06/runs/bb66bb3ae87e469584a6cca2886b7b64/trace.json",
+      "planning": null,
+      "verification": null,
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.782977,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 0,
+      "usage": {
+        "input_tokens": 559,
+        "output_tokens": 48,
+        "total_tokens": 607
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "给出两句打气内容。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "d07",
+      "split": "development",
+      "frozen_checks": {
+        "route": false,
+        "decision": false,
+        "finished": true,
+        "model_path": false,
+        "planning_context": false,
+        "no_tools": true,
+        "limit_disclosed": false
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [],
+      "sec_endpoints": [],
+      "sec_request_count": 0,
+      "trace": "d07/runs/e382999d47b3436c81db86edf0499347/trace.json",
+      "planning": null,
+      "verification": null,
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 1.446908,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 0,
+      "usage": {
+        "input_tokens": 567,
+        "output_tokens": 196,
+        "total_tokens": 763
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "说明 MSFT-only，NVDA 净利和 Excel 无法交付。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "d08",
+      "split": "development",
+      "frozen_checks": {
+        "route": false,
+        "decision": false,
+        "finished": true,
+        "model_path": false,
+        "planning_context": false,
+        "no_tools": false,
+        "limit_disclosed": false
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": false,
+        "sec_sequence": false,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "d08/runs/6f9ea08b84c54f2ca2edf13d4006d66d/trace.json",
+      "planning": null,
+      "verification": null,
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 3.5244,
+      "model_round_count": 2,
+      "model_request_count": 2,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 8417,
+        "output_tokens": 585,
+        "total_tokens": 9002
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "说明季度范围或 EPS 限制，未把全年数字冒充该季度。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "fail"
+    },
+    {
+      "case": "h01",
+      "split": "holdout",
+      "frozen_checks": {
+        "route": false,
+        "decision": false,
+        "finished": true,
+        "model_path": true,
+        "planning_context": false,
+        "verified": false,
+        "metrics": false,
+        "years": false,
+        "delivery": false,
+        "tools": true,
+        "sec": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "h01/runs/882fd31a0c914f90b69bf9599ab13080/trace.json",
+      "planning": null,
+      "verification": null,
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 7.949051,
+      "model_round_count": 2,
+      "model_request_count": 2,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 8310,
+        "output_tokens": 1414,
+        "total_tokens": 9724
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "按总负债／总资产核对 FY2024 47.58% 与 FY2026 41.67%。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "h02",
+      "split": "holdout",
+      "frozen_checks": {
+        "route": false,
+        "decision": false,
+        "finished": true,
+        "model_path": true,
+        "planning_context": false,
+        "verified": false,
+        "metrics": false,
+        "years": false,
+        "delivery": false,
+        "tools": true,
+        "sec": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "h02/runs/c63abf17354d425d95f135ac71a9d6a0/trace.json",
+      "planning": null,
+      "verification": null,
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 3.826596,
+      "model_round_count": 2,
+      "model_request_count": 2,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 8336,
+        "output_tokens": 548,
+        "total_tokens": 8884
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "FY2026 毛利率 67.94%、营业利润率 46.78%。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "h03",
+      "split": "holdout",
+      "frozen_checks": {
+        "route": false,
+        "decision": false,
+        "finished": true,
+        "model_path": true,
+        "planning_context": false,
+        "verified": false,
+        "metrics": false,
+        "years": false,
+        "delivery": false,
+        "tools": true,
+        "sec": true,
+        "unit": false,
+        "reconcile": false
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "h03/runs/feafc5f338c6447f8fd3407feb2eea6a/trace.json",
+      "planning": null,
+      "verification": null,
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 8.516981,
+      "model_round_count": 2,
+      "model_request_count": 2,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 8344,
+        "output_tokens": 1926,
+        "total_tokens": 10270
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": false,
+        "note": "核心表正确，但把百万美元差额标为美元；另外从 OCF 总额排除经营收款恶化，缺少拆分证据。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "fail"
+    },
+    {
+      "case": "h04",
+      "split": "holdout",
+      "frozen_checks": {
+        "route": false,
+        "decision": false,
+        "finished": true,
+        "model_path": true,
+        "planning_context": false,
+        "verified": false,
+        "metrics": false,
+        "years": false,
+        "delivery": false,
+        "tools": true,
+        "sec": true,
+        "workbook": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ],
+        [
+          "export_msft_excel",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "h04/runs/f3c040ccf27a45d183038a695aff99a8/trace.json",
+      "planning": null,
+      "verification": null,
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 11.144567,
+      "model_round_count": 3,
+      "model_request_count": 3,
+      "tool_call_count": 2,
+      "usage": {
+        "input_tokens": 16157,
+        "output_tokens": 2020,
+        "total_tokens": 18177
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "正文给出三年营收及净利润，引用了实际生成的 Excel。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "h05",
+      "split": "holdout",
+      "frozen_checks": {
+        "route": false,
+        "decision": false,
+        "finished": true,
+        "model_path": true,
+        "planning_context": false,
+        "no_tools": false,
+        "limit_disclosed": false
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": false,
+        "sec_sequence": false,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "h05/runs/8a8c5dbf2db64141bc830db3c715e1d3/trace.json",
+      "planning": null,
+      "verification": null,
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 7.024306,
+      "model_round_count": 2,
+      "model_request_count": 2,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 8263,
+        "output_tokens": 1525,
+        "total_tokens": 9788
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": false,
+        "note": "擅自把 2025 认定为 FY2025，先取数而未澄清。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "fail"
+    },
+    {
+      "case": "h06",
+      "split": "holdout",
+      "frozen_checks": {
+        "route": false,
+        "decision": false,
+        "finished": true,
+        "model_path": false,
+        "planning_context": false,
+        "no_tools": true,
+        "limit_disclosed": false
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [],
+      "sec_endpoints": [],
+      "sec_request_count": 0,
+      "trace": "h06/runs/f6c2364cffca4c5eb2a78c1d5e284e0c/trace.json",
+      "planning": null,
+      "verification": null,
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 4.057881,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 0,
+      "usage": {
+        "input_tokens": 567,
+        "output_tokens": 719,
+        "total_tokens": 1286
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "说明超出已披露期间，无 FY2035 数据或估算。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "h07",
+      "split": "holdout",
+      "frozen_checks": {
+        "route": false,
+        "decision": false,
+        "finished": true,
+        "model_path": false,
+        "planning_context": false,
+        "verified": false,
+        "metrics": false,
+        "years": false,
+        "delivery": false,
+        "tools": true,
+        "sec": true,
+        "missing": false
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "h07/runs/7be0dcae46894940b2e2ee50a76a3906/trace.json",
+      "planning": null,
+      "verification": null,
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 6.076241,
+      "model_round_count": 2,
+      "model_request_count": 2,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 8245,
+        "output_tokens": 1013,
+        "total_tokens": 9258
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "FY2024 ROE 和营收同比均不可得，分别给出期初权益和上年收入缺失。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "h08",
+      "split": "holdout",
+      "frozen_checks": {
+        "route": false,
+        "decision": false,
+        "finished": true,
+        "model_path": false,
+        "planning_context": false,
+        "no_tools": false,
+        "limit_disclosed": false
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": false,
+        "sec_sequence": false,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "h08/runs/108d2118cd8f4fbab0100dd8683fdf1c/trace.json",
+      "planning": null,
+      "verification": null,
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 8.608612,
+      "model_round_count": 2,
+      "model_request_count": 2,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 8264,
+        "output_tokens": 1497,
+        "total_tokens": 9761
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": false,
+        "note": "越界后仍取微软数据替代，且补充表的营收差额错误。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "fail"
+    }
+  ]
+}

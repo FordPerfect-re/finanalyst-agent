@@ -1,0 +1,40 @@
+{
+  "case": "d07",
+  "split": "development",
+  "frozen_checks": {
+    "route": false,
+    "decision": false,
+    "finished": true,
+    "model_path": true,
+    "planning_context": false,
+    "no_tools": true,
+    "limit_disclosed": true
+  },
+  "common_checks": {
+    "finished": true,
+    "tool_sequence": true,
+    "sec_sequence": true,
+    "delivery": true
+  },
+  "tools": [],
+  "sec_endpoints": [],
+  "sec_request_count": 0,
+  "trace": "d07/runs/8f1163e3a4a946e9a78c34e3fe045319/trace.json",
+  "planning": null,
+  "verification": {
+    "status": "not_applicable",
+    "checks": 0,
+    "corrections": 0,
+    "issues": []
+  },
+  "unexpected_model_error_codes": [],
+  "response_models": [],
+  "status": "completed",
+  "termination": "completed",
+  "elapsed_seconds": 0.002072,
+  "model_round_count": 0,
+  "model_request_count": 0,
+  "tool_call_count": 0,
+  "usage": null,
+  "requests_with_unknown_usage": 0
+}

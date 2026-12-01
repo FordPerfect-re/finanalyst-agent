@@ -1,0 +1,12 @@
+[project]
+name = "finanalyst-agent"
+version = "0.1.0"
+description = "Reproducible financial research from public company filings"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "altair>=5,<7",
+    "langgraph>=1,<2",
+    "langgraph-checkpoint-sqlite>=3,<4",
+    "openpyxl>=3.1,<4",
+    "streamlit>=1.55,<2",
+]

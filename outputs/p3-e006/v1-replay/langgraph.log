@@ -1,0 +1,46 @@
+chat-01 9ecc5112f86d4bf38689403ef2b164ba completed
+revenue-01 d0bffa7155f84c3491258120d6abe813 completed
+research-01 e669e3c766a041e2b67903e54bdf97c9 completed
+excel-01 347321db4ebf40ea855dde727fceac99 completed
+unsupported-01 484e14fbddba4782b2473fbdc05e287c completed
+missing-01 46178318bfb44a2096f315d858ec9e73 completed
+sec-timeout-01 b42028d47c41416b8fb8c2804ef22a44 completed
+model-retry-01 24da4de48c3c4e3ebb7ab39cf80550ba completed
+chat-02 b886fa47065846c9a1d921e6f2c0864d completed
+revenue-02 b35f5e3f63f54b00b63790a326bc2c5e completed
+research-02 198bc0bfdaac460f82b80489442968c2 completed
+excel-02 0da903f3b5e147cfb8ad3dd700d79a8c completed
+unsupported-02 cefac8f8bc0c49b2a225e09e62b2f1b6 completed
+missing-02 f58012eac4004cda981d080ffad557d7 completed
+sec-timeout-02 755c1f59fa9c41ba8744b10c5b347a65 completed
+model-retry-02 a8947fa027c74b6887a3e76925d6ae88 completed
+chat-03 d94c0d7c86ed4baeb70263ac71acd429 completed
+revenue-03 76819380dfe54dbbbfce5f2979e428dc completed
+research-03 90c03a1e77874400a973576cac4f2818 completed
+excel-03 3e5c23f5781d4b51b07237f7a5a0c11e completed
+unsupported-03 4ecae9f9bec441b6827cf42a3d85df03 completed
+missing-03 cbf7dfecc4dc473786f41da5c18ac5c7 completed
+sec-timeout-03 72e0815f216e421e91bc95a0ba83a58f completed
+model-retry-03 710e27b3cdb74402bb07485fd606a955 completed
+{
+  "runs": 24,
+  "passed": 12,
+  "failed": 0,
+  "pending_review": 12,
+  "pass_rate": null,
+  "elapsed_seconds": {
+    "p50": 0.001313,
+    "p95_nearest_rank": 0.506772
+  },
+  "counts": {
+    "model_round_count": 42,
+    "model_request_count": 45,
+    "tool_call_count": 18,
+    "sec_request_count": 30,
+    "requests_with_unknown_usage": 45
+  },
+  "runs_with_reported_usage": 0,
+  "runs_with_complete_usage": 0,
+  "reported_usage_sum": null,
+  "response_models": []
+}

@@ -1,0 +1,31 @@
+name: Offline verification
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: "0.12.15"
+      - name: Install from the lockfile
+        run: uv sync --locked
+      - name: Run application and benchmark framework tests
+        run: |
+          uv run --locked --offline python -m unittest discover -s tests -v
+          uv run --locked --offline python -m unittest discover -s benchmark/tests -v
+      - name: Build the archived peer report
+        run: |
+          uv run --locked --offline python -m finanalyst_agent \
+            --llm-agent-prompt "Compare MSFT and Alphabet FY2024–FY2025 revenue and free cash flow." \
+            --archived --report-format html --report-format excel --report-dir "$RUNNER_TEMP/finanalyst-demo"

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "run_id": "4421ab2eae134bd98465402cb79f1c2c",
+  "status": "completed",
+  "termination": "completed",
+  "started_at": "2026-11-29T08:13:09.694233+00:00",
+  "ended_at": "2026-11-29T08:13:10.238010+00:00",
+  "elapsed_seconds": 0.543773,
+  "configured_model": "deepseek-flash",
+  "model_round_count": 1,
+  "model_request_count": 1,
+  "tool_call_count": 0,
+  "usage": {
+    "input_tokens": 582,
+    "output_tokens": 37,
+    "total_tokens": 619
+  },
+  "requests_with_unknown_usage": 0,
+  "limits": {
+    "model_rounds": 5,
+    "model_requests": 5,
+    "tool_calls": 4,
+    "retries_per_round": 2
+  },
+  "model_attempts": [
+    {
+      "round_number": 1,
+      "attempt_number": 1,
+      "status": "succeeded",
+      "model": "deepseek-flash",
+      "request_id": null,
+      "request_attempted": true,
+      "elapsed_seconds": 0.54305,
+      "usage": {
+        "input_tokens": 582,
+        "output_tokens": 37,
+        "total_tokens": 619
+      },
+      "error_code": null,
+      "http_status": null,
+      "retry_in_seconds": null
+    }
+  ],
+  "tools": [],
+  "partial_analysis": null,
+  "verification": {
+    "status": "not_applicable",
+    "checks": 0,
+    "corrections": 0,
+    "issues": []
+  },
+  "planning": {
+    "route": "assisted",
+    "input_bytes": 2443,
+    "decision": "clarify"
+  }
+}

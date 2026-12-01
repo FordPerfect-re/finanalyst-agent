@@ -1,0 +1,34 @@
+{
+  "case": "unsupported",
+  "category": "不支持公司",
+  "repetition": 1,
+  "run_id": "2fa4ff42ad4f48efa240e3864d05cfb6",
+  "directory": "unsupported-01",
+  "trace": "agent-runs/2fa4ff42ad4f48efa240e3864d05cfb6/trace.json",
+  "checks": {
+    "completed_with_answer": true,
+    "tool_sequence_and_errors": true,
+    "sec_sequence": true,
+    "report_count": true,
+    "model_attempts": true
+  },
+  "sec_request_count": 0,
+  "expected_sec_fault": null,
+  "unexpected_model_error_codes": [],
+  "status": "completed",
+  "termination": "completed",
+  "elapsed_seconds": 2.131846,
+  "model_round_count": 1,
+  "model_request_count": 1,
+  "tool_call_count": 0,
+  "usage": {
+    "input_tokens": 576,
+    "output_tokens": 283,
+    "total_tokens": 859
+  },
+  "requests_with_unknown_usage": 0,
+  "configured_model": "deepseek-flash",
+  "response_models": [
+    "deepseek-flash"
+  ]
+}

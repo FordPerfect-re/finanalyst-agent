@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "run_id": "46178318bfb44a2096f315d858ec9e73",
+  "status": "completed",
+  "termination": "completed",
+  "started_at": "2026-11-29T08:24:56.676782+00:00",
+  "ended_at": "2026-11-29T08:24:56.677714+00:00",
+  "elapsed_seconds": 0.000932,
+  "configured_model": null,
+  "model_round_count": 2,
+  "model_request_count": 2,
+  "tool_call_count": 1,
+  "usage": null,
+  "requests_with_unknown_usage": 2,
+  "limits": {
+    "model_rounds": 5,
+    "model_requests": 5,
+    "tool_calls": 4,
+    "retries_per_round": 2
+  },
+  "model_attempts": [
+    {
+      "round_number": 1,
+      "attempt_number": 1,
+      "status": "succeeded",
+      "model": null,
+      "request_id": null,
+      "request_attempted": true,
+      "elapsed_seconds": 4.4e-05,
+      "usage": null,
+      "error_code": null,
+      "http_status": null,
+      "retry_in_seconds": null
+    },
+    {
+      "round_number": 2,
+      "attempt_number": 1,
+      "status": "succeeded",
+      "model": null,
+      "request_id": null,
+      "request_attempted": true,
+      "elapsed_seconds": 9.5e-05,
+      "usage": null,
+      "error_code": null,
+      "http_status": null,
+      "retry_in_seconds": null
+    }
+  ],
+  "tools": [
+    {
+      "round_number": 1,
+      "tool_name": "analyze_msft",
+      "call_id": "replay-0",
+      "status": "succeeded",
+      "error_code": null,
+      "elapsed_seconds": 0.0003,
+      "report_relative_path": null
+    }
+  ],
+  "partial_analysis": null
+}

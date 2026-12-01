@@ -1,0 +1,6 @@
+{
+  "run_id": "cfc5277092754079bdaeb4d2901b316a",
+  "status": "partial_success",
+  "termination": "model_error",
+  "error": "incomplete_response: The DeepSeek output token limit was reached."
+}

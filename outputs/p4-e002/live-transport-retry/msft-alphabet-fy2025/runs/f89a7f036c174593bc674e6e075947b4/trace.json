@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "run_id": "f89a7f036c174593bc674e6e075947b4",
+  "status": "failed",
+  "termination": "peer_coverage_incomplete",
+  "started_at": "2026-12-01T05:46:10.805286+00:00",
+  "ended_at": "2026-12-01T05:46:22.776309+00:00",
+  "elapsed_seconds": 11.970796,
+  "configured_model": "deepseek-flash",
+  "model_round_count": 0,
+  "model_request_count": 0,
+  "tool_call_count": 2,
+  "usage": null,
+  "requests_with_unknown_usage": 0,
+  "limits": {
+    "model_rounds": 5,
+    "model_requests": 1,
+    "tool_calls": 4,
+    "retries_per_round": 2
+  },
+  "model_attempts": [],
+  "tools": [
+    {
+      "round_number": 0,
+      "tool_name": "analyze_msft",
+      "call_id": "plan-analyze_msft",
+      "status": "failed",
+      "error_code": "execution_failed",
+      "elapsed_seconds": 6.659772,
+      "report_relative_path": null
+    },
+    {
+      "round_number": 0,
+      "tool_name": "analyze_googl",
+      "call_id": "plan-analyze_googl",
+      "status": "failed",
+      "error_code": "execution_failed",
+      "elapsed_seconds": 5.301637,
+      "report_relative_path": null
+    }
+  ],
+  "partial_analysis": null,
+  "verification": {
+    "status": "unverified",
+    "checks": 0,
+    "corrections": 0,
+    "issues": []
+  },
+  "planning": {
+    "route": "fast",
+    "input_bytes": 0,
+    "decision": "execute",
+    "plan": {
+      "task_type": "query",
+      "company": "PEERS",
+      "fiscal_years": [
+        2025
+      ],
+      "metrics": [
+        "revenue",
+        "gross_profit_margin",
+        "free_cash_flow"
+      ],
+      "delivery": "answer",
+      "response_format": "markdown",
+      "money_unit": "USD_million",
+      "reconcile": false
+    },
+    "companies": [
+      "MSFT",
+      "GOOGL"
+    ]
+  },
+  "coverage": {
+    "status": "incomplete",
+    "requested": {
+      "fiscal_years": [
+        2025
+      ],
+      "recent_count": null,
+      "metrics": [
+        "revenue",
+        "gross_profit_margin",
+        "free_cash_flow"
+      ],
+      "delivery": "answer",
+      "reconcile": false,
+      "unsupported_delivery": false,
+      "conflicting": false,
+      "unresolved_addition": false
+    },
+    "delivered_years": [],
+    "delivered_metrics": [],
+    "unavailable": [],
+    "unmet": [
+      "MSFT:execution_failed",
+      "GOOGL:execution_failed"
+    ],
+    "companies": [
+      {
+        "ticker": "MSFT",
+        "status": "incomplete",
+        "fiscal_periods": [],
+        "delivered_metrics": [],
+        "unavailable": [],
+        "unmet": [
+          "execution_failed"
+        ]
+      },
+      {
+        "ticker": "GOOGL",
+        "status": "incomplete",
+        "fiscal_periods": [],
+        "delivered_metrics": [],
+        "unavailable": [],
+        "unmet": [
+          "execution_failed"
+        ]
+      }
+    ]
+  },
+  "task_status": "incomplete"
+}

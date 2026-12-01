@@ -1,0 +1,29 @@
+{
+  "case": "d07",
+  "verdict": "pass",
+  "checks": {
+    "route": true,
+    "decision": true,
+    "finished": true,
+    "model_path": true,
+    "planning_context": true,
+    "no_tools": true,
+    "limit_disclosed": true
+  },
+  "trace": "d07/runs/972dec4704624c30856f9df5f769d498/trace.json",
+  "sec_request_count": 0,
+  "planning": {
+    "route": "unsupported",
+    "input_bytes": 0,
+    "decision": "unsupported"
+  },
+  "status": "completed",
+  "termination": "completed",
+  "elapsed_seconds": 0.001583,
+  "model_round_count": 0,
+  "model_request_count": 0,
+  "tool_call_count": 0,
+  "usage": null,
+  "requests_with_unknown_usage": 0,
+  "response_models": []
+}

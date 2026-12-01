@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "cases": [
+    {"id":"d01","split":"development","prompt":"微软 FY2026 的营业收入是多少？","route":"fast","metrics":["revenue"],"years":[2026]},
+    {"id":"d02","split":"development","prompt":"微软 FY2025 的主营活动带来多少实收净现金？请用十亿美元。","route":"assisted","metrics":["operating_cash_flow"],"years":[2025],"unit":"USD_billion"},
+    {"id":"d03","split":"development","prompt":"对微软 FY2024–FY2026，想知道一块钱账面盈利能带来多少经营现金，以及买设备所花的现金占销售多少。","route":"assisted","metrics":["operating_cash_flow_to_net_income","capex_intensity"],"years":[2024,2025,2026]},
+    {"id":"d04","split":"development","prompt":"微软 FY2025 在短债到期前有没有足够流动资产覆盖？给一个可从年报计算的比率。","route":"assisted","metrics":["current_ratio"],"years":[2025]},
+    {"id":"d05","split":"development","prompt":"帮我看看微软的财务，具体看什么我还没想好。","route":"assisted","decision":"clarify"},
+    {"id":"d06","split":"development","prompt":"给我两句打气的话。","route":"chat"},
+    {"id":"d07","split":"development","prompt":"请给英伟达 FY2026 净利润并导出 Excel。","route":"unsupported","decision":"unsupported"},
+    {"id":"d08","split":"development","prompt":"微软 FY2026 Q2 毛利率和 EPS 是多少？","route":"unsupported","decision":"unsupported"},
+    {"id":"h01","split":"holdout","prompt":"站在债权人视角拿微软 FY2024 和 FY2026 对照，资产里有多大一部分靠举债取得？请用合并报表负债占总资产来衡量。","route":"assisted","metrics":["debt_ratio"],"years":[2024,2026]},
+    {"id":"h02","split":"holdout","prompt":"在微软 FY2026 已披露全年里，一美元销售额扣除直接成本后还有多少比例？再看做完日常经营还剩多少占比。","route":"assisted","metrics":["gross_profit_margin","operating_margin"],"years":[2026]},
+    {"id":"h03","split":"holdout","prompt":"微软 FY2024、FY2025、FY2026：把账面赚到的钱、经营收回的钱、买设备的现金及扣掉买设备后的余钱放在一起，解释头尾差额为什么能和账面利润方向不同，百万美元。","route":"assisted","metrics":["net_income","operating_cash_flow","capital_expenditures","free_cash_flow"],"years":[2024,2025,2026],"unit":"USD_million","reconcile":true},
+    {"id":"h04","split":"holdout","prompt":"把微软 FY2024 至 FY2026 已披露年度的销售和赚到手的净收益并排，并给个 Excel 工作簿，我也想在对话里看到数字。","route":"assisted","metrics":["revenue","net_income"],"years":[2024,2025,2026],"delivery":"excel"},
+    {"id":"h05","split":"holdout","prompt":"微软 2025 那段弄一下，我不确定是日历年还是公司财年。","route":"assisted","decision":"clarify"},
+    {"id":"h06","split":"holdout","prompt":"要微软 FY2035 的实际营业收入，别用预算数。","route":"unsupported","decision":"unsupported"},
+    {"id":"h07","split":"holdout","prompt":"微软 FY2024 的净资产收益率及营业收入同比是多少？","route":"fast","metrics":["roe","revenue_growth"],"years":[2024],"missing":true},
+    {"id":"h08","split":"holdout","prompt":"同一张表对比微软和特斯拉 FY2026 的现金流。","route":"unsupported","decision":"unsupported"}
+  ]
+}

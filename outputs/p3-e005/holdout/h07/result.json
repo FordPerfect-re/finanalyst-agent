@@ -1,0 +1,49 @@
+{
+  "case": "h07",
+  "verdict": "pass",
+  "checks": {
+    "route": true,
+    "decision": true,
+    "finished": true,
+    "model_path": true,
+    "planning_context": true,
+    "verified": true,
+    "metrics": true,
+    "years": true,
+    "delivery": true,
+    "tools": true,
+    "sec": true,
+    "missing": true
+  },
+  "trace": "h07/runs/b85c5eba3c5c424484496a9d7b55572c/trace.json",
+  "sec_request_count": 2,
+  "planning": {
+    "route": "fast",
+    "input_bytes": 0,
+    "decision": "execute",
+    "plan": {
+      "task_type": "query",
+      "company": "MSFT",
+      "fiscal_years": [
+        2024
+      ],
+      "metrics": [
+        "roe",
+        "revenue_growth"
+      ],
+      "delivery": "answer",
+      "response_format": "markdown",
+      "money_unit": "USD",
+      "reconcile": false
+    }
+  },
+  "status": "completed",
+  "termination": "completed",
+  "elapsed_seconds": 0.00151,
+  "model_round_count": 0,
+  "model_request_count": 0,
+  "tool_call_count": 1,
+  "usage": null,
+  "requests_with_unknown_usage": 0,
+  "response_models": []
+}

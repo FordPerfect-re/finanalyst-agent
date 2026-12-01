@@ -1,0 +1,2 @@
+Phase 1 JSON benchmark matched: 45 facts, 35 calculated results, 5 expected missing results.
+Excel matched: six sheets, three native charts, 47 source links, formats and freeze panes.

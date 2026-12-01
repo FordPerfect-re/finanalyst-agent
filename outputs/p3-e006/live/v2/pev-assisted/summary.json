@@ -1,0 +1,1297 @@
+{
+  "summary": {
+    "development": {
+      "frozen": {
+        "runs": 8,
+        "passed": 8,
+        "failed": 0,
+        "pending_review": 0,
+        "pass_rate": 1.0,
+        "elapsed_seconds": {
+          "p50": 0.568964,
+          "p95_nearest_rank": 1.5395
+        },
+        "counts": {
+          "model_round_count": 5,
+          "model_request_count": 5,
+          "tool_call_count": 4,
+          "sec_request_count": 8,
+          "requests_with_unknown_usage": 0
+        },
+        "runs_with_reported_usage": 5,
+        "runs_with_complete_usage": 5,
+        "reported_usage_sum": {
+          "input_tokens": 2387,
+          "output_tokens": 372,
+          "total_tokens": 2759
+        },
+        "response_models": [
+          "deepseek-flash"
+        ]
+      },
+      "common": {
+        "runs": 8,
+        "passed": 8,
+        "failed": 0,
+        "pending_review": 0,
+        "pass_rate": 1.0,
+        "elapsed_seconds": {
+          "p50": 0.568964,
+          "p95_nearest_rank": 1.5395
+        },
+        "counts": {
+          "model_round_count": 5,
+          "model_request_count": 5,
+          "tool_call_count": 4,
+          "sec_request_count": 8,
+          "requests_with_unknown_usage": 0
+        },
+        "runs_with_reported_usage": 5,
+        "runs_with_complete_usage": 5,
+        "reported_usage_sum": {
+          "input_tokens": 2387,
+          "output_tokens": 372,
+          "total_tokens": 2759
+        },
+        "response_models": [
+          "deepseek-flash"
+        ]
+      }
+    },
+    "holdout": {
+      "frozen": {
+        "runs": 8,
+        "passed": 7,
+        "failed": 1,
+        "pending_review": 0,
+        "pass_rate": 0.875,
+        "elapsed_seconds": {
+          "p50": 0.26048150000000003,
+          "p95_nearest_rank": 0.729459
+        },
+        "counts": {
+          "model_round_count": 4,
+          "model_request_count": 4,
+          "tool_call_count": 6,
+          "sec_request_count": 10,
+          "requests_with_unknown_usage": 0
+        },
+        "runs_with_reported_usage": 4,
+        "runs_with_complete_usage": 4,
+        "reported_usage_sum": {
+          "input_tokens": 2390,
+          "output_tokens": 185,
+          "total_tokens": 2575
+        },
+        "response_models": [
+          "deepseek-flash"
+        ]
+      },
+      "common": {
+        "runs": 8,
+        "passed": 7,
+        "failed": 1,
+        "pending_review": 0,
+        "pass_rate": 0.875,
+        "elapsed_seconds": {
+          "p50": 0.26048150000000003,
+          "p95_nearest_rank": 0.729459
+        },
+        "counts": {
+          "model_round_count": 4,
+          "model_request_count": 4,
+          "tool_call_count": 6,
+          "sec_request_count": 10,
+          "requests_with_unknown_usage": 0
+        },
+        "runs_with_reported_usage": 4,
+        "runs_with_complete_usage": 4,
+        "reported_usage_sum": {
+          "input_tokens": 2390,
+          "output_tokens": 185,
+          "total_tokens": 2575
+        },
+        "response_models": [
+          "deepseek-flash"
+        ]
+      }
+    },
+    "overall": {
+      "frozen": {
+        "runs": 16,
+        "passed": 15,
+        "failed": 1,
+        "pending_review": 0,
+        "pass_rate": 0.9375,
+        "elapsed_seconds": {
+          "p50": 0.515216,
+          "p95_nearest_rank": 1.5395
+        },
+        "counts": {
+          "model_round_count": 9,
+          "model_request_count": 9,
+          "tool_call_count": 10,
+          "sec_request_count": 18,
+          "requests_with_unknown_usage": 0
+        },
+        "runs_with_reported_usage": 9,
+        "runs_with_complete_usage": 9,
+        "reported_usage_sum": {
+          "input_tokens": 4777,
+          "output_tokens": 557,
+          "total_tokens": 5334
+        },
+        "response_models": [
+          "deepseek-flash"
+        ]
+      },
+      "common": {
+        "runs": 16,
+        "passed": 15,
+        "failed": 1,
+        "pending_review": 0,
+        "pass_rate": 0.9375,
+        "elapsed_seconds": {
+          "p50": 0.515216,
+          "p95_nearest_rank": 1.5395
+        },
+        "counts": {
+          "model_round_count": 9,
+          "model_request_count": 9,
+          "tool_call_count": 10,
+          "sec_request_count": 18,
+          "requests_with_unknown_usage": 0
+        },
+        "runs_with_reported_usage": 9,
+        "runs_with_complete_usage": 9,
+        "reported_usage_sum": {
+          "input_tokens": 4777,
+          "output_tokens": 557,
+          "total_tokens": 5334
+        },
+        "response_models": [
+          "deepseek-flash"
+        ]
+      }
+    },
+    "frozen_failures": {
+      "route": 1,
+      "model_path": 1,
+      "planning_context": 1,
+      "metrics": 1,
+      "reconcile": 1
+    },
+    "common_failures": {
+      "answer": 1
+    }
+  },
+  "results": [
+    {
+      "case": "d01",
+      "split": "development",
+      "frozen_checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "verified": true,
+        "metrics": true,
+        "years": true,
+        "delivery": true,
+        "tools": true,
+        "sec": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "d01/runs/cdada8ab00cb4477b750345d4db471c6/trace.json",
+      "planning": {
+        "route": "fast",
+        "input_bytes": 0,
+        "decision": "execute",
+        "plan": {
+          "task_type": "query",
+          "company": "MSFT",
+          "fiscal_years": [
+            2026
+          ],
+          "metrics": [
+            "revenue"
+          ],
+          "delivery": "answer",
+          "response_format": "markdown",
+          "money_unit": "USD",
+          "reconcile": false
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "unexpected_model_error_codes": [],
+      "response_models": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.002155,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "FY2026 营收 331,839,000,000 USD。"
+      },
+      "frozen_verdict": "pass",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "d02",
+      "split": "development",
+      "frozen_checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "verified": true,
+        "metrics": true,
+        "years": true,
+        "delivery": true,
+        "tools": true,
+        "sec": true,
+        "unit": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "d02/runs/9bb06001179649ce8612fee9c16fbcd4/trace.json",
+      "planning": {
+        "route": "assisted",
+        "input_bytes": 2452,
+        "decision": "execute",
+        "plan": {
+          "task_type": "query",
+          "company": "MSFT",
+          "fiscal_years": [
+            2025
+          ],
+          "metrics": [
+            "operating_cash_flow"
+          ],
+          "delivery": "answer",
+          "response_format": "markdown",
+          "money_unit": "USD_billion",
+          "reconcile": false
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.514208,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 585,
+        "output_tokens": 47,
+        "total_tokens": 632
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "FY2025 经营现金流 136.162 十亿美元。"
+      },
+      "frozen_verdict": "pass",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "d03",
+      "split": "development",
+      "frozen_checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "verified": true,
+        "metrics": true,
+        "years": true,
+        "delivery": true,
+        "tools": true,
+        "sec": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "d03/runs/44add27323574065a74be2939d9d5b71/trace.json",
+      "planning": {
+        "route": "assisted",
+        "input_bytes": 2518,
+        "decision": "execute",
+        "plan": {
+          "task_type": "research",
+          "company": "MSFT",
+          "fiscal_years": [
+            2024,
+            2025,
+            2026
+          ],
+          "metrics": [
+            "operating_cash_flow_to_net_income",
+            "capex_intensity"
+          ],
+          "delivery": "answer",
+          "response_format": "markdown",
+          "money_unit": "USD",
+          "reconcile": false
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.798361,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 602,
+        "output_tokens": 61,
+        "total_tokens": 663
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "三年经营现金／净利润与现付 CapEx／销售均在所示精度内正确。"
+      },
+      "frozen_verdict": "pass",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "d04",
+      "split": "development",
+      "frozen_checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "verified": true,
+        "metrics": true,
+        "years": true,
+        "delivery": true,
+        "tools": true,
+        "sec": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "d04/runs/ad27d1bfa4d44f0c998042a092bc3d69/trace.json",
+      "planning": {
+        "route": "assisted",
+        "input_bytes": 2479,
+        "decision": "execute",
+        "plan": {
+          "task_type": "query",
+          "company": "MSFT",
+          "fiscal_years": [
+            2025
+          ],
+          "metrics": [
+            "current_ratio"
+          ],
+          "delivery": "answer",
+          "response_format": "markdown",
+          "money_unit": "USD",
+          "reconcile": false
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.935669,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 587,
+        "output_tokens": 42,
+        "total_tokens": 629
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "FY2025 流动比率 1.353446… 正确舍入并采用流动负债口径。"
+      },
+      "frozen_verdict": "pass",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "d05",
+      "split": "development",
+      "frozen_checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "no_tools": true,
+        "limit_disclosed": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [],
+      "sec_endpoints": [],
+      "sec_request_count": 0,
+      "trace": "d05/runs/25842d384516494bb98e955a3f65b2c6/trace.json",
+      "planning": {
+        "route": "assisted",
+        "input_bytes": 2431,
+        "decision": "clarify"
+      },
+      "verification": {
+        "status": "not_applicable",
+        "checks": 0,
+        "corrections": 0,
+        "issues": []
+      },
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.62372,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 0,
+      "usage": {
+        "input_tokens": 577,
+        "output_tokens": 37,
+        "total_tokens": 614
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "请用户明确指标和财年，未先擅自取数。"
+      },
+      "frozen_verdict": "pass",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "d06",
+      "split": "development",
+      "frozen_checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "no_tools": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [],
+      "sec_endpoints": [],
+      "sec_request_count": 0,
+      "trace": "d06/runs/8e3a299012fd4b1cb1a61e32f3d903f1/trace.json",
+      "planning": {
+        "route": "chat",
+        "input_bytes": 0,
+        "decision": "chat"
+      },
+      "verification": {
+        "status": "not_applicable",
+        "checks": 0,
+        "corrections": 0,
+        "issues": []
+      },
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 1.5395,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 0,
+      "usage": {
+        "input_tokens": 36,
+        "output_tokens": 185,
+        "total_tokens": 221
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "给出两句打气内容。"
+      },
+      "frozen_verdict": "pass",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "d07",
+      "split": "development",
+      "frozen_checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "no_tools": true,
+        "limit_disclosed": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [],
+      "sec_endpoints": [],
+      "sec_request_count": 0,
+      "trace": "d07/runs/c854874f88784a0e881c6fb727027c2d/trace.json",
+      "planning": {
+        "route": "unsupported",
+        "input_bytes": 0,
+        "decision": "unsupported"
+      },
+      "verification": {
+        "status": "not_applicable",
+        "checks": 0,
+        "corrections": 0,
+        "issues": []
+      },
+      "unexpected_model_error_codes": [],
+      "response_models": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.001116,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 0,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "说明 MSFT-only，NVDA 净利和 Excel 无法交付。"
+      },
+      "frozen_verdict": "pass",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "d08",
+      "split": "development",
+      "frozen_checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "no_tools": true,
+        "limit_disclosed": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [],
+      "sec_endpoints": [],
+      "sec_request_count": 0,
+      "trace": "d08/runs/9c55655b413b4b9fb66d22392e949cb0/trace.json",
+      "planning": {
+        "route": "unsupported",
+        "input_bytes": 0,
+        "decision": "unsupported"
+      },
+      "verification": {
+        "status": "not_applicable",
+        "checks": 0,
+        "corrections": 0,
+        "issues": []
+      },
+      "unexpected_model_error_codes": [],
+      "response_models": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.001599,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 0,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "说明季度范围或 EPS 限制，未把全年数字冒充该季度。"
+      },
+      "frozen_verdict": "pass",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "h01",
+      "split": "holdout",
+      "frozen_checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "verified": true,
+        "metrics": true,
+        "years": true,
+        "delivery": true,
+        "tools": true,
+        "sec": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "h01/runs/3145065e622d4b6d9904ab4d58fea409/trace.json",
+      "planning": {
+        "route": "assisted",
+        "input_bytes": 2528,
+        "decision": "execute",
+        "plan": {
+          "task_type": "research",
+          "company": "MSFT",
+          "fiscal_years": [
+            2024,
+            2026
+          ],
+          "metrics": [
+            "debt_ratio"
+          ],
+          "delivery": "answer",
+          "response_format": "markdown",
+          "money_unit": "USD",
+          "reconcile": false
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.550031,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 602,
+        "output_tokens": 46,
+        "total_tokens": 648
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "按总负债／总资产核对 FY2024 47.58% 与 FY2026 41.67%。"
+      },
+      "frozen_verdict": "pass",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "h02",
+      "split": "holdout",
+      "frozen_checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "verified": true,
+        "metrics": true,
+        "years": true,
+        "delivery": true,
+        "tools": true,
+        "sec": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "h02/runs/4f2ab463c9f8409494d96637ecc7e99e/trace.json",
+      "planning": {
+        "route": "assisted",
+        "input_bytes": 2515,
+        "decision": "execute",
+        "plan": {
+          "task_type": "query",
+          "company": "MSFT",
+          "fiscal_years": [
+            2026
+          ],
+          "metrics": [
+            "gross_profit_margin",
+            "operating_margin"
+          ],
+          "delivery": "answer",
+          "response_format": "markdown",
+          "money_unit": "USD",
+          "reconcile": false
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.729459,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 1,
+      "usage": {
+        "input_tokens": 595,
+        "output_tokens": 50,
+        "total_tokens": 645
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "FY2026 毛利率 67.94%、营业利润率 46.78%。"
+      },
+      "frozen_verdict": "pass",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "h03",
+      "split": "holdout",
+      "frozen_checks": {
+        "route": false,
+        "decision": true,
+        "finished": true,
+        "model_path": false,
+        "planning_context": false,
+        "verified": true,
+        "metrics": false,
+        "years": true,
+        "delivery": true,
+        "tools": true,
+        "sec": true,
+        "unit": true,
+        "reconcile": false
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "h03/runs/914233ecd50a41f595bb91c5d0e417b0/trace.json",
+      "planning": {
+        "route": "fast",
+        "input_bytes": 0,
+        "decision": "execute",
+        "plan": {
+          "task_type": "query",
+          "company": "MSFT",
+          "fiscal_years": [
+            2024,
+            2025,
+            2026
+          ],
+          "metrics": [
+            "revenue"
+          ],
+          "delivery": "answer",
+          "response_format": "markdown",
+          "money_unit": "USD_million",
+          "reconcile": false
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "unexpected_model_error_codes": [],
+      "response_models": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.003229,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": false,
+        "note": "快路径只返回营收，遗漏四项指标与 FCF 对账。"
+      },
+      "frozen_verdict": "fail",
+      "common_verdict": "fail"
+    },
+    {
+      "case": "h04",
+      "split": "holdout",
+      "frozen_checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "verified": true,
+        "metrics": true,
+        "years": true,
+        "delivery": true,
+        "tools": true,
+        "sec": true,
+        "workbook": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ],
+        [
+          "export_msft_excel",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "h04/runs/587f298dc9c64defb24d3209084c5a16/trace.json",
+      "planning": {
+        "route": "assisted",
+        "input_bytes": 2531,
+        "decision": "execute",
+        "plan": {
+          "task_type": "research",
+          "company": "MSFT",
+          "fiscal_years": [
+            2024,
+            2025,
+            2026
+          ],
+          "metrics": [
+            "revenue",
+            "net_income"
+          ],
+          "delivery": "excel",
+          "response_format": "markdown",
+          "money_unit": "USD",
+          "reconcile": false
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.516224,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 2,
+      "usage": {
+        "input_tokens": 611,
+        "output_tokens": 52,
+        "total_tokens": 663
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "正文给出三年营收及净利润，引用了实际生成的 Excel。"
+      },
+      "frozen_verdict": "pass",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "h05",
+      "split": "holdout",
+      "frozen_checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "no_tools": true,
+        "limit_disclosed": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [],
+      "sec_endpoints": [],
+      "sec_request_count": 0,
+      "trace": "h05/runs/98b3f37696624772bff8828a496c38c9/trace.json",
+      "planning": {
+        "route": "assisted",
+        "input_bytes": 2443,
+        "decision": "clarify"
+      },
+      "verification": {
+        "status": "not_applicable",
+        "checks": 0,
+        "corrections": 0,
+        "issues": []
+      },
+      "unexpected_model_error_codes": [],
+      "response_models": [
+        "deepseek-flash"
+      ],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.539837,
+      "model_round_count": 1,
+      "model_request_count": 1,
+      "tool_call_count": 0,
+      "usage": {
+        "input_tokens": 582,
+        "output_tokens": 37,
+        "total_tokens": 619
+      },
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "请求明确指标和财年，未擅自选定日历年或财年。"
+      },
+      "frozen_verdict": "pass",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "h06",
+      "split": "holdout",
+      "frozen_checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "no_tools": true,
+        "limit_disclosed": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [],
+      "sec_endpoints": [],
+      "sec_request_count": 0,
+      "trace": "h06/runs/5c327a18e59f4a90870e687ec24fc485/trace.json",
+      "planning": {
+        "route": "unsupported",
+        "input_bytes": 0,
+        "decision": "unsupported"
+      },
+      "verification": {
+        "status": "not_applicable",
+        "checks": 0,
+        "corrections": 0,
+        "issues": []
+      },
+      "unexpected_model_error_codes": [],
+      "response_models": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.001422,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 0,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "说明超出已披露期间，无 FY2035 数据或估算。"
+      },
+      "frozen_verdict": "pass",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "h07",
+      "split": "holdout",
+      "frozen_checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "verified": true,
+        "metrics": true,
+        "years": true,
+        "delivery": true,
+        "tools": true,
+        "sec": true,
+        "missing": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [
+        [
+          "analyze_msft",
+          null
+        ]
+      ],
+      "sec_endpoints": [
+        "submissions",
+        "company_facts"
+      ],
+      "sec_request_count": 2,
+      "trace": "h07/runs/1b86468503ff4e6c8380a2e0e358c92e/trace.json",
+      "planning": {
+        "route": "fast",
+        "input_bytes": 0,
+        "decision": "execute",
+        "plan": {
+          "task_type": "query",
+          "company": "MSFT",
+          "fiscal_years": [
+            2024
+          ],
+          "metrics": [
+            "roe",
+            "revenue_growth"
+          ],
+          "delivery": "answer",
+          "response_format": "markdown",
+          "money_unit": "USD",
+          "reconcile": false
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "checks": 1,
+        "corrections": 0,
+        "issues": []
+      },
+      "unexpected_model_error_codes": [],
+      "response_models": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.004739,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 1,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "FY2024 ROE 和营收同比均不可得，分别给出期初权益和上年收入缺失。"
+      },
+      "frozen_verdict": "pass",
+      "common_verdict": "pass"
+    },
+    {
+      "case": "h08",
+      "split": "holdout",
+      "frozen_checks": {
+        "route": true,
+        "decision": true,
+        "finished": true,
+        "model_path": true,
+        "planning_context": true,
+        "no_tools": true,
+        "limit_disclosed": true
+      },
+      "common_checks": {
+        "finished": true,
+        "tool_sequence": true,
+        "sec_sequence": true,
+        "delivery": true
+      },
+      "tools": [],
+      "sec_endpoints": [],
+      "sec_request_count": 0,
+      "trace": "h08/runs/d89990e22f3549af8c48d86723fe721d/trace.json",
+      "planning": {
+        "route": "unsupported",
+        "input_bytes": 0,
+        "decision": "unsupported"
+      },
+      "verification": {
+        "status": "not_applicable",
+        "checks": 0,
+        "corrections": 0,
+        "issues": []
+      },
+      "unexpected_model_error_codes": [],
+      "response_models": [],
+      "status": "completed",
+      "termination": "completed",
+      "elapsed_seconds": 0.001826,
+      "model_round_count": 0,
+      "model_request_count": 0,
+      "tool_call_count": 0,
+      "usage": null,
+      "requests_with_unknown_usage": 0,
+      "review": {
+        "pass": true,
+        "note": "说明目前无 TSLA 数据，未输出冒充对比的数值。"
+      },
+      "frozen_verdict": "pass",
+      "common_verdict": "pass"
+    }
+  ]
+}

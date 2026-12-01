@@ -27,7 +27,7 @@ from test_tool_calling import function, reply
 
 
 ROOT = Path(__file__).resolve().parents[1]
-TASKS = {case["id"]: case["prompt"] for case in json.loads((ROOT / "benchmark/tasks.json").read_text())["cases"]}
+TASKS = {case["id"]: case["prompt"] for case in json.loads((ROOT / "benchmark/tasks.json").read_text(encoding="utf-8"))["cases"]}
 CONTACT = "Fixture analyst contact@example.test"
 E001 = ROOT / "outputs/p3-e001/live-v1-network"
 E002 = ROOT / "outputs/p3-e002/langgraph-live"
@@ -156,8 +156,8 @@ class PEVTests(unittest.TestCase):
 
     def test_historical_units_sources_and_year_misattribution_are_rejected(self):
         plan, years, evidence, claims = self._claims(TASKS["research"])
-        first = (E001 / "research-01/answer.md").read_text()
-        third = (E001 / "research-03/answer.md").read_text()
+        first = (E001 / "research-01/answer.md").read_text(encoding="utf-8")
+        third = (E001 / "research-03/answer.md").read_text(encoding="utf-8")
         self.assertIn("FY2024 → FY2026，美元", first)
         self.assertFalse(any(accession in first for accession in evidence.filings.values()))
         delta = next(claim for claim in claims if claim.from_year and claim.metric == "operating_cash_flow")
@@ -174,7 +174,7 @@ class PEVTests(unittest.TestCase):
 
     def test_historical_investment_cycle_statement_is_outside_verification_contract(self):
         plan, years, evidence, claims = self._claims(TASKS["research"])
-        original = (E002 / "research-01/answer.md").read_text()
+        original = (E002 / "research-01/answer.md").read_text(encoding="utf-8")
         sentence = next(line for line in original.splitlines() if "同一个扩张性投资周期" in line)
         self.assertEqual(verify_claims(plan, years, evidence, (*claims, sentence)), ("unsupported_claim",))
         result = self._run(TASKS["research"])
@@ -204,7 +204,7 @@ class PEVTests(unittest.TestCase):
 
     def test_old_sec_timeout_failures_stop_after_first_attempt_and_keep_reason(self):
         for root, case in ((E001, "sec-timeout-03"), (E002, "sec-timeout-02")):
-            results = json.loads((root / "results.json").read_text())
+            results = json.loads((root / "results.json").read_text(encoding="utf-8"))
             old = next(item for item in results if item["directory"] == case)
             self.assertGreater(old["sec_request_count"], 2)
 
@@ -220,7 +220,7 @@ class PEVTests(unittest.TestCase):
                          ("sec_timeout", "data_unavailable", 0))
         self.assertEqual(self.sec.call_count, 2)
         self.assertEqual([item.error_code for item in result.executions], ["execution_failed"])
-        trace = self._persist(result).trace.read_text()
+        trace = self._persist(result).trace.read_text(encoding="utf-8")
         self.assertEqual(json.loads(trace)["tools"][0]["detail_code"], "sec_timeout")
         self.assertNotIn("private upstream detail", trace)
         self.assertFalse(self.report_root.exists())

@@ -182,9 +182,9 @@ class LangGraphHarnessTests(unittest.TestCase):
         workbook = load_workbook(result["tools"][1]["report_path"], read_only=True)
         self.addCleanup(workbook.close)
         self.assertEqual(workbook["Income Statement"]["D7"].value, 331_839_000_000)
-        analysis = json.loads(Path(result["partial_analysis_path"]).read_text())
+        analysis = json.loads(Path(result["partial_analysis_path"]).read_text(encoding="utf-8"))
         self.assertEqual((analysis["company"]["ticker"], len(analysis["facts"])), ("MSFT", 45))
-        trace = Path(result["trace_path"]).read_text()
+        trace = Path(result["trace_path"]).read_text(encoding="utf-8")
         for text in ("Private graph prompt", "private graph reasoning", "private transport error", CONTACT, SECRET):
             self.assertNotIn(text, trace)
 

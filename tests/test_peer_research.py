@@ -149,7 +149,7 @@ class PeerResearchTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             saved = persist_run(result.run, Path(directory).resolve(), registered_tools=result.registered_tools,
                                 sec_user_agent="fixture")
-            self.assertEqual(tuple(json.loads(saved.partial_analysis.read_text())), ("MSFT",))
+            self.assertEqual(tuple(json.loads(saved.partial_analysis.read_text(encoding="utf-8"))), ("MSFT",))
 
     def test_provider_fiscal_window_gap_marks_only_affected_year_for_each_company(self):
         result = self.research("比较微软和 Alphabet FY2025、FY2026 的营收。")

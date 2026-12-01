@@ -59,7 +59,7 @@ class RunTraceTests(unittest.TestCase):
                 status = error.code
         output = json.loads(stdout.getvalue())
         trace_path = Path(output["trace_path"]) if output["trace_path"] else None
-        return status, output, json.loads(trace_path.read_text()) if trace_path is not None else None
+        return status, output, json.loads(trace_path.read_text(encoding="utf-8")) if trace_path is not None else None
 
     def test_completed_run_has_unique_trace_and_timing(self):
         self.http.side_effect = [reply("stop", content="private-model-text") for _ in range(2)]
@@ -75,7 +75,7 @@ class RunTraceTests(unittest.TestCase):
         self.assertGreaterEqual(trace["elapsed_seconds"], trace["model_attempts"][0]["elapsed_seconds"])
         self.assertEqual((trace["model_request_count"], trace["tool_call_count"]), (1, 0))
         self.assertEqual(trace["usage"], {"input_tokens": 10, "output_tokens": 4, "total_tokens": 14})
-        self.assertNotIn("private-", Path(output["trace_path"]).read_text())
+        self.assertNotIn("private-", Path(output["trace_path"]).read_text(encoding="utf-8"))
 
     def test_connection_and_rate_limit_retry_the_same_round(self):
         self.http.side_effect = [URLError(OSError("offline")), http_error(429, retry_after="2"), reply("stop", content="Done")]
@@ -151,7 +151,7 @@ class RunTraceTests(unittest.TestCase):
         self.assertEqual(trace["tools"][1]["report_relative_path"], workbook.relative_to(self.report_root).as_posix())
         analysis_path = Path(output["partial_analysis_path"])
         self.assertEqual(analysis_path.name, trace["partial_analysis"])
-        analysis = json.loads(analysis_path.read_text())
+        analysis = json.loads(analysis_path.read_text(encoding="utf-8"))
         self.assertEqual(analysis["company"]["ticker"], "MSFT")
         self.assertEqual(len(analysis["facts"]), 45)
         self.assertEqual(self.http.call_args_list[-2].args[0].data, self.http.call_args_list[-1].args[0].data)
@@ -169,7 +169,7 @@ class RunTraceTests(unittest.TestCase):
         self.http.side_effect = [calls(unregistered, invalid), http_error(401, request_id=SECRET)]
         status, output, trace = self.run_cli(prompt=f"Private prompt with {SECRET}")
         self.assertEqual(status, 1)
-        raw = Path(output["trace_path"]).read_text()
+        raw = Path(output["trace_path"]).read_text(encoding="utf-8")
         for text in (SECRET, "Authorization", "Bearer", CONTACT, "Private prompt", "requires an empty JSON object"):
             self.assertNotIn(text, raw)
         self.assertEqual([tool["error_code"] for tool in trace["tools"]], ["unknown_tool", "invalid_arguments"])
@@ -181,7 +181,12 @@ class RunTraceTests(unittest.TestCase):
     def test_unavailable_trace_directory_reports_failure_without_losing_workbook(self):
         outside = self.directory / "outside"
         outside.mkdir()
-        (self.directory / "agent-runs").symlink_to(outside, target_is_directory=True)
+        try:
+            (self.directory / "agent-runs").symlink_to(outside, target_is_directory=True)
+        except OSError as error:
+            if getattr(error, "winerror", None) == 1314:
+                self.skipTest("Windows account lacks permission to create symbolic links")
+            raise
         self.http.side_effect = [calls(function()), calls(export_call()), reply("stop", content="Done")]
         status, output, trace = self.run_cli()
         self.assertEqual((status, trace), (1, None))
@@ -211,5 +216,5 @@ class RunTraceTests(unittest.TestCase):
         self.assertEqual(requests[1]["messages"][1]["reasoning_content"], "private-step-one")
         self.assertEqual([requests[2]["messages"][index]["reasoning_content"] for index in (1, 3)],
                          ["private-step-one", "private-step-two"])
-        self.assertNotIn("private-step", Path(output["trace_path"]).read_text())
+        self.assertNotIn("private-step", Path(output["trace_path"]).read_text(encoding="utf-8"))
         self.assertNotIn("private-step", json.dumps(output))

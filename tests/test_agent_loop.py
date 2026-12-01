@@ -105,14 +105,21 @@ class AgentTests(unittest.TestCase):
         self.sec.assert_not_called()
         self.assertFalse(self.report_root.exists())
 
-    def test_export_without_analysis_or_through_symlink_is_refused(self):
+    def test_export_without_analysis_is_refused(self):
         early = self.registry.execute(ToolCall("early", "export_msft_excel", "{}"))
         self.assertEqual(early.error, "analysis_required")
         self.sec.assert_not_called()
+
+    def test_export_through_symlink_is_refused(self):
         outside = self.directory / "outside"
         outside.mkdir()
         parent_link = self.directory / "link"
-        parent_link.symlink_to(outside, target_is_directory=True)
+        try:
+            parent_link.symlink_to(outside, target_is_directory=True)
+        except OSError as error:
+            if getattr(error, "winerror", None) == 1314:
+                self.skipTest("Windows account lacks permission to create symbolic links")
+            raise
         registry = financial_tools.create_financial_tools("Local contact", report_root=parent_link / "agent")
         self.assertIsNone(registry.execute(ToolCall("analysis", "analyze_msft", "{}")).error)
         result = registry.execute(ToolCall("export", "export_msft_excel", "{}"))

@@ -56,7 +56,7 @@ class ProductResearchTests(unittest.TestCase):
         self.assertEqual(output["coverage"]["status"], "complete")
 
     def test_h03_and_new_cash_flow_wording_reject_plan_with_omitted_metrics(self):
-        historical = next(case["prompt"] for case in json.loads(CASES.read_text())["cases"] if case["id"] == "h03")
+        historical = next(case["prompt"] for case in json.loads(CASES.read_text(encoding="utf-8"))["cases"] if case["id"] == "h03")
         self.set_plan(metrics=["net_income", "free_cash_flow"], unit="USD_million")
         for prompt in (historical, CASH_REPHRASE):
             with self.subTest(prompt=prompt):
@@ -79,7 +79,7 @@ class ProductResearchTests(unittest.TestCase):
         self.assertIn('"money_unit":"USD_million"', self.model.plan_json.call_args.args[0])
 
     def test_historical_and_rephrased_joint_delivery_reject_path_only_plan(self):
-        historical = next(case["prompt"] for case in json.loads(CASES.read_text())["cases"] if case["id"] == "h04")
+        historical = next(case["prompt"] for case in json.loads(CASES.read_text(encoding="utf-8"))["cases"] if case["id"] == "h04")
         self.set_plan(metrics=[], delivery="excel_path")
         for prompt in (historical, REPORT_REPHRASE):
             with self.subTest(prompt=prompt):

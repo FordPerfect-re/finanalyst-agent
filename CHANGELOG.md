@@ -4,6 +4,8 @@
 
 ## Phase 4 · Product Architecture
 
+- **v0.12.1**。Windows 使用 PEV 检查点时显示平台要求。测试显式读取 UTF-8，并在 Windows 拒绝创建符号链接时跳过对应测试。离线 CI 新增 Windows。
+
 - **P4-E005-FIX · SYNC-035 后启动**。真实模型修复前复现了同题过度澄清。明确多财年、多指标及金额缩放约定，新增 JSON 结构、范围与覆盖拒绝诊断。修复后一次真实模型请求、820 Token，固定 SEC 归档核验完整。192/192 项自动化测试通过，四条历史路径 Benchmark v1 各 24/24。保留原始失败，实时 SEC 双公司核验通过，公开发布准备中。[证据](outputs/p4-e005-fix/README.md)
 - **P4-E005 · SYNC-035**。总控批准本地发布候选验收，暂缓正式结项，启动发布前质量检查。
 - **P4-E005 · SYNC-034 后启动**。交付双语 README、技术文档、归档 CLI、GitHub CI 及本地发布候选。从干净环境验证 190/190 项测试与归档演示，保留两次真实 DeepSeek 规划证据。GitHub 发布与许可证待确认。[证据](outputs/p4-e005/README.md)

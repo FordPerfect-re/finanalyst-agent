@@ -104,6 +104,8 @@ v1 离线回放使用固定模型响应和 SEC 归档，每种 Harness 对 8 个
 
 安装 uv 后，在项目根目录执行以下命令。Python 3.12 环境和依赖由锁文件管理。
 
+Windows、macOS 和 Linux 均可运行归档演示。PEV 检查点（`--checkpoint-dir`、`--resume-task`、`--checkpoint-status` 和 `--pause-after`）需要 macOS 或 Linux。使用 Windows PowerShell 时，将下方每条 CLI 命令写成一行，并省去 Bash 的续行反斜杠。
+
 ```bash
 uv sync --locked
 uv run --locked streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8514 --server.headless true

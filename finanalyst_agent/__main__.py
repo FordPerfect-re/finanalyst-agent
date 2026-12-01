@@ -152,9 +152,9 @@ def main() -> None:
         metavar="TEXT",
         help="Run a bounded financial research task with optional HTML or Excel reports.",
     )
-    modes.add_argument("--resume-task", metavar="ID", help="Continue a saved PEV task.")
-    modes.add_argument("--checkpoint-status", metavar="ID", help="Inspect a saved PEV task.")
-    parser.add_argument("--checkpoint-dir", type=Path, help="Use a private SQLite checkpoint directory for PEV.")
+    modes.add_argument("--resume-task", metavar="ID", help="Continue a saved PEV task (macOS/Linux).")
+    modes.add_argument("--checkpoint-status", metavar="ID", help="Inspect a saved PEV task (macOS/Linux).")
+    parser.add_argument("--checkpoint-dir", type=Path, help="Use a private SQLite checkpoint directory for PEV (macOS/Linux).")
     parser.add_argument("--pause-after", choices=("analysis", "verification", "report"), help="Pause after saving a checkpoint.")
     parser.add_argument("--checkpoint-tool-budget", type=int, help="Override the tool budget when starting a saved PEV task.")
     parser.add_argument(
@@ -191,6 +191,8 @@ def main() -> None:
             parser.error("Checkpoint mode requires PEV.")
         if args.checkpoint_status and args.pause_after:
             parser.error("--pause-after requires start or resume.")
+        if sys.platform == "win32":
+            parser.exit(1, "Checkpoint error: PEV checkpoints require macOS or Linux.\n")
         from .checkpoint import RecoveryError, checkpoint_task
 
         try:

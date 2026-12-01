@@ -8,14 +8,19 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stderr
+from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
 from openpyxl import load_workbook
 
-from finanalyst_agent import checkpoint, edgar, pev_harness
+from finanalyst_agent import edgar, pev_harness
 from finanalyst_agent.__main__ import main
 from test_analysis import sec_fixtures
+
+if sys.platform != "win32":
+    from finanalyst_agent import checkpoint
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,6 +73,25 @@ def worker(events: Path, mode: str, args: list[str]):
         main()
 
 
+class CheckpointPlatformTests(unittest.TestCase):
+    def test_windows_checkpoint_commands_exit_before_importing_recovery(self):
+        for options in (
+            ["--checkpoint-dir", "checkpoints", "--agent-harness", "pev", "--llm-agent-prompt", PROMPT],
+            ["--resume-task", "task-id", "--pause-after", "analysis"],
+            ["--checkpoint-status", "task-id"],
+        ):
+            with self.subTest(options=options):
+                stderr = StringIO()
+                with (patch("sys.platform", "win32"),
+                      patch.dict(sys.modules, {"finanalyst_agent.checkpoint": None}),
+                      patch("sys.argv", ["finanalyst-agent", *options]), redirect_stderr(stderr),
+                      self.assertRaises(SystemExit) as exit_status):
+                    main()
+                self.assertEqual(exit_status.exception.code, 1)
+                self.assertEqual(stderr.getvalue(), "Checkpoint error: PEV checkpoints require macOS or Linux.\n")
+
+
+@unittest.skipIf(sys.platform == "win32", "PEV checkpoint recovery uses POSIX file locking and permissions")
 class RecoveryTests(unittest.TestCase):
     def setUp(self):
         self.base = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
@@ -78,8 +102,9 @@ class RecoveryTests(unittest.TestCase):
         return subprocess.run(
             [sys.executable, str(Path(__file__).resolve()), str(self.events), mode,
              "--checkpoint-dir", str(self.root), "--sec-user-agent", CONTACT, *args],
-            capture_output=True, text=True, timeout=15,
-            env={**os.environ, "PYTHONPATH": str(ROOT), "DEEPSEEK_API_KEY": SECRET, "LANGSMITH_TRACING": "true"},
+            capture_output=True, encoding="utf-8", timeout=15,
+            env={**os.environ, "PYTHONPATH": str(ROOT), "PYTHONIOENCODING": "utf-8",
+                 "DEEPSEEK_API_KEY": SECRET, "LANGSMITH_TRACING": "true"},
             cwd=ROOT,
         )
 
@@ -97,7 +122,7 @@ class RecoveryTests(unittest.TestCase):
         return json.loads(process.stdout)
 
     def event_names(self):
-        return [line.split()[1] for line in self.events.read_text().splitlines()]
+        return [line.split()[1] for line in self.events.read_text(encoding="utf-8").splitlines()]
 
     def test_pause_inspect_and_resume_through_independent_processes(self):
         first, task = self.start("--pause-after", "analysis")
@@ -119,7 +144,7 @@ class RecoveryTests(unittest.TestCase):
         self.addCleanup(workbook.close)
         self.assertEqual(workbook["Income Statement"]["D7"].value, 331_839_000_000)
         self.assertEqual(self.event_names(), ["submissions", "facts", "export"])
-        self.assertEqual(len({line.split()[0] for line in self.events.read_text().splitlines()}), 2)
+        self.assertEqual(len({line.split()[0] for line in self.events.read_text(encoding="utf-8").splitlines()}), 2)
 
     def test_crash_after_analysis_journal_commit_resumes_without_fetch(self):
         first, task = self.start(mode="recorded")
@@ -155,7 +180,7 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(self.output(first)["max_tool_calls"], 1)
         result = self.output(self.resume(task), 1)
         self.assertEqual((result["status"], result["termination"], result["tool_call_count"]), ("partial_success", "tool_limit", 1))
-        analysis = json.loads(Path(result["partial_analysis_path"]).read_text())
+        analysis = json.loads(Path(result["partial_analysis_path"]).read_text(encoding="utf-8"))
         self.assertEqual(analysis["company"]["ticker"], "MSFT")
         self.assertEqual(self.event_names(), ["submissions", "facts"])
 

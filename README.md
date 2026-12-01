@@ -104,6 +104,8 @@ Release follow-up passed **192/192 automated tests**. Cross-process recovery pas
 
 Install uv and run these commands in the repository root. The lockfile specifies the Python 3.12 environment and dependencies.
 
+The archived demo can run on Windows, macOS and Linux. PEV checkpoints (`--checkpoint-dir`, `--resume-task`, `--checkpoint-status` and `--pause-after`) require macOS or Linux. In Windows PowerShell, put each CLI command on one line and omit the Bash continuation backslashes.
+
 ```bash
 uv sync --locked
 uv run --locked streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8514 --server.headless true

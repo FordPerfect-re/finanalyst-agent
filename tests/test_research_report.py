@@ -38,7 +38,7 @@ class ResearchReportTests(unittest.TestCase):
     def setUp(self):
         self.directory = Path(self.enterContext(TemporaryDirectory())).resolve()
         submissions, facts = sec_fixtures()
-        alphabet = json.loads(FIXTURE.read_text())["GOOGL"]
+        alphabet = json.loads(FIXTURE.read_text(encoding="utf-8"))["GOOGL"]
         self.payloads = {
             MSFT.submissions_url: submissions, MSFT.company_facts_url: {"facts": {"us-gaap": facts}},
             ALPHABET.submissions_url: alphabet["submissions"], ALPHABET.company_facts_url: alphabet["company_facts"],
@@ -59,13 +59,13 @@ class ResearchReportTests(unittest.TestCase):
         paths = self.artifacts(result)
         self.assertEqual(set(paths), {"html", "json"})
         self.assertEqual((result.status, result.run.model_request_count, len(result.run.executions)), ("completed", 0, 1))
-        html = paths["html"].read_text()
+        html = paths["html"].read_text(encoding="utf-8")
         for text in ("核心摘要", "核心财务指标", "盈利能力", "经营现金流", "现金资本支出", "研究结论",
                      "数据来源", "算术关系", "2025-07-01", "331.839", "缺少 FY2023"):
             self.assertIn(text, html)
         self.assertNotIn("<script", html)
         self.assertNotIn("<link", html)
-        data = json.loads(paths["json"].read_text())
+        data = json.loads(paths["json"].read_text(encoding="utf-8"))
         self.assertEqual(data["fiscal_years"], [2024, 2025, 2026])
         self.assertEqual(data["companies"][0]["periods"][0]["metrics"]["revenue_growth"]["value"], None)
         self.assertEqual(HtmlPoints(html).points.get(("MSFT", 2024, "revenue_growth")), None)
@@ -77,7 +77,7 @@ class ResearchReportTests(unittest.TestCase):
         self.assertEqual((result.status, set(paths)), ("completed", {"excel", "json", "html"}))
         self.assertEqual(result.reports, (paths["excel"],))
         self.assertEqual(self.sec.call_count, 4)
-        data = json.loads(paths["json"].read_text())
+        data = json.loads(paths["json"].read_text(encoding="utf-8"))
         self.assertEqual(data["fiscal_years"], [2024, 2025])
         self.assertEqual([company["ticker"] for company in data["companies"]], ["MSFT", "GOOGL"])
         with paths["excel"].open("rb") as source:
@@ -100,8 +100,8 @@ class ResearchReportTests(unittest.TestCase):
 
     def test_chart_points_html_workbook_and_raw_facts_reconcile_to_json(self):
         paths = self.artifacts(self.task("微软与 Alphabet FY2024–FY2025 同业研究", report_formats=("html", "excel")))
-        data = json.loads(paths["json"].read_text())
-        markup = paths["html"].read_text()
+        data = json.loads(paths["json"].read_text(encoding="utf-8"))
+        markup = paths["html"].read_text(encoding="utf-8")
         metrics = {key for chart in data["charts"] for key in chart["metrics"]}
         chart_points = {}
         rows = {}
@@ -146,7 +146,7 @@ class ResearchReportTests(unittest.TestCase):
         result = self.task("交付微软 FY2025 的 Excel 比较工作簿。")
         self.assertEqual(result.status, "completed")
         paths = self.artifacts(result)
-        data = json.loads(paths["json"].read_text())
+        data = json.loads(paths["json"].read_text(encoding="utf-8"))
         company, = data["companies"]
         period, = company["periods"]
         self.assertEqual(data["fiscal_years"], [2025])
@@ -160,10 +160,10 @@ class ResearchReportTests(unittest.TestCase):
         result = self.task("比较微软与 Alphabet FY2025–FY2026 营收并交付 HTML 和 Excel。")
         self.assertEqual(result.status, "partial_success")
         paths = self.artifacts(result)
-        data = json.loads(paths["json"].read_text())
+        data = json.loads(paths["json"].read_text(encoding="utf-8"))
         self.assertEqual(data["coverage"]["unmet"], ["GOOGL:fiscal_year:FY2026"])
-        self.assertNotIn(("GOOGL", 2026, "free_cash_flow"), HtmlPoints(paths["html"].read_text()).points)
-        self.assertIn("部分完成", paths["html"].read_text())
+        self.assertNotIn(("GOOGL", 2026, "free_cash_flow"), HtmlPoints(paths["html"].read_text(encoding="utf-8")).points)
+        self.assertIn("部分完成", paths["html"].read_text(encoding="utf-8"))
         book = load_workbook(paths["excel"])
         self.addCleanup(book.close)
         self.assertEqual((book["Comparison"]["A9"].value, book["Comparison"]["B9"].value), (2026, "GOOGL"))
@@ -182,7 +182,7 @@ class ResearchReportTests(unittest.TestCase):
             result = self.task("微软 FY2025 HTML 和 Excel 财务研究报告。")
         self.assertEqual((result.status, result.bundle.missing_formats), ("partial_success", ("excel",)))
         paths = self.artifacts(result)
-        data = json.loads(paths["json"].read_text())
+        data = json.loads(paths["json"].read_text(encoding="utf-8"))
         self.assertIn("report:excel:unavailable", data["coverage"]["unmet"])
         self.assertEqual(set(paths), {"html", "json"})
         self.assertEqual(result.reports, ())
@@ -214,4 +214,4 @@ class ResearchReportTests(unittest.TestCase):
         self.assertEqual((run["status"], run["model_request_count"], run["planning"]["data_mode"]),
                          ("completed", 0, "archived"))
         data = next(item for item in run["report_bundle"]["artifacts"] if item["format"] == "json")
-        self.assertEqual(json.loads(Path(data["path"]).read_text())["data_origin"]["mode"], "archived")
+        self.assertEqual(json.loads(Path(data["path"]).read_text(encoding="utf-8"))["data_origin"]["mode"], "archived")

@@ -44,9 +44,11 @@ footer{color:var(--muted);margin-bottom:20px} .method{max-width:70ch;white-space
 @media print{body,header{background:white;color:var(--ink)}header p,.eyebrow{color:var(--ink)}nav{display:none}section,figure{break-inside:avoid} main,.frame{width:100%}}
 """
 _STATUS = {"complete": "已完成", "partial": "部分完成", "incomplete": "未完成"}
-_ISSUER_COLORS = ("#087b80", "#3656a0", "#9f5021")
+_ISSUER_COLORS = ("#087b80", "#3656a0", "#9f5021", "#7854a0", "#31643b", "#a23960",
+                  "#3e6d86", "#766321", "#76443a", "#516d28", "#404e67", "#925233")
 _MARGIN_COLORS = ("#0a7777", "#4258a6", "#9e581b")
-_DASHES = ("", "7 4", "2 4")
+_DASHES = ("", "7 4", "2 4", "9 3 2 3", "12 5", "5 2", "3 2 9 2", "8 6", "1 3",
+           "6 2 1 2", "11 2 3 2", "3 6")
 
 
 def _table(headers, rows):
@@ -129,8 +131,8 @@ def _chart(data, spec):
             if not any(value is not None for value in values):
                 continue
             label = company["ticker"] if len(metrics) == 1 else f'{company["ticker"]} {data["metrics"][metric]["label"]}'
-            color = _ISSUER_COLORS[index] if len(metrics) == 1 else _MARGIN_COLORS[metric_index]
-            series.append((company["ticker"], metric, label, color, _DASHES[index], values))
+            color = _ISSUER_COLORS[index % len(_ISSUER_COLORS)] if len(metrics) == 1 else _MARGIN_COLORS[metric_index]
+            series.append((company["ticker"], metric, label, color, _DASHES[index % len(_DASHES)], values))
     beginning = f'<figure id="{chart_id}"><h3>{title}</h3><small>{unit_label} · FY 为各公司独立财年</small>'
     if not series:
         return beginning + "<p>所选财年缺少可绘制数据。</p></figure>"

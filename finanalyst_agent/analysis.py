@@ -1,6 +1,7 @@
 """Financial analysis service and its versioned JSON representation."""
 
 from dataclasses import dataclass
+from datetime import date
 
 from .edgar import (
     BALANCE_SHEET_TAGS,
@@ -8,6 +9,7 @@ from .edgar import (
     INCOME_STATEMENT_TAGS,
     REVENUE_UNIT,
     AnnualStatements,
+    _actual_period_kind,
     fetch_msft_annual_statements,
     fetch_annual_statements,
     filing_index_url,
@@ -77,7 +79,7 @@ class FinancialAnalysis:
             "facts": _serialize_facts(self.statements, self.issuer),
             "annual_metrics": [
                 {
-                    "fiscal_year": row.period_end.year,
+                    "fiscal_year": self.statements.fiscal_years.get(row.period_end.isoformat(), row.period_end.year),
                     "period_start": row.period_start.isoformat(),
                     "period_end": row.period_end.isoformat(),
                     "metrics": {
@@ -112,7 +114,11 @@ def analyze_msft_statements(statements: AnnualStatements) -> FinancialAnalysis:
 
 def analyze_company(symbol: str, user_agent: str) -> FinancialAnalysis:
     """Analyze a supported issuer, consolidating Alphabet share-class aliases."""
-    issuer = resolve_issuer(symbol)
+    issuer = resolve_issuer(symbol, user_agent=user_agent)
+    return analyze_issuer(issuer, user_agent)
+
+
+def analyze_issuer(issuer: Issuer, user_agent: str) -> FinancialAnalysis:
     if issuer == MSFT:
         return analyze_msft(user_agent)
     return analyze_company_statements(issuer, fetch_annual_statements(issuer, user_agent))
@@ -126,9 +132,15 @@ def analyze_company_statements(issuer: Issuer, statements: AnnualStatements) -> 
             (start, end, {**values, "gross_profit": values["revenue"] - values["cost_of_revenue"]}, accession)
             for start, end, values, accession in income
         ]
-    metrics = calculate_financial_metrics(
-        income, statements.balance_sheet, statements.cash_flow, week_based=issuer.week_based,
-    )
+    week_based = issuer.week_based
+    if issuer.year_end is None:
+        kinds = {_actual_period_kind(date.fromisoformat(start), date.fromisoformat(end))
+                 for start, end, _, _ in income}
+        if len(kinds) != 1 or None in kinds:
+            raise ValueError("Annual calendar changed within the selected window.")
+        week_based = kinds == {"weekly"}
+    metrics = calculate_financial_metrics(income, statements.balance_sheet, statements.cash_flow,
+                                          week_based=week_based)
     return FinancialAnalysis(statements, metrics, issuer)
 
 
@@ -147,7 +159,7 @@ def _serialize_facts(statements: AnnualStatements, issuer: Issuer) -> list[dict]
             for name, amount in values.items():
                 facts.append({
                     "statement": statement,
-                    "fiscal_year": int(end[:4]),
+                    "fiscal_year": statements.fiscal_years.get(end, int(end[:4])),
                     **period,
                     "metric": name,
                     "value": amount,

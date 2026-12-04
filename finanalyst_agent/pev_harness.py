@@ -69,6 +69,7 @@ class _Context:
     company_scope: str | None = None
     reserve_analysis_tools: int = 0
     bundle_delivery: bool = False
+    dynamic_scope: bool = False
 
 
 def _planner(state: PEVState, runtime: Runtime[_Context]) -> PEVState:
@@ -81,7 +82,8 @@ def _planner(state: PEVState, runtime: Runtime[_Context]) -> PEVState:
 
 
 def _prepare_plan(run: _RunState, context: _Context) -> PEVState:
-    scope = {"company_scope": context.company_scope, "report_scope": context.bundle_delivery}
+    scope = {"company_scope": context.company_scope, "report_scope": context.bundle_delivery,
+             "dynamic_scope": context.dynamic_scope}
     route, plan = route_request(context.prompt, **scope)
     rule_plan = plan_research(context.prompt, **scope) if context.product else plan
     product_state = {}
@@ -195,6 +197,9 @@ def _execute(state: PEVState, runtime: Runtime[_Context]) -> PEVState:
             "sec_http": "SEC 响应未成功",
             "sec_configuration": "缺少 SEC 联系信息",
             "archive_unavailable": "归档数据无法读取",
+            "industry_not_supported": "该行业需要专用会计口径，未执行通用财务分析",
+            "reporting_basis_not_supported": "未找到支持的 US GAAP 合并事实",
+            "annual_period_unavailable": "未找到可验证的完整财年",
         }.get(reason, "财务数据获取失败")
         # The error disclosure is a completed response to the task. The financial data remains unavailable.
         company = "微软" if not context.company_scope else context.issuer.display_name
@@ -236,9 +241,16 @@ def _verification(state: PEVState, runtime: Runtime[_Context]) -> PEVState:
         if requirements and requirements.recent_count is not None:
             count = requirements.recent_count
             latest = tuple(sorted(evidence.filings))[-count:]
-            if len(latest) != count or (plan.fiscal_years and years != latest):
+            if plan.fiscal_years and years != latest:
                 raise ValueError("Recent fiscal years unavailable.")
+            if len(latest) != count:
+                if runtime.context.issuer.year_end is not None:
+                    raise ValueError("Recent fiscal years unavailable.")
+                gaps += ("annual_window_incomplete",)
             years = latest
+        elif (runtime.context.issuer.year_end is None and not plan.fiscal_years
+              and (plan.task_type != "query" or plan.delivery != "answer") and len(years) < 3):
+            gaps += ("annual_window_incomplete",)
     except ValueError:
         return {"checks": checks, "issues": ("fiscal_year",),
                 **_unverified("fiscal_year", "所请求的财年不在本次 SEC 分析覆盖范围内。")}

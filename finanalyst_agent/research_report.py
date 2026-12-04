@@ -78,7 +78,7 @@ def missing_label(metric, year, reason):
     return _OTHER_REASONS.get(reason, "缺少所需的已核验数据")
 
 
-def build_report_data(inputs: tuple[VerifiedAnalysis, ...], coverage: TaskCoverage) -> dict:
+def build_report_data(inputs: tuple[VerifiedAnalysis, ...], coverage: TaskCoverage, *, issuers=()) -> dict:
     """Keep the full precision, source accessions and matched period of every value."""
     requested_years = coverage.requested.fiscal_years if coverage.requested else ()
     years = sorted(set(requested_years).union(*(item.years for item in inputs)))
@@ -90,9 +90,11 @@ def build_report_data(inputs: tuple[VerifiedAnalysis, ...], coverage: TaskCovera
         for metric, labels in METRICS.items()
     }
     submitted = {item.evidence.issuer.ticker: item for item in inputs}
+    issuer_by_ticker = {issuer.ticker: issuer for issuer in issuers}
+    issuer_by_ticker.update((item.evidence.issuer.ticker, item.evidence.issuer) for item in inputs)
     companies = []
     for scope in coverage.companies:
-        issuer = resolve_issuer(scope.ticker)
+        issuer = issuer_by_ticker.get(scope.ticker) or resolve_issuer(scope.ticker)
         verified = submitted.get(issuer.ticker)
         periods, sources, facts, methods = [], [], [], {}
         if verified:
@@ -100,9 +102,12 @@ def build_report_data(inputs: tuple[VerifiedAnalysis, ...], coverage: TaskCovera
         companies.append({"ticker": issuer.ticker, "name": issuer.display_name, "cik": issuer.cik,
                           "coverage": asdict(scope), "periods": periods, "filings": sources,
                           "facts": facts, "methodology": methods})
+    limits = LIMITS
+    if any(issuer.year_end is None for issuer in issuer_by_ticker.values()):
+        limits = (LIMITS[0] + " 收入及成本口径以各公司原申报标签为准。", *LIMITS[1:])
     return {
         "schema_version": 1, "currency": "USD", "fiscal_years": years, "coverage": asdict(coverage),
-        "metrics": definitions, "companies": companies, "comparison_limits": LIMITS,
+        "metrics": definitions, "companies": companies, "comparison_limits": limits,
         "charts": [{"id": key, "title": title, "unit": unit, "metrics": metrics}
                    for key, title, unit, metrics in CHARTS],
         "observations": _observations(companies),
@@ -197,7 +202,7 @@ def mark_delivery_gaps(coverage: TaskCoverage, missing: tuple[str, ...], *, has_
 
 
 def export_bundle(root: Path, formats: tuple[str, ...], inputs: tuple[VerifiedAnalysis, ...],
-                  coverage: TaskCoverage, *, archived: bool = False) -> ReportBundle:
+                  coverage: TaskCoverage, *, archived: bool = False, issuers=()) -> ReportBundle:
     kinds = (*formats, "json")
     if not inputs:
         return ReportBundle(1, (), kinds)
@@ -209,7 +214,7 @@ def export_bundle(root: Path, formats: tuple[str, ...], inputs: tuple[VerifiedAn
     from .research_report_excel import write_excel
     from .research_report_html import render_html
 
-    data = build_report_data(inputs, coverage)
+    data = build_report_data(inputs, coverage, issuers=issuers)
     data["data_origin"] = (
         {"mode": "archived", "label": f"归档数据演示 · {ARCHIVE_LABEL}", "archive_date": ARCHIVE_DATE}
         if archived else {"mode": "sec", "label": "实时 SEC 研究"}

@@ -1,5 +1,6 @@
 """Local Streamlit interface for the FinAnalyst research service."""
 
+import os
 from datetime import date
 from decimal import Decimal
 
@@ -7,7 +8,7 @@ import altair as alt
 import streamlit as st
 
 from finanalyst_agent import research_terminal as terminal
-from finanalyst_agent.issuers import ALPHABET, APPLE, MSFT
+from finanalyst_agent.issuers import ALPHABET, APPLE, MSFT, load_directory
 from finanalyst_agent.research_archive import ARCHIVE_LABEL
 from finanalyst_agent.research_report import COMPARISON_METRICS, display_value, missing_label
 
@@ -23,7 +24,11 @@ _ISSUES = {
     "sec_configuration": "缺少 SEC 联系信息",
     "archive_unavailable": "此公司归档文件无法读取",
     "scope_unavailable": "请求超出当前研究范围",
-    "unsupported": "目前支持三家上市公司的完整财年及已实现的财务指标",
+    "unsupported": "请求超出已适配的 SEC 年报与指标范围",
+    "industry_not_supported": "行业需要专用会计口径，通用模型未执行",
+    "annual_period_unavailable": "未找到可验证的完整财年",
+    "annual_window_incomplete": "可核验财年少于所请求的数量",
+    "reporting_basis_not_supported": "仅适配 USD 的 US GAAP 合并年报",
     "unsupported_delivery": "当前可交付 HTML、Excel 和 JSON",
     "peer_shared_scope": "同业比较需要共享财年和指标",
     "verification_failed": "财务数据未通过核验",
@@ -35,7 +40,8 @@ _ISSUES = {
 }
 _FINDINGS = {"trend": "趋势", "arithmetic": "算术关系", "peer_spread": "同业差异"}
 _FILES = {"html": "下载 HTML", "excel": "下载 Excel", "json": "下载 JSON", "trace": "下载执行记录"}
-_COLORS = ("#16716a", "#405caf", "#a85b23", "#6a4ba0", "#4a794e", "#ad526f", "#4c7180", "#86732c", "#6b5763")
+_COLORS = ("#16716a", "#405caf", "#a85b23", "#6a4ba0", "#4a794e", "#ad526f",
+           "#4c7180", "#86732c", "#6b5763", "#516d28", "#404e67", "#925233")
 _PRESETS = {
     "微软三年": "微软 FY2024–FY2026 的营收、营业利润率、经营现金流、现金资本支出和自由现金流。",
     "微软与 Alphabet": "比较微软与 Alphabet FY2024–FY2025 的营收、营业利润率和自由现金流。",
@@ -58,6 +64,40 @@ def _load_preset(question):
     st.session_state.update(question=question, companies=[], first_year=None, last_year=None, topics=[])
 
 
+def _search_companies():
+    query = st.session_state.company_search.strip()
+    st.session_state.company_search_results = ()
+    st.session_state.company_search_error = ""
+    if not query:
+        return
+    try:
+        directory = load_directory(os.environ.get("SEC_USER_AGENT", "").strip())
+        st.session_state.company_search_results = directory.search(query)
+        if not st.session_state.company_search_results:
+            st.session_state.company_search_error = "SEC 目录未找到匹配的公司。"
+    except (ValueError, OSError, KeyError):
+        st.session_state.company_search_error = "无法查询 SEC 公司目录，请检查联系信息或网络。"
+
+
+def _add_company(issuer):
+    st.session_state.setdefault("dynamic_companies", {})[issuer.ticker] = issuer.display_name
+    st.session_state.companies = list(dict.fromkeys((*st.session_state.get("companies", ()), issuer.ticker)))
+
+
+def _local_company_options(mode):
+    options = dict(_ISSUERS)
+    if mode == terminal.SEC_MODE:
+        st.text_input("搜索 SEC 公司", placeholder="公司名称、Ticker 或 CIK", key="company_search")
+        st.button("搜索公司", on_click=_search_companies)
+        if problem := st.session_state.get("company_search_error"):
+            st.caption(problem)
+        for issuer in st.session_state.get("company_search_results", ()):
+            st.button(f"添加 {issuer.display_name}", key=f"add_{issuer.ticker}", on_click=_add_company,
+                      args=(issuer,))
+        options.update(st.session_state.get("dynamic_companies", {}))
+    return options
+
+
 def _controls():
     with st.sidebar:
         st.header("研究设置")
@@ -66,7 +106,8 @@ def _controls():
             st.caption(f"{ARCHIVE_LABEL}。离线执行，使用已归档财年。")
         else:
             st.caption("每次执行从 SEC 获取当时已申报的完整财年。")
-        companies = st.multiselect("公司", tuple(_ISSUERS), format_func=_ISSUERS.__getitem__,
+        options = _local_company_options(mode)
+        companies = st.multiselect("公司", tuple(options), format_func=options.__getitem__,
                                    placeholder="留空时从问题识别", key="companies")
         upper = 2026 if mode == terminal.ARCHIVED_MODE else date.today().year
         years = (None, *range(upper - 3, upper + 1))

@@ -31,9 +31,9 @@ def requested_years(text: str) -> tuple[int, ...]:
 
 
 def route_request(prompt: str, *, company_scope: str | None = None,
-                  report_scope: bool = False) -> tuple[str, ResearchPlan]:
+                  report_scope: bool = False, dynamic_scope: bool = False) -> tuple[str, ResearchPlan]:
     text = unicodedata.normalize("NFKC", prompt)
-    plan = plan_research(text, company_scope=company_scope, report_scope=report_scope)
+    plan = plan_research(text, company_scope=company_scope, report_scope=report_scope, dynamic_scope=dynamic_scope)
     if plan.task_type == "unsupported":
         return "unsupported", plan
     has_msft = bool(company_scope or _MSFT.search(text))
@@ -42,7 +42,7 @@ def route_request(prompt: str, *, company_scope: str | None = None,
     now = datetime.now(UTC)
     last_complete = now.year if now.month >= 7 else now.year - 1
     years = requested_years(text)
-    if (any(not last_complete - 3 <= year <= last_complete for year in years)
+    if ((company_scope in (None, "MSFT") and any(not last_complete - 3 <= year <= last_complete for year in years))
             or any(pattern.search(text) for pattern in (_NON_ANNUAL, _NON_HISTORICAL, _UNSUPPORTED_METRIC))):
         return "unsupported", ResearchPlan("unsupported", company="MSFT")
     if (plan.task_type == "clarify" or _COMPLEX.search(text)
@@ -124,7 +124,8 @@ class PlanValidationError(ValueError):
 
 
 def validate_plan(raw: str, prompt: str, *, product_assisted: bool = False, recent_count: int | None = None,
-                  company_scope: str | None = None, report_scope: bool = False) -> ResearchPlan:
+                  company_scope: str | None = None, report_scope: bool = False,
+                  dynamic_scope: bool = False) -> ResearchPlan:
     obj = json.loads(raw, object_pairs_hook=_distinct)
     if type(obj) is not dict or obj.keys() != {
         "decision", "company", "fiscal_years", "metrics", "delivery", "money_unit", "reconcile",
@@ -145,7 +146,8 @@ def validate_plan(raw: str, prompt: str, *, product_assisted: bool = False, rece
             or delivery not in ("answer", "excel", "excel_path") or unit not in _UNITS or type(reconcile) is not bool):
         raise PlanValidationError("schema", "Invalid plan values.")
     text = unicodedata.normalize("NFKC", prompt)
-    route, rule_plan = route_request(text, company_scope=company_scope, report_scope=report_scope)
+    route, rule_plan = route_request(text, company_scope=company_scope, report_scope=report_scope,
+                                    dynamic_scope=dynamic_scope)
     if company != (company_scope or "MSFT") or (route != "assisted" and not product_assisted):
         raise PlanValidationError("scope", "Company or task outside assisted scope.")
     if (tuple(years) != requested_years(text) or len(years) > 3

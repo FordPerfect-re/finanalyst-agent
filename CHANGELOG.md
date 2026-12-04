@@ -4,6 +4,8 @@
 
 ## Phase 4 · Product Architecture
 
+- **v0.12.2**。支持动态 SEC 公司发现、按发行人识别已申报财年、Streamlit 搜索和多公司报告。保留 v0.12.1 的 Windows 兼容补丁。[验证与边界](outputs/p4-ext-001/README.md)
+
 - **v0.12.1**。Windows 使用 PEV 检查点时显示平台要求。测试显式读取 UTF-8，并在 Windows 拒绝创建符号链接时跳过对应测试。离线 CI 新增 Windows。
 
 - **P4-E005-FIX · SYNC-035 后启动**。真实模型修复前复现了同题过度澄清。明确多财年、多指标及金额缩放约定，新增 JSON 结构、范围与覆盖拒绝诊断。修复后一次真实模型请求、820 Token，固定 SEC 归档核验完整。192/192 项自动化测试通过，四条历史路径 Benchmark v1 各 24/24。保留原始失败，实时 SEC 双公司核验通过，公开发布准备中。[证据](outputs/p4-e005-fix/README.md)

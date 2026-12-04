@@ -7,7 +7,8 @@ from pathlib import Path
 from tempfile import mkdtemp
 from urllib.error import HTTPError, URLError
 
-from .analysis import FinancialAnalysis, analyze_company, analyze_msft
+from .analysis import FinancialAnalysis, analyze_company, analyze_issuer, analyze_msft
+from .edgar import IssuerNotAdapted
 from .issuers import MSFT, Issuer
 from .llm import ModelResponse, ToolCall, ToolCallingModel, ToolDefinition, ToolRequest, ToolResult
 
@@ -58,11 +59,15 @@ class _ToolError(Exception):
 
 
 def analysis_tool_name(issuer: Issuer) -> str:
-    return f"analyze_{issuer.ticker.lower()}"
+    return f"analyze_{_tool_ticker(issuer)}"
 
 
 def report_tool_name(issuer: Issuer) -> str:
-    return f"export_{issuer.ticker.lower()}_excel"
+    return f"export_{_tool_ticker(issuer)}_excel"
+
+
+def _tool_ticker(issuer: Issuer) -> str:
+    return issuer.ticker.lower().replace(".", "_dot_").replace("-", "_dash_")
 
 
 def create_financial_tools(
@@ -94,11 +99,17 @@ def _register_financial_tools(registry, issuer, sec_user_agent, report_root, sna
             raise _ToolError("sec_configuration", "Configure SEC_USER_AGENT or --sec-user-agent for SEC data.")
         if analysis is None:
             try:
-                analysis = (analyze_msft(sec_user_agent) if issuer == MSFT
-                            else analyze_company(issuer.ticker, sec_user_agent))
+                if issuer == MSFT:
+                    analysis = analyze_msft(sec_user_agent)
+                elif issuer.year_end is None:
+                    analysis = analyze_issuer(issuer, sec_user_agent)
+                else:
+                    analysis = analyze_company(issuer.ticker, sec_user_agent)
                 if issuer != MSFT and analysis.issuer != issuer:
                     analysis = None
                     raise _ToolError("issuer_mismatch", "Financial analysis returned the wrong issuer.")
+            except IssuerNotAdapted as error:
+                raise _ToolError("execution_failed", str(error), detail_code=error.reason) from None
             except (OSError, EOFError) as error:
                 reason = error.reason if isinstance(error, URLError) else error
                 detail = ("sec_timeout" if isinstance(reason, TimeoutError) else

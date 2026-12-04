@@ -2,8 +2,11 @@
 
 import gzip
 import json
+import re
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
+from threading import Lock
+from time import monotonic, sleep
 from urllib.request import Request, urlopen
 
 from .issuers import ALPHABET, MSFT, Issuer
@@ -34,6 +37,18 @@ CASH_FLOW_TAGS = {
     "financing_cash_flow": "NetCashProvidedByUsedInFinancingActivities",
     "capital_expenditures": "PaymentsToAcquirePropertyPlantAndEquipment",
 }
+_SEC_LOCK = Lock()
+_next_request = 0.0
+_DYNAMIC_TAGS = {
+    "revenue": ("Revenues", REVENUE_TAG, "SalesRevenueNet"),
+    "cost_of_revenue": ("CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"),
+}
+
+
+class IssuerNotAdapted(ValueError):
+    def __init__(self, reason: str, message: str):
+        super().__init__(message)
+        self.reason = reason
 
 DurationRow = tuple[str, str, dict[str, int], str]
 BalanceRow = tuple[str, dict[str, int], str]
@@ -45,6 +60,7 @@ class AnnualStatements:
     balance_sheet: list[BalanceRow]
     cash_flow: list[DurationRow]
     fact_tags: dict[tuple[str, str], str] = field(default_factory=dict)
+    fiscal_years: dict[str, int] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -52,6 +68,7 @@ class _AnnualFiling:
     start: str
     end: str
     accession: str
+    fiscal_year: int | None = None
 
 
 def latest_annual_filings(recent: dict[str, list[str]]) -> list[tuple[str, str]]:
@@ -72,6 +89,10 @@ def fetch_msft_annual_filings(user_agent: str) -> list[tuple[str, str]]:
 
 
 def _fetch_json(url: str, user_agent: str) -> dict:
+    global _next_request
+    with _SEC_LOCK:
+        sleep(max(0, _next_request - monotonic()))
+        _next_request = monotonic() + 0.2
     request = Request(url, headers={"User-Agent": user_agent, "Accept-Encoding": "gzip"})
     with urlopen(request, timeout=30) as response:
         if response.headers.get("Content-Encoding") == "gzip":
@@ -122,11 +143,16 @@ def reported_tags(issuer: Issuer) -> dict[str, dict[str, tuple[str, ...]]]:
         income.pop("gross_profit")
         income["revenue"] = ("Revenues", REVENUE_TAG)
         income["cost_of_revenue"] = ("CostOfRevenue", "CostOfGoodsAndServicesSold")
-    return {
+    groups = {
         "income_statement": income,
         "balance_sheet": {key: (tag,) for key, tag in BALANCE_SHEET_TAGS.items()},
         "cash_flow": {key: (tag,) for key, tag in CASH_FLOW_TAGS.items()},
     }
+    if issuer.year_end is None:
+        for tags in groups.values():
+            for metric in tags.keys() & _DYNAMIC_TAGS.keys():
+                tags[metric] = _DYNAMIC_TAGS[metric]
+    return groups
 
 
 def fetch_annual_statements(issuer: Issuer, user_agent: str) -> AnnualStatements:
@@ -134,32 +160,107 @@ def fetch_annual_statements(issuer: Issuer, user_agent: str) -> AnnualStatements
     if issuer == MSFT:
         return fetch_msft_annual_statements(user_agent)
     submissions = _fetch_json(issuer.submissions_url, user_agent)
+    dynamic = issuer.year_end is None
+    if str(submissions.get("cik", "")).zfill(10) != issuer.cik:
+        raise ValueError("SEC submissions do not match the requested issuer.")
+    if dynamic:
+        sic = str(submissions.get("sic", ""))
+        if not sic.isdigit() or int(sic) in range(6000, 6800) or int(sic) in range(4900, 5000):
+            raise IssuerNotAdapted("industry_not_supported", f"SEC SIC {sic or 'unknown'} requires a sector-specific analysis policy.")
     facts = _fetch_json(issuer.company_facts_url, user_agent)
-    if any(str(payload.get("cik", "")).zfill(10) != issuer.cik for payload in (submissions, facts)):
+    if str(facts.get("cik", "")).zfill(10) != issuer.cik:
         raise ValueError("SEC response does not match the requested issuer.")
-    filings = _issuer_filings(issuer, latest_annual_filings(submissions["filings"]["recent"]))
+    if dynamic and "us-gaap" not in facts.get("facts", {}):
+        raise IssuerNotAdapted("reporting_basis_not_supported", "Only consolidated US-GAAP USD annual facts are adapted.")
     us_gaap = facts["facts"]["us-gaap"]
+    recent = latest_annual_filings(submissions["filings"]["recent"])
+    if dynamic:
+        recent = _extend_annual_filings(issuer, recent, submissions["filings"].get("files", []), user_agent)
+        filings = _actual_annual_filings(recent, us_gaap)
+    else:
+        filings = _issuer_filings(issuer, recent)
     rows = {"income_statement": [], "balance_sheet": [], "cash_flow": []}
     fact_tags = {}
+    tags_by_statement = reported_tags(issuer)
     for filing in filings:
-        for statement, metrics in reported_tags(issuer).items():
+        for statement, metrics in tags_by_statement.items():
             instant = statement == "balance_sheet"
             values = {}
             for metric, candidates in metrics.items():
-                tag, value = _reported_fact(us_gaap, candidates, filing, metric, instant=instant)
+                fact = _reported_fact(us_gaap, candidates, filing, metric, instant=instant, optional=dynamic)
+                if fact is None:
+                    continue
+                tag, value = fact
                 values[metric] = value
                 fact_tags[filing.accession, metric] = tag
             if instant:
-                _check_balance(filing, values)
+                if not dynamic:
+                    _check_balance(filing, values)
                 rows[statement].append((filing.end, values, filing.accession))
             else:
-                if statement == "income_statement" and "gross_profit" in values:
+                if (statement == "income_statement"
+                        and {"gross_profit", "revenue", "cost_of_revenue"} <= values.keys()):
                     _check_gross_profit(filing.end, filing.accession, values)
                 rows[statement].append((filing.start, filing.end, values, filing.accession))
-    return AnnualStatements(**rows, fact_tags=fact_tags)
+    fiscal_years = {filing.end: filing.fiscal_year for filing in filings if filing.fiscal_year is not None}
+    return AnnualStatements(**rows, fact_tags=fact_tags, fiscal_years=fiscal_years)
 
 
-def _reported_fact(us_gaap, candidates, filing, metric, *, instant):
+def _extend_annual_filings(issuer, recent, files, user_agent):
+    annual = dict(recent)
+    for item in sorted(files, key=lambda item: item["filingTo"], reverse=True)[:3]:
+        if len(annual) >= 3:
+            break
+        name = item["name"]
+        if not re.fullmatch(rf"CIK{issuer.cik}-submissions-\d+\.json", name):
+            raise ValueError("Invalid SEC submission archive name.")
+        try:
+            history = _fetch_json(f"https://data.sec.gov/submissions/{name}", user_agent)
+        except (OSError, EOFError):
+            if not annual:
+                raise
+            break
+        for end, accession in latest_annual_filings(history):
+            annual.setdefault(end, accession)
+    return sorted(annual.items(), reverse=True)[:3]
+
+
+def _actual_period_kind(start: date, end: date) -> str | None:
+    next_day = end + timedelta(days=1)
+    if (next_day.year, next_day.month, next_day.day) == (start.year + 1, start.month, start.day):
+        return "calendar"
+    if (next_day - start).days in (364, 371):
+        return "weekly"
+    return None
+
+
+def _actual_annual_filings(recent, us_gaap):
+    tags = (*_DYNAMIC_TAGS["revenue"], "NetIncomeLoss", CASH_FLOW_TAGS["operating_cash_flow"])
+    filings = []
+    used_years = set()
+    for end, accession in recent:
+        end_date = date.fromisoformat(end)
+        durations = {
+            (fact["start"], fact["fy"])
+            for tag in tags
+            for fact in us_gaap.get(tag, {}).get("units", {}).get("USD", ())
+            if fact.get("end") == end and fact.get("accn") == accession
+            and fact.get("form") == "10-K" and fact.get("fp") == "FY" and "start" in fact
+            and type(fact.get("fy")) is int and fact["fy"] in (end_date.year - 1, end_date.year)
+            and _actual_period_kind(date.fromisoformat(fact["start"]), end_date)
+        }
+        if len(durations) == 1:
+            start, year = durations.pop()
+            if year in used_years:
+                raise IssuerNotAdapted("annual_period_unavailable", "Duplicate SEC fiscal year labels.")
+            used_years.add(year)
+            filings.append(_AnnualFiling(start, end, accession, year))
+    if not filings:
+        raise IssuerNotAdapted("annual_period_unavailable", "No unambiguous full-year consolidated USD 10-K period.")
+    return filings
+
+
+def _reported_fact(us_gaap, candidates, filing, metric, *, instant, optional=False):
     start = None if instant else filing.start
     present = []
     for tag in candidates:
@@ -167,6 +268,11 @@ def _reported_fact(us_gaap, candidates, filing, metric, *, instant):
         matches = _matching_values(observations, start, filing.end, filing.accession)
         if matches:
             present.append((tag, _verified_value(matches, filing.end, filing.accession, metric)))
+    if not present and optional:
+        return None
+    if optional and metric == "revenue" and present:
+        # Total revenues can include income outside the revenue-from-contracts tag.
+        return present[0]
     if len({value for _, value in present}) != 1:
         raise ValueError(f"Missing or conflicting {metric} for {filing.end} ({filing.accession})")
     return present[0]

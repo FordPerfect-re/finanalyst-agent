@@ -14,7 +14,7 @@ Annual financial research often starts by finding the right filings, aligning co
 
 ## Overview
 
-A local financial research terminal for studying annual SEC filings and comparing Microsoft, Alphabet and Apple. Ask a question in natural language and get a research note, charts and downloadable reports with filing-level evidence.
+A local financial research terminal for studying annual SEC filings and comparing companies discovered through the SEC directory. Ask a question in natural language and get a research note, charts and downloadable reports with filing-level evidence.
 
 FinAnalyst Agent is for analysts, researchers and students who want reproducible historical financial comparisons. It turns a research question into a bounded workflow and keeps the underlying periods, metric definitions and original filings visible. The same workflow runs in a local Streamlit terminal and from the command line.
 
@@ -126,11 +126,11 @@ test -f .env || cp .env.example .env
 uv run --locked --env-file .env streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8514 --server.headless true
 ```
 
-Choose **实时 SEC 研究** in the UI. In the CLI, pass `--env-file .env` to uv and omit `--archived`. SEC receives the EDGAR contact. DeepSeek receives the research prompt and planning instructions when called. [Environment template](.env.example) · [UAT scenarios and expected results](docs/uat.md) · [SEC access guidance](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)
+Choose **实时 SEC 研究** in the UI, search for a company name, ticker or CIK, and add the matches to the company selection. In the CLI, pass `--env-file .env` to uv, omit `--archived`, and identify issuers explicitly (for example, `$NVDA` and `$WMT` in a quoted prompt). SEC receives the EDGAR contact. DeepSeek receives the research prompt and planning instructions when called. [Environment template](.env.example) · [UAT scenarios and expected results](docs/uat.md) · [SEC access guidance](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)
 
 ## Limitations
 
-The current scope is USD historical financial analysis across the latest three filed full fiscal years per supported issuer. Apple can report 52- or 53-week years. Peer comparison uses reported periods, which may end on different dates. SEC availability, restatements and planner errors can affect coverage. Assisted planning has no validated cross-process recovery. SQLite recovery covers the deterministic Microsoft PEV path. The current product provides historical research. It does not provide live prices, forecasts, valuation models or investment advice. [Detailed architecture and boundaries](docs/architecture.md)
+The live scope is USD US-GAAP consolidated facts from up to three complete original 10-K fiscal years per issuer. Comparisons retain reported fiscal-year labels and actual periods. Metrics with missing or incompatible tags remain unavailable. Financial, insurance and real-estate issuers, regulated utilities and unknown SIC codes require their own accounting policies. The archived demonstration still covers Microsoft, Alphabet and Apple. SEC availability and planner errors can affect coverage. SQLite recovery covers the deterministic Microsoft PEV path. The product focuses on historical research. [Verified issuer scope and failures](outputs/p4-ext-001/README.md) · [Architecture](docs/architecture.md)
 
 ## Roadmap
 

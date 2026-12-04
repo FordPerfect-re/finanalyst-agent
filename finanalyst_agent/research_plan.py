@@ -81,7 +81,8 @@ class ResearchPlan:
     reconcile: bool = False
 
 
-def plan_research(prompt: str, *, company_scope: str | None = None, report_scope: bool = False) -> ResearchPlan:
+def plan_research(prompt: str, *, company_scope: str | None = None, report_scope: bool = False,
+                  dynamic_scope: bool = False) -> ResearchPlan:
     text = unicodedata.normalize("NFKC", prompt)
     lowered = text.casefold()
     metrics = tuple(dict.fromkeys(_TERMS[match.group().casefold()] for match in _METRIC_PATTERN.finditer(text)))
@@ -100,7 +101,10 @@ def plan_research(prompt: str, *, company_scope: str | None = None, report_scope
 
     other = next((match.group(1) or match.group() for match in _OTHER.finditer(text)
                   if match.group(1) not in ("MSFT", "SEC", "USD", "ROE", "ROA", "OCF", "FCF", "PP", "CAGR")
-                  and not (company_scope and _known_issuer(match.group(1) or match.group()))), None)
+                  and not (company_scope and (
+                      _known_issuer(match.group(1) or match.group())
+                      or dynamic_scope
+                  ))), None)
     if other:
         return ResearchPlan("unsupported", company=_COMPANY_CODES.get(other.casefold(), other.upper()))
     if not company:

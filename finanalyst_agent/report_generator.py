@@ -89,10 +89,10 @@ _MISSING = PatternFill("solid", fgColor="FFF1D6")
 
 def export_excel(analysis: FinancialAnalysis, output: str | Path) -> Path:
     """Save an Excel report from a validated analysis. Return the output path."""
-    return export_excel_payload(analysis.to_dict(), output)
+    return export_excel_payload(analysis.to_dict(), output, issuer=analysis.issuer)
 
 
-def export_excel_payload(payload: dict, output: str | Path) -> Path:
+def export_excel_payload(payload: dict, output: str | Path, *, issuer=None) -> Path:
     """Save an Excel report from the validated, versioned analysis payload."""
     path = Path(output)
     if path.suffix.lower() != ".xlsx":
@@ -105,7 +105,7 @@ def export_excel_payload(payload: dict, output: str | Path) -> Path:
         (fact["statement"], fact["metric"], fact["fiscal_year"]): fact["value"]
         for fact in facts
     }
-    issuer = resolve_issuer(payload["company"]["ticker"])
+    issuer = issuer or resolve_issuer(payload["company"]["ticker"])
     if issuer == ALPHABET:
         for year in years:
             amounts["income_statement", "gross_profit", year] = (
@@ -122,7 +122,7 @@ def export_excel_payload(payload: dict, output: str | Path) -> Path:
         _write_statement(sheet, statement, labels, annual, amounts)
     _write_metrics(book.create_sheet("Financial Metrics"), payload, years)
     _write_sources(book.create_sheet("Sources"), payload)
-    _write_summary(summary, payload, years, amounts)
+    _write_summary(summary, payload, years, amounts, issuer)
 
     _save_workbook(book, path)
     return path
@@ -327,9 +327,8 @@ def _write_sources(sheet: Worksheet, payload: dict) -> None:
     sheet.auto_filter.ref = f"A7:J{sheet.max_row}"
 
 
-def _write_summary(sheet: Worksheet, payload: dict, years: list, amounts: dict) -> None:
+def _write_summary(sheet: Worksheet, payload: dict, years: list, amounts: dict, issuer) -> None:
     columns = max(4, len(years) + 1)
-    issuer = resolve_issuer(payload["company"]["ticker"])
     _prepare(sheet, f"{issuer.name} | Financial Analysis", f"{issuer.ticker} · Complete fiscal years · USD unless stated",
              (36, *(22 for _ in range(columns - 1))))
     _note(sheet, 3, "Excel stores up to 15 significant digits. USD amounts are whole dollars and must fit within 15 digits.",

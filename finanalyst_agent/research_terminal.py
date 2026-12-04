@@ -27,6 +27,7 @@ TOPICS = {
 class Request:
     mode: str
     prompt: str
+    companies: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -69,7 +70,7 @@ def formulate_request(mode, question, companies, first, last, topics) -> Request
             scope.append(f"FY{first}" if first == last else f"FY{first}–FY{last}")
     metrics = dict.fromkeys(key for topic in topics for key in TOPICS[topic])
     theme = "、".join(METRICS[metric][0] for metric in metrics)
-    return Request(mode, " ".join(part for part in (*scope, question, theme) if part))
+    return Request(mode, " ".join(part for part in (*scope, question, theme) if part), tuple(companies))
 
 
 def execute_request(request: Request) -> TerminalRun:
@@ -80,7 +81,7 @@ def execute_request(request: Request) -> TerminalRun:
     with TemporaryDirectory(prefix="finanalyst-terminal-") as output:
         root = Path(output).resolve()
         result = run_research(request.prompt, archived=archived, sec_user_agent=contact, report_root=root / "reports",
-                              report_formats=("html", "excel"))
+                              report_formats=("html", "excel"), companies=request.companies)
         downloads = []
         data = None
         problem = None

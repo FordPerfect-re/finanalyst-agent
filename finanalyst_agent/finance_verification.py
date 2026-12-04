@@ -3,6 +3,7 @@
 import json
 import re
 from dataclasses import dataclass, field
+from datetime import date
 from decimal import Decimal, DecimalException, ROUND_HALF_EVEN, ROUND_HALF_UP
 
 from . import edgar
@@ -30,6 +31,7 @@ _OTHER_REASONS = {
     "missing_input": "所需财务输入缺失", "missing_closing_balance": "期末余额缺失",
     "negative_base": "基期为负", "zero_denominator": "分母为零", "negative_net_income": "净利润为负",
     "negative_capex": "现金资本支出符号不符",
+    "missing_reported_fact": "缺少口径一致的已申报事实",
 }
 
 
@@ -78,12 +80,18 @@ def read_evidence(payload: dict, issuer: Issuer = MSFT) -> Evidence:
     if payload["sources"] != {"submissions_url": issuer.submissions_url, "company_facts_url": issuer.company_facts_url}:
         raise ValueError("Unexpected SEC sources.")
     statements = edgar.reported_tags(issuer)
+    dynamic = issuer.year_end is None
     years = {}
     for row in payload["annual_metrics"]:
         year = row["fiscal_year"]
-        if (type(year) is not int or year in years
-                or (row["period_start"], row["period_end"]) !=
-                (issuer.fiscal_start(year).isoformat(), issuer.fiscal_end(year).isoformat())):
+        if type(year) is not int or year in years:
+            raise ValueError("Invalid annual metric period.")
+        start, end = (date.fromisoformat(row[key]) for key in ("period_start", "period_end"))
+        valid_period = (
+            year in (end.year - 1, end.year) and edgar._actual_period_kind(start, end)
+            if dynamic else (start, end) == (issuer.fiscal_start(year), issuer.fiscal_end(year))
+        )
+        if not valid_period:
             raise ValueError("Invalid annual metric period.")
         years[year] = row
     if not years:
@@ -108,9 +116,10 @@ def read_evidence(payload: dict, issuer: Issuer = MSFT) -> Evidence:
             raise ValueError("Invalid filing provenance or financial fact.")
         values[year, metric] = (_value(fact["value"], "USD"), "USD", None)
 
-    if set(values) != {(year, key) for year in years for tags in statements.values() for key in tags}:
+    expected_facts = {(year, key) for year in years for tags in statements.values() for key in tags}
+    if not dynamic and set(values) != expected_facts:
         raise ValueError("Missing filing facts.")
-    if len(set(filings.values())) != len(years):
+    if filings.keys() != years.keys() or len(set(filings.values())) != len(years):
         raise ValueError("Expected one distinct 10-K per fiscal year.")
     recalculated = _recalculate(issuer, statements, years, filings, values)
     for year, row in years.items():
@@ -129,6 +138,8 @@ def read_evidence(payload: dict, issuer: Issuer = MSFT) -> Evidence:
             values[year, metric] = (value, unit, reason)
         if issuer == ALPHABET:
             values[year, "gross_profit"] = (values[year, "revenue"][0] - values[year, "cost_of_revenue"][0], "USD", None)
+    for key in expected_facts - values.keys():
+        values[key] = (None, "USD", "missing_reported_fact")
     periods = {year: (row["period_start"], row["period_end"]) for year, row in years.items()}
     return Evidence(filings, values, periods, issuer)
 
@@ -139,11 +150,13 @@ def _recalculate(issuer, statements, years, filings, values):
         start, end = years[year]["period_start"], years[year]["period_end"]
         accession = filings[year]
         for statement, rows in (("income_statement", income), ("balance_sheet", balance), ("cash_flow", cash)):
-            amounts = {metric: int(values[year, metric][0]) for metric in statements[statement]}
+            amounts = {metric: int(values[year, metric][0]) for metric in statements[statement]
+                       if (year, metric) in values}
             row = (end, amounts, accession) if statement == "balance_sheet" else (start, end, amounts, accession)
             rows.append(row)
     result = analyze_company_statements(issuer, edgar.AnnualStatements(income, balance, cash)).metrics
-    return {row.period_end.year: row for row in result.annual}
+    years_by_end = {row["period_end"]: year for year, row in years.items()}
+    return {years_by_end[row.period_end.isoformat()]: row for row in result.annual}
 
 
 def select_years(plan: ResearchPlan, evidence: Evidence) -> tuple[int, ...]:
@@ -168,10 +181,11 @@ def _expected(evidence: Evidence, metric: str, year: int, from_year: int | None)
     value, unit, reason = evidence.values[year, metric]
     filing_years = [year]
     if from_year is not None:
-        opening, _, _ = evidence.values[from_year, metric]
-        if value is None or opening is None:
-            raise ValueError("Comparison requires both endpoint values.")
-        value -= opening
+        opening, _, opening_reason = evidence.values[from_year, metric]
+        if value is not None and opening is not None:
+            value -= opening
+        else:
+            value, reason = None, reason or opening_reason
         filing_years.insert(0, from_year)
     elif metric in _PRIOR_YEAR_METRICS and value is not None and year - 1 in evidence.filings:
         filing_years.insert(0, year - 1)
@@ -252,7 +266,8 @@ def render_answer(plan: ResearchPlan, years: tuple[int, ...], evidence: Evidence
                   include_periods: bool = False) -> str:
     if plan.response_format == "revenue_json":
         claim = claims[0]
-        return json.dumps({"fiscal_year": claim.year, "revenue_usd": int(claim.value), "accession": claim.accessions[0]})
+        amount = int(claim.value) if claim.value is not None else None
+        return json.dumps({"fiscal_year": claim.year, "revenue_usd": amount, "accession": claim.accessions[0]})
 
     annual = {(claim.metric, claim.year): claim for claim in claims if claim.from_year is None}
     title = evidence.issuer.display_name

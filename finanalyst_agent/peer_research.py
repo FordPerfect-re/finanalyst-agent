@@ -23,7 +23,7 @@ def run_peer_research(
     run = _new_run_state(model, max_rounds, max_tool_calls, max_model_requests)
     scope = "PEERS" if len(issuers) > 1 else issuers[0].ticker
     context = _Context(model, registry, prompt, assisted=True, product=True, company_scope=scope,
-                       bundle_delivery=bundle_delivery)
+                       bundle_delivery=bundle_delivery, dynamic_scope=any(i.year_end is None for i in issuers))
     with tracing_context(enabled=False):
         prepared = _prepare_plan(run, context)
         prepared["run"] = run
@@ -34,7 +34,7 @@ def run_peer_research(
             if task in ("clarify", "unsupported"):
                 prepared["stop"] = _Stop(
                     "scope_unavailable",
-                    "请使用 MSFT、Alphabet（GOOG / GOOGL）或 AAPL，明确共同的完整财年和指标。"
+                    "请明确已选公司的共同完整财年和指标。"
                     if task == "clarify" else "请求包含未支持的公司、期间或指标。",
                     task,
                 )
@@ -46,7 +46,7 @@ def run_peer_research(
                 prepared["stop"] = _Stop("scope_unavailable", "请明确要比较的共同财年和指标。", "peer_shared_scope")
                 return _record_blocked(prepared, context, issuers), ()
             return _GRAPH.invoke(prepared, {"recursion_limit": 10}, context=context)["result"], ()
-        if len(issuers) > 1 and (plan.response_format != "markdown" or _separate_scopes(prompt)):
+        if len(issuers) > 1 and (plan.response_format != "markdown" or _separate_scopes(prompt, issuers)):
             prepared["stop"] = _Stop("scope_unavailable", "同业比较需要共同的财年和指标，并以正文或分公司工作簿交付。",
                                      "peer_shared_scope")
             return _record_blocked(prepared, context, issuers), ()
@@ -66,13 +66,17 @@ def run_peer_research(
     return _combine(run, prepared, results), report_inputs
 
 
-def _separate_scopes(prompt):
+def _separate_scopes(prompt, scope):
     """Reject independently specified year/metric clauses for different issuers."""
     clauses = {}
     for text in re.split(r"[,，;；。\n]|\b(?:and|whereas|versus|vs\.?|with)\b", prompt, flags=re.I):
-        issuers = mentioned_issuers(text)
+        issuers = tuple(dict.fromkeys((*mentioned_issuers(text), *(
+            issuer for issuer in scope if issuer.year_end is None
+            and any(re.search(r"(?<![\w.])" + re.escape(name) + r"(?![\w.])", text, re.I)
+                    for name in (issuer.ticker, issuer.name))
+        ))))
         if len(issuers) == 1:
-            plan = plan_research(text, company_scope=issuers[0].ticker)
+            plan = plan_research(text, company_scope=issuers[0].ticker, dynamic_scope=issuers[0].year_end is None)
             if plan.metrics or plan.fiscal_years:
                 clauses[issuers[0]] = (plan.fiscal_years, frozenset(plan.metrics))
     return len(set(clauses.values())) > 1

@@ -8,7 +8,7 @@ from .agent_loop import AgentResult, configuration_failure
 from .deepseek_adapter import DeepSeekTextModel
 from .financial_tools import create_financial_tools
 from .llm import LLMError, MultiTurnToolCallingModel, create_text_model
-from .issuers import MSFT, mentioned_issuers
+from .issuers import MSFT, load_directory, mentioned_issuers, resolve_issuer
 from .research_archive import read_archived_analysis
 from .research_report import ReportBundle, export_bundle, mark_delivery_gaps
 from .run_trace import report_relative_path
@@ -36,6 +36,7 @@ def run_research(
     harness: str = DEFAULT_HARNESS, model: MultiTurnToolCallingModel | None = None,
     report_formats: tuple[str, ...] = (),
     archived: bool = False,
+    companies: tuple[str, ...] = (),
     **limits,
 ) -> ResearchResult:
     """Run a task and optionally build a versioned HTML/Excel/JSON research bundle."""
@@ -53,7 +54,35 @@ def run_research(
         raise ValueError("Research bundles require report_root.")
     if archived and not kinds:
         raise ValueError("Archived demonstration is available for research bundles.")
-    issuers = (mentioned_issuers(prompt) or (MSFT,)) if harness == DEFAULT_HARNESS else (MSFT,)
+    if companies and harness != DEFAULT_HARNESS:
+        raise ValueError("Company selection requires the product harness.")
+    issuers = (MSFT,)
+    if harness == DEFAULT_HARNESS:
+        known = mentioned_issuers(prompt)
+        contact = "" if archived else sec_user_agent
+        try:
+            if companies:
+                issuers = tuple(dict.fromkeys(resolve_issuer(company, user_agent=contact) for company in companies))
+                detected = known
+                if "@" in contact:
+                    detected = (*known, *load_directory(contact).mentioned(prompt))
+                if set(detected) - set(issuers):
+                    raise ValueError("Selected companies do not match the companies in the request.")
+            elif "@" in contact:
+                detected = load_directory(contact).mentioned(prompt)
+                issuers = tuple(dict.fromkeys((*known, *detected)))
+                if not issuers:
+                    raise ValueError("Specify a SEC-listed company name, ticker or CIK.")
+            else:
+                issuers = known or (MSFT,)
+        except (ValueError, OSError, KeyError) as error:
+            message = str(error) if isinstance(error, ValueError) else "SEC company directory is unavailable."
+            return ResearchResult(harness, configuration_failure(message), (), frozenset())
+        if len(issuers) > 12:
+            return ResearchResult(harness, configuration_failure("Select up to 12 distinct SEC issuers per run."),
+                                  (), frozenset())
+        if any(issuer.year_end is None for issuer in issuers):
+            limits.setdefault("max_tool_calls", max(4, len(issuers) * (1 if kinds else 2)))
     tool_options = {"snapshot_loader": read_archived_analysis} if archived else {}
     registry = create_financial_tools(sec_user_agent, report_root=None if kinds else report_root,
                                       issuers=issuers, **tool_options)
@@ -66,7 +95,7 @@ def run_research(
             if not isinstance(model, DeepSeekTextModel):
                 raise LLMError("configuration", "--llm-agent-prompt requires LLM_PROVIDER=deepseek.")
         except LLMError as error:
-            if not kinds:
+            if not kinds and not any(issuer.year_end is None for issuer in issuers):
                 return ResearchResult(harness, configuration_failure(str(error)), (), registered)
             model = _UnconfiguredReportPlanner()
 
@@ -76,7 +105,7 @@ def run_research(
         run, report_inputs = run_peer_research(model, registry, prompt, issuers, bundle_delivery=bool(kinds), **limits)
         if kinds:
             run = replace(run, planning={**(run.planning or {}), "data_mode": "archived" if archived else "sec"})
-            bundle = export_bundle(report_root, kinds, report_inputs, run.coverage, archived=archived)
+            bundle = export_bundle(report_root, kinds, report_inputs, run.coverage, archived=archived, issuers=issuers)
             if bundle.missing_formats:
                 run = replace(run, coverage=mark_delivery_gaps(run.coverage, bundle.missing_formats,
                                                                has_data=bool(report_inputs)),

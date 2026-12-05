@@ -1,6 +1,6 @@
 [project]
 name = "finanalyst-agent"
-version = "0.12.2"
+version = "0.13.0"
 description = "Reproducible financial research from public company filings"
 requires-python = ">=3.12,<3.13"
 dependencies = [

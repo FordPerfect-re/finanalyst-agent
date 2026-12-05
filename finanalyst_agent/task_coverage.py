@@ -5,7 +5,7 @@ import unicodedata
 from dataclasses import dataclass
 
 from .research_plan import ResearchPlan, _EXCEL, _NEGATED_EXCEL, _RECONCILE, plan_research
-from .issuers import company_reference_only
+from .issuers import ARCHIVED_ISSUERS, company_reference_only, remove_company_references
 
 
 _PARAPHRASES = {
@@ -93,7 +93,7 @@ class TaskCoverage:
 
 
 def extract_requirements(prompt: str, rule_plan: ResearchPlan, years: tuple[int, ...], *,
-                         report_scope: bool = False) -> Requirements:
+                         report_scope: bool = False, issuers=ARCHIVED_ISSUERS) -> Requirements:
     text = unicodedata.normalize("NFKC", prompt)
     aliases = tuple(metric for metric, pattern in _PARAPHRASES.items() if re.search(pattern, text, re.I))
     only_path = bool(_ONLY_PATH.search(text))
@@ -109,8 +109,8 @@ def extract_requirements(prompt: str, rule_plan: ResearchPlan, years: tuple[int,
     reconcile = rule_plan.reconcile or (max(len(years), count or 0) >= 2 and compare and set(_RECONCILE) <= set(metrics))
     unresolved = any(
         clause.strip(" ，。！,.!?")
-        and not company_reference_only(clause)
-        and not plan_research(clause, company_scope=rule_plan.company or "MSFT").metrics
+        and not company_reference_only(clause, issuers)
+        and not plan_research(remove_company_references(clause, issuers), company_scope=rule_plan.company or "MSFT").metrics
         and not any(re.search(pattern, clause, re.I) for pattern in _PARAPHRASES.values())
         and not re.search(_EXCEL, clause) and not _BODY.search(clause)
         and not (report_scope and re.fullmatch(

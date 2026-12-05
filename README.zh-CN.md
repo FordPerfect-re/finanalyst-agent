@@ -61,8 +61,9 @@ FinAnalyst Agent 面向从事历史财务比较的分析人员、研究者和学
 
 | 研究范围 | 实际输出 |
 | --- | --- |
-| 微软与 Alphabet，FY2024–FY2025 | [HTML](outputs/p4-e003/examples/microsoft-alphabet/report/research-report.html) · [Excel](outputs/p4-e003/examples/microsoft-alphabet/report/financial-comparison.xlsx) · [JSON](outputs/p4-e003/examples/microsoft-alphabet/report/report-data.json) · [界面运行记录](outputs/p4-e004/microsoft-alphabet-trace.json) |
-| 微软，FY2024–FY2026 | [HTML](outputs/p4-e003/examples/microsoft/report/research-report.html) · [Excel](outputs/p4-e003/examples/microsoft/report/financial-comparison.xlsx) · [JSON](outputs/p4-e003/examples/microsoft/report/report-data.json) |
+| 微软与 Alphabet，FY2024–FY2025 | [HTML](examples/peer/research-report.html) · [Excel](examples/peer/financial-comparison.xlsx) · [JSON](examples/peer/report-data.json) |
+| 微软，FY2024–FY2026 | [HTML](examples/microsoft/research-report.html) · [Excel](examples/microsoft/financial-comparison.xlsx) · [JSON](examples/microsoft/report-data.json) |
+| 苹果，FY2025（2025 年 9 月 27 日截止） | [HTML](examples/apple/research-report.html) · [Excel](examples/apple/financial-comparison.xlsx) · [JSON](examples/apple/report-data.json) |
 
 [归档数据与申报核对](outputs/p4-e002/README.md) · [独立实时 SEC 双公司验证](outputs/p4-e005-fix/sec-live/result.json)
 
@@ -104,7 +105,7 @@ v1 离线回放使用固定模型响应和 SEC 归档，每种 Harness 对 8 个
 
 安装 uv 后，在项目根目录执行以下命令。Python 3.12 环境和依赖由锁文件管理。
 
-Windows、macOS 和 Linux 均可运行归档演示。PEV 检查点（`--checkpoint-dir`、`--resume-task`、`--checkpoint-status` 和 `--pause-after`）需要 macOS 或 Linux。使用 Windows PowerShell 时，将下方每条 CLI 命令写成一行，并省去 Bash 的续行反斜杠。
+发布候选在 macOS 本地验收。GitHub Actions 在 Windows 和 Ubuntu 运行完整离线应用测试、评测框架测试和三个归档 CLI 演示。PEV 检查点（`--checkpoint-dir`、`--resume-task`、`--checkpoint-status` 和 `--pause-after`）仅适用于 macOS/Linux 的微软确定性 CLI。使用 Windows PowerShell 时，将下方每条 CLI 命令写成一行，并省去 Bash 的续行反斜杠。
 
 ```bash
 uv sync --locked
@@ -119,21 +120,27 @@ uv run --locked --offline python -m finanalyst_agent \
   --archived --report-format html --report-format excel --report-dir outputs/demo-cn
 ```
 
-实时研究需按模板建立 `.env`，在 `SEC_USER_AGENT` 填写 EDGAR 联系姓名与邮箱。复杂问题需要模型辅助规划时，再填写 `DEEPSEEK_API_KEY`。已配置的 `.env` 可直接沿用。
+在终端选择「实时 SEC 研究」，在弹窗填写 EDGAR 联系姓名和邮箱。支持自动填充的浏览器可提供已保存的信息。终端在当前会话使用这组信息，向 SEC 请求数据时会随请求发送。CLI 实时研究通过 `.env` 的 `SEC_USER_AGENT` 或 `--sec-user-agent` 配置 ASCII 姓名或机构和有效邮箱。确定性任务可在没有模型配置和 Key 时运行。辅助规划使用 `LLM_PROVIDER=deepseek` 与 `DEEPSEEK_API_KEY`。下方命令会加载已有或新建的 `.env`。
 
 ```bash
 test -f .env || cp .env.example .env
 uv run --locked --env-file .env streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8514 --server.headless true
 ```
 
-在界面选择「实时 SEC 研究」。使用命令行时，将 `--env-file .env` 传给 uv，并移除 `--archived`。SEC 会收到 EDGAR 联系信息。触发辅助规划时，DeepSeek 会收到研究问题和规划约束。[环境变量模板](.env.example) · [UAT 用例与预期结果](docs/uat.md) · [SEC 访问要求](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)
+使用命令行时，将 `--env-file .env` 传给 uv，并移除 `--archived`。触发辅助规划时，DeepSeek 会收到研究问题和规划约束。[环境变量模板](.env.example) · [UAT 用例与预期结果](docs/uat.md) · [SEC 访问要求](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)
 
-## 能力边界
+## 能力边界（Known Limitations）
 
-在「实时 SEC 研究」中可按公司名称、Ticker 或 CIK 搜索并添加公司。CLI 可在引号内用 `$NVDA`、`$WMT` 等明确指定发行人。实时模式取最多三个完整财年的美元 US GAAP 合并事实，保留各公司的原始 FY 标签和实际期间。缺少可比标签的指标留空。金融、保险、房地产、公用事业及 SIC 未知的发行人需专用口径。归档演示覆盖微软、Alphabet 和苹果。SQLite 恢复覆盖微软确定性 PEV 路径。本项目的用途为历史财务研究。[实测发行人和失败证据](outputs/p4-ext-001/README.md) · [详细架构](docs/architecture.md)
+- 归档覆盖微软、Alphabet 和苹果，报告标明数据来自固定快照。实时模式读 SEC，取数失败时显示原因。侧栏可确认公司，自由输入建议用明确的 ticker 或 CIK。确认的 CIK 可直接查询 submissions，名称歧义时需选择或确认主体。
+- 最多取得三个完整的 USD／US GAAP 原始 10-K 合并财年。保留原始申报和 accession，后续重述与修订不会替换历史值。相同 FY 标签的实际起止和周数可能不同。标签语义或财年元数据冲突时，相关公司可能不可用。
+- 支持合并营业收入、净利润、增长、利润率、现金流及指标说明中列出的比率。独立净销售额、分部、币种转换、季度及预测超出范围。银行、保险、REIT、公用事业需额外口径。FCF 为经营现金流减现金购买 PP&E；现金 CapEx 不含非现金租赁，也不扣资产出售收入。
+- 本候选版独立对账覆盖 MSFT、Alphabet、AAPL、FAST 的 35 个选定结果。动态 SEC 验证采用采集数据回放和受控输入，有效联系人下的实时目录到下载全流程尚未验收。内部一致性核验检查身份、期间、单位、来源和复算；独立财务验证逐项对照原始 10-K。
+- Windows/Linux 证据对应公开版离线 CI。本候选版在 macOS 验证。SQLite 恢复适用于历史微软确定性 PEV CLI，默认 Assisted PEV 和 Streamlit 会话没有跨进程恢复。
 
-## 未来规划
+[三个归档演示与复现](docs/demos.md) · [指标定义](docs/financial-metrics.md) · [架构说明](docs/architecture.md)
 
-后续拟探索带证据及覆盖检查的多步深度研究、假设明确且可复核的估值分析，以及在完成申报和财年口径核对后支持更多上市公司。
+## 功能冻结
+
+v0.13.0 起冻结常规功能开发。后续仅考虑重大财务准确性、安全、安装或运行问题的必要修复。
 
 项目原创代码与文档采用 MIT 许可。第三方材料沿用各自条款。[许可证](LICENSE) · [发布记录与数据来源](docs/release.md)

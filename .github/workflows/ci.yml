@@ -32,4 +32,14 @@ jobs:
         run: >-
           uv run --locked --offline python -X utf8 -m finanalyst_agent
           --llm-agent-prompt "Compare MSFT and Alphabet FY2024–FY2025 revenue and free cash flow."
-          --archived --report-format html --report-format excel --report-dir finanalyst-demo
+          --archived --report-format html --report-format excel --report-dir finanalyst-demo/peer
+      - name: Build the archived Microsoft trend report
+        run: >-
+          uv run --locked --offline python -X utf8 -m finanalyst_agent
+          --llm-agent-prompt "MSFT FY2024–FY2026 revenue, operating margin and free cash flow."
+          --archived --report-format html --report-format excel --report-dir finanalyst-demo/microsoft
+      - name: Build the archived Apple report
+        run: >-
+          uv run --locked --offline python -X utf8 -m finanalyst_agent
+          --llm-agent-prompt "Apple FY2025 revenue, operating cash flow and free cash flow."
+          --archived --report-format html --report-format excel --report-dir finanalyst-demo/apple

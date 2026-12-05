@@ -10,7 +10,7 @@ from urllib.error import URLError
 
 from streamlit.testing.v1 import AppTest
 
-from finanalyst_agent import edgar
+from finanalyst_agent import edgar, research_terminal
 from finanalyst_agent.analysis import analyze_issuer
 from finanalyst_agent.finance_verification import read_evidence
 from finanalyst_agent.issuers import IssuerDirectory, _DIRECTORY_URL, _cached_directory
@@ -48,7 +48,7 @@ def _responses(directory):
         responses[issuer.submissions_url] = submissions
         responses[f"https://data.sec.gov/submissions/CIK{issuer.cik}-submissions-001.json"] = _recent(PERIODS[2:])
         concepts = {}
-        for tag, value in (("Revenues", 120), (edgar.REVENUE_TAG, 100), ("CostOfRevenue", 80),
+        for tag, value in (("Revenues", 120), (edgar.REVENUE_TAG, 120), ("CostOfRevenue", 80),
                            ("OperatingIncomeLoss", 30), ("NetIncomeLoss", 24),
                            ("NetCashProvidedByUsedInOperatingActivities", 40),
                            ("PaymentsToAcquireProductiveAssets", 11)):
@@ -91,6 +91,52 @@ class DynamicIssuerTests(unittest.TestCase):
         self.assertEqual([i.ticker for i in directory.mentioned("CIK 0000000100 and $NRTH")],
                          ["RRTL", "NRTH"])
         self.assertEqual(directory.search("south")[0].ticker, "SLFD")
+
+    def test_lowercase_ticker_in_chinese_generates_a_three_year_report(self):
+        result = self._run("rrtl近三年的数据")
+        self.assertIn(result.status, ("completed", "partial_success"))
+        self.assertEqual(tuple(company.ticker for company in result.run.coverage.companies), ("RRTL",))
+        self.assertEqual(result.run.coverage.delivered_years, (2023, 2024, 2025))
+        self.assertEqual({artifact.format for artifact in result.bundle.artifacts}, {"html", "excel", "json"})
+        self.assertEqual(self.directory.mentioned("Please show rrtl revenue."), (self.directory.resolve("RRTL"),))
+        self.assertEqual(self.directory.mentioned("$rrtl近三年"), (self.directory.resolve("RRTL"),))
+
+    def test_walmart_alias_resolves_against_the_sec_directory(self):
+        directory = IssuerDirectory({**DIRECTORY, "wmt": {"cik_str": 104169, "ticker": "WMT", "title": "Walmart Inc."}})
+        walmart = directory.resolve("WMT")
+        self.assertIsNotNone(walmart)
+        for alias in ("沃尔玛", "沃爾瑪"):
+            with self.subTest(alias=alias):
+                self.assertEqual(directory.search(alias), (walmart,))
+                self.assertEqual(directory.mentioned(f"{alias}（WMT）近三年的营收"), (walmart,))
+                self.assertEqual(directory.mentioned(f"{alias}近三年的营收"), (walmart,))
+                self.assertEqual(self.directory.mentioned(alias), ())
+        result = run_research("沃尔玛", archived=True, report_root=self.root, report_formats=("html", "excel"))
+        self.assertIn("请切换到实时 SEC 研究", result.run.error)
+        self.assertIsNone(result.bundle)
+        self.fetch.assert_not_called()
+
+    def test_live_form_retries_failures_and_accepts_multiple_questions(self):
+        path = Path(__file__).resolve().parents[1] / "streamlit_app.py"
+        with (patch.dict(os.environ, {"SEC_USER_AGENT": CONTACT, "DEEPSEEK_API_KEY": ""}),
+              patch.object(research_terminal, "execute_request", wraps=research_terminal.execute_request) as execute):
+            app = AppTest.from_file(str(path), default_timeout=25).run()
+            app.radio(key="mode").set_value("实时 SEC 研究").run()
+            run_ids = []
+            for question in ("rrtll数据", "rrtll数据", "rrtl data", "rrtl数据"):
+                app.text_area(key="question").input(question)
+                next(button for button in app.button if button.label == "执行研究").click().run()
+                self.assertFalse(app.exception)
+                view = app.session_state["terminal_session"]["run"]
+                self.assertEqual(view.request.prompt, question)
+                run_ids.append(view.result.run.run_id)
+                if question == "rrtll数据":
+                    self.assertTrue(any("未识别到 SEC 公司" in item.value for item in app.text))
+                else:
+                    self.assertEqual([company["ticker"] for company in view.data["companies"]], ["RRTL"])
+                    self.assertEqual({item.format for item in view.downloads}, {"html", "excel", "json", "trace"})
+            self.assertEqual(len(set(run_ids)), 4)
+            self.assertEqual(execute.call_count, 4)
 
     def test_issuer_uses_filing_labels_and_preserves_missing_inputs(self):
         issuer = self.directory.resolve("RRTL")
@@ -139,13 +185,15 @@ class DynamicIssuerTests(unittest.TestCase):
         self.assertIn("tool_limit", coverage["SLFD"].unmet)
 
     def test_unknown_cik_is_reported_without_loading_any_filings(self):
+        url = "https://data.sec.gov/submissions/CIK9999999999.json"
+        self.fetch.side_effect = edgar.SECRequestError("sec_not_found")
         result = self._run("CIK 9999999999 FY2025 revenue.")
         self.assertIn("Unknown SEC company identifier", result.run.error)
-        self.assertEqual([call.args[0] for call in self.fetch.call_args_list], [_DIRECTORY_URL])
+        self.assertEqual([call.args[0] for call in self.fetch.call_args_list], [url])
 
     def test_streamlit_can_search_add_and_deliver_dynamic_company(self):
         with patch.dict(os.environ, {"SEC_USER_AGENT": CONTACT}):
-            app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "streamlit_app.py")).run()
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "streamlit_app.py"), default_timeout=25).run()
             app.radio(key="mode").set_value("实时 SEC 研究").run()
             app.text_input(key="company_search").set_value("0000000100")
             next(button for button in app.button if button.label == "搜索公司").click().run()

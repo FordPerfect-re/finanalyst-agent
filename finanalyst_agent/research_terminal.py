@@ -2,14 +2,15 @@
 
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .assisted_planner import requested_years
-from .issuers import mentioned_issuers
+from .issuers import Issuer, known_issuer, mentioned_issuers
 from .research import ResearchResult, run_research
 from .research_plan import METRICS
+from .research_report import mark_delivery_gaps
 from .run_trace import persist_run
 
 
@@ -27,7 +28,7 @@ TOPICS = {
 class Request:
     mode: str
     prompt: str
-    companies: tuple[str, ...] = ()
+    companies: tuple[str | Issuer, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -53,11 +54,13 @@ def formulate_request(mode, question, companies, first, last, topics) -> Request
     if not (question or companies):
         raise ValueError("请输入研究问题，或选择至少一家公司。")
     if companies:
+        labels = tuple(item.ticker if isinstance(item, Issuer) else item for item in companies)
+        picked_tickers = {issuer.ticker if (issuer := known_issuer(label)) else label for label in labels}
         mentioned = {issuer.ticker for issuer in mentioned_issuers(question)}
-        if mentioned and mentioned != set(companies):
+        if mentioned - picked_tickers:
             raise ValueError("问题中的公司与所选公司不同，请统一研究范围。")
         if not mentioned:
-            scope.append("、".join(companies))
+            scope.append("、".join(labels))
     if first is not None or last is not None:
         first, last = first or last, last or first
         if last < first:
@@ -73,11 +76,11 @@ def formulate_request(mode, question, companies, first, last, topics) -> Request
     return Request(mode, " ".join(part for part in (*scope, question, theme) if part), tuple(companies))
 
 
-def execute_request(request: Request) -> TerminalRun:
+def execute_request(request: Request, *, sec_user_agent: str | None = None) -> TerminalRun:
     archived = request.mode == ARCHIVED_MODE
-    contact = "" if archived else os.environ.get("SEC_USER_AGENT", "").strip()
+    contact = "" if archived else (os.environ.get("SEC_USER_AGENT", "") if sec_user_agent is None else sec_user_agent).strip()
     if not archived and not contact:
-        return TerminalRun(request, problem="实时研究需要在启动终端前配置 SEC_USER_AGENT（姓名及联系邮箱）。")
+        return TerminalRun(request, problem="实时研究需要填写 SEC 联系姓名和邮箱。")
     with TemporaryDirectory(prefix="finanalyst-terminal-") as output:
         root = Path(output).resolve()
         result = run_research(request.prompt, archived=archived, sec_user_agent=contact, report_root=root / "reports",
@@ -85,6 +88,7 @@ def execute_request(request: Request) -> TerminalRun:
         downloads = []
         data = None
         problem = None
+        unreadable = []
         for artifact in result.bundle.artifacts if result.bundle is not None else ():
             try:
                 content = artifact.path.read_bytes()
@@ -93,6 +97,10 @@ def execute_request(request: Request) -> TerminalRun:
                 downloads.append(Download(artifact.format, artifact.path.name, artifact.media_type, content))
             except (OSError, ValueError):
                 problem = "部分已生成文件无法读取。"
+                unreadable.append(artifact.format)
+        if unreadable:
+            coverage = mark_delivery_gaps(result.run.coverage, tuple(unreadable), has_data=True)
+            result = replace(result, run=replace(result.run, coverage=coverage, error=result.run.error or "report_delivery"))
         try:
             trace = persist_run(result.run, root / "runs", registered_tools=result.registered_tools, sec_user_agent=contact)
             downloads.append(Download("trace", "execution-trace.json", "application/json", trace.trace.read_bytes()))

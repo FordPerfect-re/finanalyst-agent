@@ -3,10 +3,15 @@
 import gzip
 import json
 import re
+import zlib
 from dataclasses import dataclass, field
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
+from email.utils import parsedate_to_datetime
+from http.client import HTTPException
+from ssl import SSLError
 from threading import Lock
 from time import monotonic, sleep
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from .issuers import ALPHABET, MSFT, Issuer
@@ -39,6 +44,9 @@ CASH_FLOW_TAGS = {
 }
 _SEC_LOCK = Lock()
 _next_request = 0.0
+_retry_until = 0.0
+_retry_code = "sec_rate_limited"
+_MAX_RETRY_DELAY = 5.0
 _DYNAMIC_TAGS = {
     "revenue": ("Revenues", REVENUE_TAG, "SalesRevenueNet"),
     "cost_of_revenue": ("CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"),
@@ -49,6 +57,52 @@ class IssuerNotAdapted(ValueError):
     def __init__(self, reason: str, message: str):
         super().__init__(message)
         self.reason = reason
+
+
+_SEC_MESSAGES = {
+    "sec_configuration": "请配置 SEC 联系姓名或机构和有效邮箱。",
+    "sec_forbidden": "SEC 拒绝访问（HTTP 403），请检查联系信息或访问条件。",
+    "sec_rate_limited": "SEC 请求受限（HTTP 429），请稍后重试。",
+    "sec_service_error": "SEC 服务暂时不可用（HTTP 5xx），请稍后重试。",
+    "sec_timeout": "SEC 取数超时。",
+    "sec_response": "SEC 返回的数据无法解析或缺少必需字段。",
+    "sec_network": "SEC 网络连接中断。",
+    "sec_not_found": "SEC 未找到所请求的发行人或文件（HTTP 404）。",
+    "sec_http": "SEC 请求返回错误响应。",
+}
+
+
+class SECRequestError(OSError):
+    def __init__(self, code: str):
+        self.code = code
+        super().__init__(_SEC_MESSAGES[code])
+
+
+def sec_error_code(error: Exception) -> str:
+    if isinstance(error, SECRequestError):
+        return error.code
+    if isinstance(error, HTTPError):
+        if error.code >= 500:
+            return "sec_service_error"
+        return {403: "sec_forbidden", 404: "sec_not_found", 429: "sec_rate_limited"}.get(error.code, "sec_http")
+    reason = error.reason if isinstance(error, URLError) else error
+    if isinstance(reason, TimeoutError):
+        return "sec_timeout"
+    if isinstance(reason, (ValueError, EOFError, KeyError, TypeError, RecursionError, gzip.BadGzipFile, zlib.error)):
+        return "sec_response"
+    return "sec_network"
+
+
+def _retry_after(value):
+    if value:
+        try:
+            if value.isascii() and value.isdecimal():
+                return float(int(value))
+            moment = parsedate_to_datetime(value)
+            return max(0, (moment.replace(tzinfo=moment.tzinfo or UTC) - datetime.now(UTC)).total_seconds())
+        except (ValueError, OverflowError):
+            pass
+    return 0.0
 
 DurationRow = tuple[str, str, dict[str, int], str]
 BalanceRow = tuple[str, dict[str, int], str]
@@ -89,16 +143,51 @@ def fetch_msft_annual_filings(user_agent: str) -> list[tuple[str, str]]:
 
 
 def _fetch_json(url: str, user_agent: str) -> dict:
+    global _retry_until, _retry_code
+    if (not user_agent.isascii() or not user_agent.isprintable()
+            or not re.fullmatch(r".+\s+[^\s@]+@[^\s@]+\.[^\s@]+", user_agent)):
+        raise SECRequestError("sec_configuration")
+    request = Request(url, headers={"User-Agent": user_agent, "Accept-Encoding": "gzip"})
+    for attempt in range(2):
+        _wait_for_sec()
+        try:
+            with urlopen(request, timeout=30) as response:
+                if response.headers.get("Content-Encoding") == "gzip":
+                    with gzip.GzipFile(fileobj=response) as body:
+                        data = json.load(body)
+                else:
+                    data = json.load(response)
+                if not isinstance(data, dict):
+                    raise ValueError("Expected SEC JSON object.")
+                return data
+        except (OSError, HTTPException, EOFError, ValueError, RecursionError, zlib.error) as error:
+            code = sec_error_code(error)
+            temporary = code in {"sec_rate_limited", "sec_service_error", "sec_timeout"}
+            reason = error.reason if isinstance(error, URLError) else error
+            temporary |= isinstance(reason, (ConnectionError, HTTPException)) and not isinstance(reason, SSLError)
+            delay = 0.5
+            if isinstance(error, HTTPError):
+                with error:
+                    delay = max(delay, _retry_after(error.headers.get("Retry-After") if error.headers else None))
+                if temporary:
+                    with _SEC_LOCK:
+                        until = monotonic() + delay
+                        if until > _retry_until:
+                            _retry_until, _retry_code = until, code
+            if not temporary or attempt or delay > _MAX_RETRY_DELAY:
+                raise SECRequestError(code) from None
+            if not isinstance(error, HTTPError):
+                sleep(delay)
+
+
+def _wait_for_sec():
     global _next_request
     with _SEC_LOCK:
-        sleep(max(0, _next_request - monotonic()))
+        now = monotonic()
+        if _retry_until - now > _MAX_RETRY_DELAY:
+            raise SECRequestError(_retry_code)
+        sleep(max(0, max(_next_request, _retry_until) - now))
         _next_request = monotonic() + 0.2
-    request = Request(url, headers={"User-Agent": user_agent, "Accept-Encoding": "gzip"})
-    with urlopen(request, timeout=30) as response:
-        if response.headers.get("Content-Encoding") == "gzip":
-            with gzip.GzipFile(fileobj=response) as body:
-                return json.load(body)
-        return json.load(response)
 
 
 def fetch_msft_annual_revenue(user_agent: str) -> list[tuple[str, str, int, str]]:
@@ -252,7 +341,7 @@ def _actual_annual_filings(recent, us_gaap):
         if len(durations) == 1:
             start, year = durations.pop()
             if year in used_years:
-                raise IssuerNotAdapted("annual_period_unavailable", "Duplicate SEC fiscal year labels.")
+                raise IssuerNotAdapted("fiscal_year_conflict", "Original 10-K periods have duplicate SEC fiscal year labels.")
             used_years.add(year)
             filings.append(_AnnualFiling(start, end, accession, year))
     if not filings:
@@ -270,9 +359,8 @@ def _reported_fact(us_gaap, candidates, filing, metric, *, instant, optional=Fal
             present.append((tag, _verified_value(matches, filing.end, filing.accession, metric)))
     if not present and optional:
         return None
-    if optional and metric == "revenue" and present:
-        # Total revenues can include income outside the revenue-from-contracts tag.
-        return present[0]
+    if optional and metric == "revenue" and len({value for _, value in present}) > 1:
+        raise IssuerNotAdapted("revenue_tag_conflict", "申报的收入标签口径冲突，无法确定合并营业收入。")
     if len({value for _, value in present}) != 1:
         raise ValueError(f"Missing or conflicting {metric} for {filing.end} ({filing.accession})")
     return present[0]

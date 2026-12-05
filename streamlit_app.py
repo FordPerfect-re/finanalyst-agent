@@ -1,6 +1,7 @@
 """Local Streamlit interface for the FinAnalyst research service."""
 
 import os
+import re
 from datetime import date
 from decimal import Decimal
 
@@ -8,6 +9,7 @@ import altair as alt
 import streamlit as st
 
 from finanalyst_agent import research_terminal as terminal
+from finanalyst_agent.edgar import SECRequestError
 from finanalyst_agent.issuers import ALPHABET, APPLE, MSFT, load_directory
 from finanalyst_agent.research_archive import ARCHIVE_LABEL
 from finanalyst_agent.research_report import COMPARISON_METRICS, display_value, missing_label
@@ -15,18 +17,26 @@ from finanalyst_agent.research_report import COMPARISON_METRICS, display_value, 
 
 _ISSUERS = {issuer.ticker: issuer.display_name for issuer in (MSFT, ALPHABET, APPLE)}
 _STATUS = {"completed": "研究完成", "partial_success": "研究部分完成", "incomplete": "研究未完成", "failed": "研究失败"}
-_VERIFICATION = {"verified": "已核验", "unverified": "未通过", "data_unavailable": "数据不可用",
+_VERIFICATION = {"verified": "内部一致性核验通过", "unverified": "未通过", "data_unavailable": "数据不可用",
                  "not_applicable": "未执行"}
 _ISSUES = {
     "sec_timeout": "SEC 请求超时",
     "sec_network": "SEC 网络连接中断",
     "sec_http": "SEC 返回错误响应",
+    "sec_forbidden": "SEC 拒绝访问（HTTP 403）",
+    "sec_rate_limited": "SEC 请求受限（HTTP 429）",
+    "sec_service_error": "SEC 服务暂时不可用（HTTP 5xx）",
+    "sec_response": "SEC 响应无法解析或缺少必需字段",
+    "sec_not_found": "SEC 未找到申报数据（HTTP 404）",
+    "revenue_tag_conflict": "申报收入标签口径冲突，无法确定合并营业收入",
     "sec_configuration": "缺少 SEC 联系信息",
+    "Specify a SEC-listed company name, ticker or CIK.": "未识别到 SEC 公司或部分公司无法确认。请核对每家公司的 ticker/CIK，或在侧栏搜索并添加。",
     "archive_unavailable": "此公司归档文件无法读取",
     "scope_unavailable": "请求超出当前研究范围",
     "unsupported": "请求超出已适配的 SEC 年报与指标范围",
     "industry_not_supported": "行业需要专用会计口径，通用模型未执行",
     "annual_period_unavailable": "未找到可验证的完整财年",
+    "fiscal_year_conflict": "原始 10-K 的财年标签冲突，无法确定对应财年",
     "annual_window_incomplete": "可核验财年少于所请求的数量",
     "reporting_basis_not_supported": "仅适配 USD 的 US GAAP 合并年报",
     "unsupported_delivery": "当前可交付 HTML、Excel 和 JSON",
@@ -64,23 +74,63 @@ def _load_preset(question):
     st.session_state.update(question=question, companies=[], first_year=None, last_year=None, topics=[])
 
 
+def _sec_contact():
+    return st.session_state.get("sec_contact") or os.environ.get("SEC_USER_AGENT", "").strip()
+
+
+def _close_sec_contact():
+    st.session_state.show_sec_contact = False
+
+
+def _mode_changed():
+    st.session_state.show_sec_contact = st.session_state.mode == terminal.SEC_MODE and not _sec_contact()
+
+
+@st.dialog("SEC 联系信息", on_dismiss=_close_sec_contact)
+def _edit_sec_contact():
+    st.caption("仅在当前会话使用。搜索或研究时，姓名和邮箱会随请求发送给 SEC。")
+    saved_name, _, saved_email = _sec_contact().rpartition(" ")
+    with st.form("sec_contact_form", border=False):
+        name = st.text_input("姓名或机构（英文或拼音）", value=saved_name, key="sec_contact_name",
+                             autocomplete="name", max_chars=100).strip()
+        email = st.text_input("联系邮箱", value=saved_email, key="sec_contact_email", type="email",
+                              autocomplete="email", max_chars=254).strip()
+        submitted = st.form_submit_button("保存联系信息", type="primary")
+    if not submitted:
+        return
+    if not name or not name.isascii() or not name.isprintable():
+        st.error("请输入英文或拼音姓名，也可以填写机构英文名称。")
+    elif not email.isascii() or not email.isprintable() or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+        st.error("请输入有效的联系邮箱。")
+    else:
+        st.session_state.sec_contact = f"{name} {email}"
+        _close_sec_contact()
+        st.rerun()
+
+
 def _search_companies():
     query = st.session_state.company_search.strip()
     st.session_state.company_search_results = ()
     st.session_state.company_search_error = ""
     if not query:
         return
+    contact = _sec_contact()
+    if not contact:
+        st.session_state.show_sec_contact = True
+        return
     try:
-        directory = load_directory(os.environ.get("SEC_USER_AGENT", "").strip())
+        directory = load_directory(contact)
         st.session_state.company_search_results = directory.search(query)
         if not st.session_state.company_search_results:
             st.session_state.company_search_error = "SEC 目录未找到匹配的公司。"
+    except SECRequestError as error:
+        st.session_state.company_search_error = str(error)
     except (ValueError, OSError, KeyError):
         st.session_state.company_search_error = "无法查询 SEC 公司目录，请检查联系信息或网络。"
 
 
 def _add_company(issuer):
-    st.session_state.setdefault("dynamic_companies", {})[issuer.ticker] = issuer.display_name
+    st.session_state.setdefault("dynamic_companies", {})[issuer.ticker] = issuer
     st.session_state.companies = list(dict.fromkeys((*st.session_state.get("companies", ()), issuer.ticker)))
 
 
@@ -94,18 +144,20 @@ def _local_company_options(mode):
         for issuer in st.session_state.get("company_search_results", ()):
             st.button(f"添加 {issuer.display_name}", key=f"add_{issuer.ticker}", on_click=_add_company,
                       args=(issuer,))
-        options.update(st.session_state.get("dynamic_companies", {}))
+        options.update({ticker: issuer.display_name for ticker, issuer in st.session_state.get("dynamic_companies", {}).items()})
     return options
 
 
 def _controls():
     with st.sidebar:
         st.header("研究设置")
-        mode = st.radio("数据模式", (terminal.ARCHIVED_MODE, terminal.SEC_MODE), key="mode")
+        mode = st.radio("数据模式", (terminal.ARCHIVED_MODE, terminal.SEC_MODE), key="mode", on_change=_mode_changed)
         if mode == terminal.ARCHIVED_MODE:
             st.caption(f"{ARCHIVE_LABEL}。离线执行，使用已归档财年。")
         else:
             st.caption("每次执行从 SEC 获取当时已申报的完整财年。")
+            st.button("修改 SEC 联系信息" if _sec_contact() else "填写 SEC 联系信息", type="tertiary",
+                      on_click=lambda: st.session_state.update(show_sec_contact=True))
         options = _local_company_options(mode)
         companies = st.multiselect("公司", tuple(options), format_func=options.__getitem__,
                                    placeholder="留空时从问题识别", key="companies")
@@ -119,7 +171,8 @@ def _controls():
             st.write("示例问题")
             for label, question in _PRESETS.items():
                 st.button(label, on_click=_load_preset, args=(question,), width="stretch")
-    return mode, companies, first, last, topics
+    selected = st.session_state.get("dynamic_companies", {}) if mode == terminal.SEC_MODE else {}
+    return mode, [selected.get(ticker, ticker) for ticker in companies], first, last, topics
 
 
 def _format_year(year):
@@ -128,11 +181,14 @@ def _format_year(year):
 
 def _run(session, request, *, force=False):
     previous = session["run"]
-    if not force and previous is not None and previous.request == request:
+    if (not force and previous is not None and previous.request == request
+            and previous.result is not None and previous.result.status == "completed"):
+        st.info("已显示这条问题的上次结果。需要重新取数时，点击「重新执行上次任务」。")
         return
+    contact = _sec_contact() if request.mode == terminal.SEC_MODE else ""
     with st.spinner(f"正在执行 · {request.mode}", show_time=True):
         # Store the result before Streamlit reaches its next rerun boundary.
-        session["run"] = terminal.execute_request(request)
+        session["run"] = terminal.execute_request(request, sec_user_agent=contact)
 
 
 def _component_issues(code):
@@ -156,11 +212,16 @@ def _status_panel(view):
     alert(label)
     st.caption(f"本次任务 · {view.request.prompt}")
     reasons = (*run.coverage.unmet, *run.coverage.unavailable) if run.coverage is not None else ()
+    diagnostic = run.error if run.termination == "configuration_error" else None
     for reason in dict.fromkeys(reasons):
+        if diagnostic and reason.startswith(("issuer_scope", "unsupported_")):
+            continue
         st.text(_component_issues(reason))
+    if diagnostic:
+        st.text(_component_issues(diagnostic))
     if view.request.mode == terminal.ARCHIVED_MODE and run.termination == "model_error":
         st.warning("此问题需要辅助规划。归档演示支持明确的公司、完整财年和指标。")
-    elif run.error and status != "completed" and not reasons:
+    elif run.error and not diagnostic and status != "completed" and not reasons:
         st.text(_component_issues(run.error))
     if view.problem:
         st.warning(view.problem)
@@ -312,6 +373,7 @@ def _execution(view):
     verification = _VERIFICATION.get(record.status, record.status) if record else "未执行"
     checks, attempts, usage, elapsed = st.columns(4)
     checks.metric("数据验证", verification)
+    st.caption("内部核验检查申报来源、期间、单位和计算一致性。逐项与原始 10‑K 对账需另行完成。")
     attempts.metric("模型请求", run.model_request_count)
     usage.metric("已报告 Token", f"{run.usage.total_tokens:,}" if run.usage else "—")
     elapsed.metric("执行耗时", f"{run.elapsed_seconds:.2f} 秒")
@@ -349,13 +411,17 @@ def main():
         question = st.text_area("研究问题", placeholder="例如：比较微软与 Alphabet FY2024–FY2025 的营收和自由现金流。",
                                 key="question", height=92)
         submitted = st.form_submit_button("执行研究", type="primary")
-    if submitted:
+    if submitted and mode == terminal.SEC_MODE and not _sec_contact():
+        st.session_state.show_sec_contact = True
+    elif submitted:
         try:
             request = terminal.formulate_request(mode, question, companies, first, last, topics)
         except ValueError as error:
             st.error(str(error))
         else:
             _run(session, request)
+    if mode == terminal.SEC_MODE and st.session_state.get("show_sec_contact"):
+        _edit_sec_contact()
     view = session["run"]
     if view is None:
         return

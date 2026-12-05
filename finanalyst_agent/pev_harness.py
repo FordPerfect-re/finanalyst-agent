@@ -70,6 +70,7 @@ class _Context:
     reserve_analysis_tools: int = 0
     bundle_delivery: bool = False
     dynamic_scope: bool = False
+    issuers: tuple[Issuer, ...] = (MSFT,)
 
 
 def _planner(state: PEVState, runtime: Runtime[_Context]) -> PEVState:
@@ -88,9 +89,12 @@ def _prepare_plan(run: _RunState, context: _Context) -> PEVState:
     rule_plan = plan_research(context.prompt, **scope) if context.product else plan
     product_state = {}
     requirements = None
+    if context.product and route == "chat":
+        return {"coverage_gaps": ("missing_research_scope",), "planning": {"route": "unsupported", "input_bytes": 0},
+                **_unverified("missing_research_scope", "请指定合并财务指标或明确请求完整财年研究报告。")}
     if context.product and route != "chat":
         requirements = extract_requirements(context.prompt, rule_plan, requested_years(context.prompt),
-                                            report_scope=context.bundle_delivery)
+                                            report_scope=context.bundle_delivery, issuers=context.issuers)
         product_state["requirements"] = requirements
         issue = None
         if requirements.conflicting:
@@ -196,10 +200,17 @@ def _execute(state: PEVState, runtime: Runtime[_Context]) -> PEVState:
             "sec_network": "SEC 网络连接中断",
             "sec_http": "SEC 响应未成功",
             "sec_configuration": "缺少 SEC 联系信息",
+            "sec_forbidden": "SEC 拒绝访问（HTTP 403）",
+            "sec_rate_limited": "SEC 请求受限（HTTP 429）",
+            "sec_service_error": "SEC 服务暂时不可用（HTTP 5xx）",
+            "sec_response": "SEC 响应无法解析或缺少必需字段",
+            "sec_not_found": "SEC 未找到申报数据（HTTP 404）",
+            "revenue_tag_conflict": "申报收入标签口径冲突",
             "archive_unavailable": "归档数据无法读取",
             "industry_not_supported": "该行业需要专用会计口径，未执行通用财务分析",
             "reporting_basis_not_supported": "未找到支持的 US GAAP 合并事实",
             "annual_period_unavailable": "未找到可验证的完整财年",
+            "fiscal_year_conflict": "不同原始 10-K 期间对应同一 SEC 财年标签",
         }.get(reason, "财务数据获取失败")
         # The error disclosure is a completed response to the task. The financial data remains unavailable.
         company = "微软" if not context.company_scope else context.issuer.display_name
@@ -342,6 +353,8 @@ def _finish(state: PEVState, context: _Context) -> AgentResult:
 def _coverage(state: PEVState) -> TaskCoverage:
     requirements = state.get("requirements")
     if requirements is None:
+        if gaps := state.get("coverage_gaps"):
+            return TaskCoverage("incomplete", unmet=gaps)
         return TaskCoverage("not_applicable")
     plan = state.get("plan")
     stop = state["stop"]

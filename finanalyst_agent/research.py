@@ -1,5 +1,6 @@
 """Task-scoped entry point for CLI and application clients."""
 
+import unicodedata
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -8,9 +9,14 @@ from .agent_loop import AgentResult, configuration_failure
 from .deepseek_adapter import DeepSeekTextModel
 from .financial_tools import create_financial_tools
 from .llm import LLMError, MultiTurnToolCallingModel, create_text_model
-from .issuers import MSFT, load_directory, mentioned_issuers, resolve_issuer
+from .edgar import SECRequestError, sec_error_code
+from .issuers import (
+    ARCHIVED_ISSUERS, MSFT, Issuer, explicit_company_references, known_issuer, load_directory,
+    mentioned_issuers, mentions_live_company_alias, remove_company_references, resolve_filing_cik, resolve_issuer,
+)
 from .research_archive import read_archived_analysis
 from .research_report import ReportBundle, export_bundle, mark_delivery_gaps
+from .research_plan import unresolved_company_scope, unsupported_financial_scope
 from .run_trace import report_relative_path
 from .task_coverage import TaskCoverage, report_formats_for
 
@@ -36,7 +42,7 @@ def run_research(
     harness: str = DEFAULT_HARNESS, model: MultiTurnToolCallingModel | None = None,
     report_formats: tuple[str, ...] = (),
     archived: bool = False,
-    companies: tuple[str, ...] = (),
+    companies: tuple[str | Issuer, ...] = (),
     **limits,
 ) -> ResearchResult:
     """Run a task and optionally build a versioned HTML/Excel/JSON research bundle."""
@@ -58,26 +64,17 @@ def run_research(
         raise ValueError("Company selection requires the product harness.")
     issuers = (MSFT,)
     if harness == DEFAULT_HARNESS:
-        known = mentioned_issuers(prompt)
-        contact = "" if archived else sec_user_agent
         try:
-            if companies:
-                issuers = tuple(dict.fromkeys(resolve_issuer(company, user_agent=contact) for company in companies))
-                detected = known
-                if "@" in contact:
-                    detected = (*known, *load_directory(contact).mentioned(prompt))
-                if set(detected) - set(issuers):
-                    raise ValueError("Selected companies do not match the companies in the request.")
-            elif "@" in contact:
-                detected = load_directory(contact).mentioned(prompt)
-                issuers = tuple(dict.fromkeys((*known, *detected)))
-                if not issuers:
-                    raise ValueError("Specify a SEC-listed company name, ticker or CIK.")
-            else:
-                issuers = known or (MSFT,)
-        except (ValueError, OSError, KeyError) as error:
-            message = str(error) if isinstance(error, ValueError) else "SEC company directory is unavailable."
-            return ResearchResult(harness, configuration_failure(message), (), frozenset())
+            issuers = _research_scope(prompt, companies, archived=archived, contact=sec_user_agent)
+        except SECRequestError as error:
+            return _blocked(harness, error.code, str(error))
+        except ValueError as error:
+            return _blocked(harness, "issuer_scope", str(error))
+        except (OSError, KeyError, TypeError, EOFError) as error:
+            code = sec_error_code(error)
+            return _blocked(harness, code, str(SECRequestError(code)))
+        if semantic_issue := unsupported_financial_scope(prompt, issuers):
+            return _blocked(harness, *semantic_issue)
         if len(issuers) > 12:
             return ResearchResult(harness, configuration_failure("Select up to 12 distinct SEC issuers per run."),
                                   (), frozenset())
@@ -94,12 +91,13 @@ def run_research(
             model = create_text_model()
             if not isinstance(model, DeepSeekTextModel):
                 raise LLMError("configuration", "--llm-agent-prompt requires LLM_PROVIDER=deepseek.")
-        except LLMError as error:
-            if not kinds and not any(issuer.year_end is None for issuer in issuers):
+        except (ValueError, LLMError) as error:
+            if harness != DEFAULT_HARNESS:
                 return ResearchResult(harness, configuration_failure(str(error)), (), registered)
             model = _UnconfiguredReportPlanner()
 
-    if kinds or issuers != (MSFT,):
+    scoped_msft = harness == DEFAULT_HARNESS and MSFT not in mentioned_issuers(prompt)
+    if kinds or issuers != (MSFT,) or scoped_msft:
         from .peer_research import run_peer_research
 
         run, report_inputs = run_peer_research(model, registry, prompt, issuers, bundle_delivery=bool(kinds), **limits)
@@ -138,6 +136,58 @@ def run_research(
     if run.coverage is None:
         run = replace(run, coverage=TaskCoverage("not_checked"))
     return ResearchResult(harness, run, reports, registered)
+
+
+def _blocked(harness, code, message):
+    run = configuration_failure(message)
+    # Preserve the readable diagnostic for CLI and surface a stable coverage reason.
+    run = replace(run, coverage=TaskCoverage("incomplete", unmet=(code,)))
+    return ResearchResult(harness, run, (), frozenset())
+
+
+def _research_scope(prompt, companies, *, archived, contact):
+    text = unicodedata.normalize("NFKC", prompt)
+    references = explicit_company_references(text)
+    known = mentioned_issuers(text)
+    selected = []
+    for selection in companies:
+        if isinstance(selection, Issuer):
+            selected.append(selection)
+        elif issuer := known_issuer(selection):
+            selected.append(issuer)
+        elif not archived:
+            selected.append(resolve_filing_cik(selection, contact) if selection.isascii() and selection.isdecimal()
+                            else resolve_issuer(selection, user_agent=contact))
+        else:
+            raise ValueError("归档演示仅包含微软、Alphabet 和苹果。请切换到实时 SEC 研究。")
+
+    detected = list(known)
+    unresolved = []
+    for ref in references:
+        issuer = known_issuer(ref) or next(
+            (item for item in selected if ref.upper() == item.ticker or ref.zfill(10) == item.cik), None)
+        if issuer is None and not archived and ref.isascii() and ref.isdecimal():
+            issuer = resolve_filing_cik(ref, contact)
+        if issuer is None:
+            unresolved.append(ref)
+        else:
+            detected.append(issuer)
+
+    scope = tuple(dict.fromkeys((*selected, *detected)))
+    if archived and (mentions_live_company_alias(text) or unresolved or
+                     not scope or set(scope) - set(ARCHIVED_ISSUERS) or unresolved_company_scope(text, scope)):
+        raise ValueError("归档演示仅包含微软、Alphabet 和苹果。请确认所有公司。其他公司请切换到实时 SEC 研究。")
+    if not archived and (unresolved or not scope or unresolved_company_scope(text, scope)):
+        if contact:
+            detected.extend(load_directory(contact).mentioned(remove_company_references(text, scope)))
+            scope = tuple(dict.fromkeys((*selected, *detected)))
+        elif unresolved:
+            raise ValueError(f"Unknown SEC company identifier: {unresolved[0]}")
+    if not scope or unresolved_company_scope(text, scope):
+        raise ValueError("Specify a SEC-listed company name, ticker or CIK.")
+    if selected and {issuer.cik for issuer in detected} - {issuer.cik for issuer in selected}:
+        raise ValueError("问题中的公司与所选公司不同，请统一研究范围。")
+    return tuple({issuer.cik: issuer for issuer in scope}.values())
 
 
 class _UnconfiguredReportPlanner:

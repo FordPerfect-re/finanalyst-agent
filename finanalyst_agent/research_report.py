@@ -30,6 +30,7 @@ LIMITS = (
     "按公司披露的完整财年对照。同一 FY 标签的实际起止日期可以不同；金额未作日历年、周数或汇率调整。",
     "资本支出指现金购建不动产、厂房和设备的付款额。自由现金流为经营现金流减现金资本支出，未包含非现金租赁取得的资产。",
     "同比沿用已核验的完整财年数据，必要时引用展示区间前一财年。缺失值保留为空，不按零处理。",
+    "内部核验检查申报来源、期间、单位和计算一致性。逐项与原始 10-K 对账需另行完成。",
 )
 _MEDIA_TYPES = {"html": "text/html", "excel": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 "json": "application/json"}
@@ -156,14 +157,16 @@ def _observations(companies: list[dict]) -> list[dict]:
         opening, closing = periods[0], periods[-1]
         start, end = opening["fiscal_year"], closing["fiscal_year"]
         first, last = opening["metrics"], closing["metrics"]
-        revenue = last["revenue"]["value"] - first["revenue"]["value"]
-        margins = [values["operating_margin"]["value"] for values in (first, last)]
-        margin = Decimal(margins[1]) - Decimal(margins[0]) if None not in margins else None
-        margin_text = "" if margin is None else f"，营业利润率变动 {margin * 100:+.2f} 个百分点"
-        observations.append({"kind": "trend", "ticker": company["ticker"], "from_year": start, "to_year": end,
-                             "revenue_change_usd": revenue, "operating_margin_change": _encode(margin, "fraction"),
-                             "text": f"{company['name']} FY{start} 至 FY{end} 营收变动 "
-                                     f"{display_value(revenue, 'USD', signed=True)} 十亿美元{margin_text}。"})
+        revenues = (first["revenue"]["value"], last["revenue"]["value"])
+        if None not in revenues:
+            revenue = revenues[1] - revenues[0]
+            margins = (first["operating_margin"]["value"], last["operating_margin"]["value"])
+            margin = Decimal(margins[1]) - Decimal(margins[0]) if None not in margins else None
+            margin_text = "" if margin is None else f"，营业利润率变动 {margin * 100:+.2f} 个百分点"
+            observations.append({"kind": "trend", "ticker": company["ticker"], "from_year": start, "to_year": end,
+                                 "revenue_change_usd": revenue, "operating_margin_change": _encode(margin, "fraction"),
+                                 "text": f"{company['name']} FY{start} 至 FY{end} 营收变动 "
+                                         f"{display_value(revenue, 'USD', signed=True)} 十亿美元{margin_text}。"})
         changes = {}
         for metric in ("operating_cash_flow", "capital_expenditures", "free_cash_flow"):
             if first[metric]["value"] is not None and last[metric]["value"] is not None:
@@ -207,14 +210,14 @@ def export_bundle(root: Path, formats: tuple[str, ...], inputs: tuple[VerifiedAn
     if not inputs:
         return ReportBundle(1, (), kinds)
     try:
+        data = build_report_data(inputs, coverage, issuers=issuers)
         root.mkdir(parents=True, exist_ok=True)
         folder = Path(mkdtemp(prefix="research-", dir=root.resolve()))
-    except OSError:
+    except (OSError, ValueError, KeyError, TypeError):
         return ReportBundle(1, (), kinds)
     from .research_report_excel import write_excel
     from .research_report_html import render_html
 
-    data = build_report_data(inputs, coverage, issuers=issuers)
     data["data_origin"] = (
         {"mode": "archived", "label": f"归档数据演示 · {ARCHIVE_LABEL}", "archive_date": ARCHIVE_DATE}
         if archived else {"mode": "sec", "label": "实时 SEC 研究"}
@@ -234,7 +237,7 @@ def export_bundle(root: Path, formats: tuple[str, ...], inputs: tuple[VerifiedAn
                 data["missing_formats"] = missing
                 data["coverage"] = asdict(mark_delivery_gaps(coverage, tuple(missing), has_data=True))
                 _write_text(path, json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
-        except (OSError, ValueError):
+        except (OSError, ValueError, KeyError, TypeError):
             missing.append(kind)
         else:
             artifacts.append(artifact)

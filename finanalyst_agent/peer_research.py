@@ -23,7 +23,8 @@ def run_peer_research(
     run = _new_run_state(model, max_rounds, max_tool_calls, max_model_requests)
     scope = "PEERS" if len(issuers) > 1 else issuers[0].ticker
     context = _Context(model, registry, prompt, assisted=True, product=True, company_scope=scope,
-                       bundle_delivery=bundle_delivery, dynamic_scope=any(i.year_end is None for i in issuers))
+                       bundle_delivery=bundle_delivery, dynamic_scope=any(i.year_end is None for i in issuers),
+                       issuers=issuers)
     with tracing_context(enabled=False):
         prepared = _prepare_plan(run, context)
         prepared["run"] = run

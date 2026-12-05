@@ -21,6 +21,9 @@ SUBMISSIONS_URL = MSFT.submissions_url
 COMPANY_FACTS_URL = MSFT.company_facts_url
 REVENUE_TAG = "RevenueFromContractWithCustomerExcludingAssessedTax"
 REVENUE_UNIT = "USD"
+_TOTAL_REVENUE_TAG = "Revenues"
+_NET_SALES_TAG = "SalesRevenueNet"
+_OTHER_INCOME_TAG = "OtherIncome"
 INCOME_STATEMENT_TAGS = {
     "revenue": REVENUE_TAG,
     "cost_of_revenue": "CostOfGoodsAndServicesSold",
@@ -48,7 +51,7 @@ _retry_until = 0.0
 _retry_code = "sec_rate_limited"
 _MAX_RETRY_DELAY = 5.0
 _DYNAMIC_TAGS = {
-    "revenue": ("Revenues", REVENUE_TAG, "SalesRevenueNet"),
+    "revenue": (_TOTAL_REVENUE_TAG, REVENUE_TAG),
     "cost_of_revenue": ("CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"),
 }
 
@@ -230,7 +233,7 @@ def reported_tags(issuer: Issuer) -> dict[str, dict[str, tuple[str, ...]]]:
     if issuer == ALPHABET:
         # Alphabet reports revenue and costs, without a separate gross profit line.
         income.pop("gross_profit")
-        income["revenue"] = ("Revenues", REVENUE_TAG)
+        income["revenue"] = (_TOTAL_REVENUE_TAG, REVENUE_TAG)
         income["cost_of_revenue"] = ("CostOfRevenue", "CostOfGoodsAndServicesSold")
     groups = {
         "income_statement": income,
@@ -271,12 +274,16 @@ def fetch_annual_statements(issuer: Issuer, user_agent: str) -> AnnualStatements
     rows = {"income_statement": [], "balance_sheet": [], "cash_flow": []}
     fact_tags = {}
     tags_by_statement = reported_tags(issuer)
+    revenues = _dynamic_revenues(us_gaap, filings) if dynamic else {}
     for filing in filings:
         for statement, metrics in tags_by_statement.items():
             instant = statement == "balance_sheet"
             values = {}
             for metric, candidates in metrics.items():
-                fact = _reported_fact(us_gaap, candidates, filing, metric, instant=instant, optional=dynamic)
+                if dynamic and metric == "revenue":
+                    fact = revenues.get(filing)
+                else:
+                    fact = _reported_fact(us_gaap, candidates, filing, metric, instant=instant, optional=dynamic)
                 if fact is None:
                     continue
                 tag, value = fact
@@ -287,9 +294,12 @@ def fetch_annual_statements(issuer: Issuer, user_agent: str) -> AnnualStatements
                     _check_balance(filing, values)
                 rows[statement].append((filing.end, values, filing.accession))
             else:
-                if (statement == "income_statement"
-                        and {"gross_profit", "revenue", "cost_of_revenue"} <= values.keys()):
-                    _check_gross_profit(filing.end, filing.accession, values)
+                if statement == "income_statement" and {"gross_profit", "revenue"} <= values.keys():
+                    if dynamic and _gross_profit_uses_component(us_gaap, filing, values):
+                        del values["gross_profit"]
+                        del fact_tags[filing.accession, "gross_profit"]
+                    elif "cost_of_revenue" in values:
+                        _check_gross_profit(filing.end, filing.accession, values)
                 rows[statement].append((filing.start, filing.end, values, filing.accession))
     fiscal_years = {filing.end: filing.fiscal_year for filing in filings if filing.fiscal_year is not None}
     return AnnualStatements(**rows, fact_tags=fact_tags, fiscal_years=fiscal_years)
@@ -356,14 +366,60 @@ def _reported_fact(us_gaap, candidates, filing, metric, *, instant, optional=Fal
         observations = us_gaap.get(tag, {}).get("units", {}).get(REVENUE_UNIT, ())
         matches = _matching_values(observations, start, filing.end, filing.accession)
         if matches:
-            present.append((tag, _verified_value(matches, filing.end, filing.accession, metric)))
+            if (optional and metric == "revenue" and all(type(value) is int for value in matches)
+                    and len(set(matches)) > 1):
+                raise IssuerNotAdapted("revenue_tag_conflict", "同一收入标签在同一申报及期间存在不同金额。")
+            fact = (tag, _verified_value(matches, filing.end, filing.accession, metric))
+            if metric == "revenue" and tag == _TOTAL_REVENUE_TAG:
+                return fact
+            present.append(fact)
     if not present and optional:
         return None
-    if optional and metric == "revenue" and len({value for _, value in present}) > 1:
-        raise IssuerNotAdapted("revenue_tag_conflict", "申报的收入标签口径冲突，无法确定合并营业收入。")
     if len({value for _, value in present}) != 1:
         raise ValueError(f"Missing or conflicting {metric} for {filing.end} ({filing.accession})")
     return present[0]
+
+
+def _dynamic_revenues(us_gaap, filings):
+    """Select reported entity-wide revenue without equating separate income concepts."""
+    def candidate(filing, tag):
+        return _reported_fact(us_gaap, (tag,), filing, "revenue", instant=False, optional=True)
+
+    totals = {filing: total for filing in filings if (total := candidate(filing, _TOTAL_REVENUE_TAG)) is not None}
+    if len(totals) == len(filings):
+        return totals
+    # A tag change within the window needs overlap on the same original filing
+    # before contract revenue can supply the comparison denominator.
+    for filing, (_, total) in totals.items():
+        contract = candidate(filing, REVENUE_TAG)
+        if contract is None or contract[1] != total:
+            return totals
+    for filing in filings:
+        if filing in totals or (contract := candidate(filing, REVENUE_TAG)) is None:
+            continue
+        sales = candidate(filing, _NET_SALES_TAG)
+        other = us_gaap.get(_OTHER_INCOME_TAG, {}).get("units", {}).get(REVENUE_UNIT, ())
+        other_values = _matching_values(other, filing.start, filing.end, filing.accession)
+        if (sales is None or sales[1] == contract[1]) and all(type(value) is int and value == 0 for value in other_values):
+            totals[filing] = contract
+    return totals
+
+
+def _gross_profit_uses_component(us_gaap, filing, values):
+    # Reported gross profit can use a sales subtotal while the statement also
+    # reports broader revenue. The total-revenue margin needs the same basis.
+    cost = values.get("cost_of_revenue")
+    implied_revenue = values["gross_profit"] + cost if cost is not None else None
+    if implied_revenue == values["revenue"]:
+        return False
+    for tag in (REVENUE_TAG, _NET_SALES_TAG):
+        observations = us_gaap.get(tag, {}).get("units", {}).get(REVENUE_UNIT, ())
+        matches = _matching_values(observations, filing.start, filing.end, filing.accession)
+        if matches and all(type(value) is int and value == matches[0] for value in matches):
+            component = matches[0]
+            if component != values["revenue"] and (implied_revenue is None or component == implied_revenue):
+                return True
+    return False
 
 
 def _income_statement(filings: list[_AnnualFiling], us_gaap: dict) -> list[DurationRow]:

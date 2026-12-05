@@ -6,7 +6,15 @@
 
 [![离线 CI](https://github.com/FordPerfect-re/finanalyst-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/FordPerfect-re/finanalyst-agent/actions/workflows/ci.yml) · [发布版 v0.14.0](https://github.com/FordPerfect-re/finanalyst-agent/releases/tag/v0.14.0) · [MIT 许可证](LICENSE)
 
-![FinAnalyst 工作台使用 SEC 归档财报比较微软与 Alphabet，显示 FY2025 指标、营收趋势与自由现金流对比](docs/images/research-workbench.jpg)
+## 界面预览
+
+### 首页
+
+![FinAnalyst 首页显示研究问题、配置和归档示例入口](docs/images/research-home.jpg)
+
+### 研究示例
+
+![FinAnalyst 工作台比较微软与 Alphabet，显示 FY2025 指标、营收趋势和自由现金流](docs/images/research-workbench.jpg)
 
 ## 在线报告示例
 

@@ -127,11 +127,11 @@ def _format_year(year):
     return f"FY{year}" if year else "默认"
 
 
-def _run(session, request, *, force=False):
+def _run(session, request):
     previous = session["run"]
-    if (not force and previous is not None and previous.request == request
+    if (previous is not None and previous.request == request
             and previous.result is not None and previous.result.status == "completed"):
-        st.info("已显示这条问题的上次结果。需要重新取数时，点击「重新执行上次任务」。")
+        st.info("已显示这条问题的上次结果。")
         return
     contact = _sec_contact() if request.mode == terminal.SEC_MODE else ""
     with st.spinner(f"正在执行 · {request.mode}", show_time=True):
@@ -155,7 +155,9 @@ def _component_issues(code):
 def _status_panel(view):
     run = view.result.run
     status = view.result.status
-    label = f"{_STATUS.get(status, status)} · {view.request.mode}"
+    label = _STATUS.get(status, status)
+    if status != "completed" or view.request.mode != terminal.ARCHIVED_MODE:
+        label = f"{label} · {view.request.mode}"
     alert = st.success if status == "completed" else st.warning if status == "partial_success" else st.error
     alert(label)
     reasons = (*run.coverage.unmet, *run.coverage.unavailable) if run.coverage is not None else ()
@@ -191,7 +193,7 @@ def _download(item, run_id):
 
 def _welcome():
     st.html("""
-        <header class="fa-page-title" id="research-result">
+        <header class="fa-page-title">
           <p>FinAnalyst Agent</p>
           <h1>财务研究工作台</h1>
           <p>研读 SEC EDGAR 原始年报，查看财务趋势与同业表现。</p>
@@ -216,7 +218,7 @@ def _result_title(data):
     if years != list(range(years[0], years[-1] + 1)):
         scope = "、".join(f"FY{year}" for year in years)
     st.html(f"""
-        <header class="fa-page-title" id="research-result">
+        <header class="fa-page-title">
           <p>财务研究工作台</p><h1>{escape(title)}</h1>
           <p>{escape(scope)} · {escape(data['currency'])} · 合并 10-K</p>
         </header>
@@ -461,17 +463,6 @@ def main():
             else:
                 _run(session, request)
     view = session["run"]
-    if view is not None:
-        with st.sidebar:
-            if view.data:
-                st.html('<a class="fa-result-link" href="#research-result" target="_self">查看结果顶部 ↑</a>')
-            reuse = st.button("重新执行上次任务", help="沿用上次执行的研究设置。", type="tertiary", width="stretch")
-        if reuse:
-            if view.request.mode == terminal.SEC_MODE and not _sec_contact():
-                st.session_state.show_sec_contact = True
-            else:
-                _run(session, view.request, force=True)
-                view = session["run"]
     if st.session_state.get("show_sec_contact"):
         _edit_sec_contact()
     if view is None:

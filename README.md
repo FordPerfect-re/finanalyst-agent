@@ -6,7 +6,15 @@ A financial research terminal for comparing annual results and tracing them to o
 
 [![Offline CI](https://github.com/FordPerfect-re/finanalyst-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/FordPerfect-re/finanalyst-agent/actions/workflows/ci.yml) · [Release v0.14.0](https://github.com/FordPerfect-re/finanalyst-agent/releases/tag/v0.14.0) · [MIT license](LICENSE)
 
-![FinAnalyst comparing Microsoft and Alphabet from archived SEC statements, with FY2025 figures, a revenue trend and a free cash flow comparison](docs/images/research-workbench.jpg)
+## Preview
+
+### Home
+
+![FinAnalyst home with the research question, settings and archived examples](docs/images/research-home.jpg)
+
+### Research example
+
+![FinAnalyst comparing Microsoft and Alphabet, with FY2025 figures, revenue trends and free cash flow](docs/images/research-workbench.jpg)
 
 ## View a research report
 

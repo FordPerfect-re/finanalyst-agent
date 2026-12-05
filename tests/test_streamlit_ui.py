@@ -109,10 +109,9 @@ class StreamlitResearchTests(unittest.TestCase):
             self.assertIn("已显示这条问题的上次结果", self.app.info[0].value)
             self.assertEqual(self.outcome().result.run.run_id, original)
             self.assertEqual(execute.call_count, 1)
-            self.assertIn("归档数据演示", self.app.success[0].value)
-            self.click("重新执行上次任务")
-            self.assertEqual(execute.call_count, 2)
-            self.assertNotEqual(self.outcome().result.run.run_id, original)
+            self.assertEqual(self.app.success[0].value, "研究完成")
+            self.assertNotIn("重新执行上次任务", [button.label for button in self.app.button])
+            self.assertTrue(all("查看结果顶部" not in element.proto.body for element in self.app.get("html")))
             self.assertEqual(self.outcome().request.mode, research_terminal.ARCHIVED_MODE)
 
     def test_default_live_and_edited_example_prompt_for_contact_before_research(self):

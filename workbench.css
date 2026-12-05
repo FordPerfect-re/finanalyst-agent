@@ -136,7 +136,6 @@
 
 .st-key-fa_chart_revenue, .st-key-fa_chart_cash {background: white; border-radius: 0.65rem;}
 .fa-chart-title {margin: 0; padding: 0; font-size: 1rem; line-height: 1.35;}
-.fa-result-link {display: block; text-align: center; font-size: 0.86rem;}
 
 /* Keep Vega's plot area usable when the sidebar takes up a narrow window. */
 @media (max-width: 900px) {

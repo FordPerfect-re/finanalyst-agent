@@ -9,7 +9,7 @@
 - 缺失数值保留原因，可用指标继续导出，文件失败反映在交付状态。
 - 区分 SEC 请求错误并限制重试，确定性任务无需模型配置。
 - 提供 Microsoft 三年、Microsoft 与 Alphabet 比较、Apple FY2025 三个归档演示。
-- 动态 SEC 从有效联系信息到下载的完整流程尚未验收。无法消歧的财年标签仍会明确拒绝。
+- Fastenal FY2025 已通过浏览器实时 SEC 目录搜索、取数和 HTML、Excel、JSON 下载验收。无法消歧的财年标签仍会明确拒绝。
 
 ## Phase 4 · Product Architecture
 

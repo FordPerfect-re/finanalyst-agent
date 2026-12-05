@@ -134,7 +134,7 @@ uv run --locked --env-file .env streamlit run streamlit_app.py --server.address 
 - 归档覆盖微软、Alphabet 和苹果，报告标明数据来自固定快照。实时模式读 SEC，取数失败时显示原因。侧栏可确认公司，自由输入建议用明确的 ticker 或 CIK。确认的 CIK 可直接查询 submissions，名称歧义时需选择或确认主体。
 - 最多取得三个完整的 USD／US GAAP 原始 10-K 合并财年。保留原始申报和 accession，后续重述与修订不会替换历史值。相同 FY 标签的实际起止和周数可能不同。标签语义或财年元数据冲突时，相关公司可能不可用。
 - 支持合并营业收入、净利润、增长、利润率、现金流及指标说明中列出的比率。独立净销售额、分部、币种转换、季度及预测超出范围。银行、保险、REIT、公用事业需额外口径。FCF 为经营现金流减现金购买 PP&E；现金 CapEx 不含非现金租赁，也不扣资产出售收入。
-- 本候选版独立对账覆盖 MSFT、Alphabet、AAPL、FAST 的 35 个选定结果。动态 SEC 验证采用采集数据回放和受控输入，有效联系人下的实时目录到下载全流程尚未验收。内部一致性核验检查身份、期间、单位、来源和复算；独立财务验证逐项对照原始 10-K。
+- 本候选版独立对账覆盖 MSFT、Alphabet、AAPL、FAST 的 35 个选定结果。Fastenal FY2025 通过了浏览器实时 SEC 目录搜索、发行人选择、取数和 HTML、Excel、JSON 下载。其他动态发行人的验收仅覆盖选定的采集数据回放或受控案例。内部一致性核验检查身份、期间、单位、来源和复算；独立财务验证逐项对照原始 10-K。
 - Windows/Linux 证据对应公开版离线 CI。本候选版在 macOS 验证。SQLite 恢复适用于历史微软确定性 PEV CLI，默认 Assisted PEV 和 Streamlit 会话没有跨进程恢复。
 
 [三个归档演示与复现](docs/demos.md) · [指标定义](docs/financial-metrics.md) · [架构说明](docs/architecture.md)

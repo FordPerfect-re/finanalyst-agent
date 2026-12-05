@@ -10,7 +10,8 @@ from .issuers import remove_company_references, resolve_issuer
 
 # Labels and recognized request terms for the annual fields exposed by the data engine.
 METRICS = {
-    "revenue": ("营业收入", "营收", "收入", "revenue", "sales"),
+    "revenue": ("营业收入", "营收", "收入", "revenue", "sales", "总收入", "总营收", "total revenues",
+                "total revenue", "consolidated revenues", "consolidated revenue"),
     "revenue_growth": ("营业收入同比", "营收同比", "收入增长率", "营收增速", "revenue growth", "revenue yoy"),
     "net_income": ("净利润", "net income", "net profit"),
     "net_income_growth": ("净利润同比", "净利润增长率", "net income growth"),
@@ -86,6 +87,11 @@ _COMPARISON_LINK = re.compile(r"\b(?:versus|vs\.?|compared (?:to|with)|against)\
 _COMPARISON_REQUEST = re.compile(r"\b(?:compare|comparison)\b|比较|对比|同业", re.I)
 _ADDED_SUBJECT = re.compile(r"(?:[,，;；]|\band\b|以及)\s*([^,，;；。.!?]+?)\s*(?:\btoo\b|\bas well\b|也一样|也要)\s*[。.!?]?$", re.I)
 _NET_SALES = re.compile(r"\bnet sales\b|净销售(?:额|收入)?|销售净额", re.I)
+_REVENUE_COMPONENT = re.compile(
+    r"\b(?:contract revenues?|revenues? from (?:customer )?contracts|other (?:income|revenues?)|"
+    r"membership (?:fees|income|revenues?)|membership and other income)\b|"
+    r"合同收入|客户合同收入|其他收入|会员(?:费(?:收入)?|收入)", re.I,
+)
 _NON_CONSOLIDATED = re.compile(
     r"\b(?:segments?|business units?|subsidiar(?:y|ies)|standalone|parent[- ]only|"
     r"by (?:product|region|geography|country|business)|(?:regional|domestic|international|product) (?:revenue|sales))\b|"
@@ -156,6 +162,8 @@ def unsupported_financial_scope(prompt: str, issuers) -> tuple[str, str] | None:
         return "unsupported_currency", "只支持申报的美元（USD）金额，不提供币种转换。"
     if _NET_SALES.search(text):
         return "unsupported_net_sales", "当前只支持合并营业收入，无法确认独立的净销售额口径。"
+    if _REVENUE_COMPONENT.search(text):
+        return "unsupported_statement_scope", "当前支持合并营业收入。合同收入、会员收入与其他收入不单独交付。"
     if _NON_CONSOLIDATED.search(text):
         return "unsupported_statement_scope", "只支持公司合并财务报表，不提供分部、产品或地区口径。"
     for match in _REVENUE_WORD.finditer(text):

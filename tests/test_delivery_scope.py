@@ -1,6 +1,7 @@
 import io
 import json
 import unittest
+from decimal import Decimal
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -41,6 +42,8 @@ class DeliveryScopeTests(unittest.TestCase):
             ("Microsoft FY2025 revenue in euros.", "unsupported_currency"),
             ("微软 FY2025 营收（加元）", "unsupported_currency"),
             ("微软 FY2025 净销售额", "unsupported_net_sales"),
+            ("Microsoft FY2025 total revenues and other income.", "unsupported_statement_scope"),
+            ("微软 FY2025 客户合同收入", "unsupported_statement_scope"),
         ):
             with self.subTest(prompt=prompt):
                 result = self.archive(prompt)
@@ -83,19 +86,59 @@ class DeliveryScopeTests(unittest.TestCase):
                                             "missing_reason": "missing_reported_fact", "value": None})
         self.assertFalse(any(row.get("ticker") == "RRTL" and row["kind"] == "trend" for row in report["observations"]))
 
-    def test_conflicting_revenue_tags_do_not_return_an_amount(self):
+    def test_conflicting_values_for_the_same_total_tag_do_not_return_an_amount(self):
         directory = IssuerDirectory(DIRECTORY)
         issuer = directory.resolve("RRTL")
         responses = _responses(directory)
-        responses[issuer.company_facts_url]["facts"]["us-gaap"]["Revenues"]["units"]["USD"][0]["val"] = 999
-        # Avoid turning the deliberately conflicting concept into a duplicate-context conflict.
         observations = responses[issuer.company_facts_url]["facts"]["us-gaap"]["Revenues"]["units"]["USD"]
-        observations[-2]["val"] = 999
+        observations.append(dict(observations[0], val=999))
         with patch.object(edgar, "_fetch_json", side_effect=lambda url, _: responses[url]):
             result = run_research("$RRTL FY2025 revenue.", companies=(issuer,), sec_user_agent=CONTACT,
                                   report_root=self.root, report_formats=("html", "excel"))
         self.assertEqual((result.status, result.run.error), ("incomplete", "revenue_tag_conflict"))
         self.assertFalse(result.bundle.artifacts)
+
+    def test_consolidated_total_and_sales_components_use_separate_bases(self):
+        directory = IssuerDirectory(DIRECTORY)
+        issuer = directory.resolve("RRTL")
+        responses = _responses(directory)
+        facts = responses[issuer.company_facts_url]["facts"]["us-gaap"]
+        for point in facts["Revenues"]["units"]["USD"]:
+            if point["fy"] == 2024:
+                point["val"] = 110
+        for point in facts[edgar.REVENUE_TAG]["units"]["USD"]:
+            if point["val"] == 120:
+                point["val"] = 100
+        current = facts[edgar.REVENUE_TAG]["units"]["USD"][0]
+        facts["SalesRevenueNet"] = {"units": {"USD": [current.copy()]}}
+        facts["OtherIncome"] = {"units": {"USD": [dict(current, val=20)]}}
+        facts["GrossProfit"] = {"units": {"USD": [dict(current, val=20)]}}
+        totals = facts["Revenues"]["units"]["USD"]
+        totals.extend([dict(totals[0], accn="0000000100-27-000001", val=3),
+                       dict(totals[0], start="2025-11-03", val=2)])
+        prompt = "$RRTL FY2025 total revenues, revenue growth and operating margin."
+        with patch.object(edgar, "_fetch_json", side_effect=lambda url, _: responses[url]):
+            result = run_research(prompt, companies=(issuer,), sec_user_agent=CONTACT,
+                                  report_root=self.root, report_formats=("html", "excel"))
+            facts["Revenues"]["units"]["USD"] = [point for point in totals if point["fy"] != 2024]
+            mixed = run_research(prompt, companies=(issuer,), sec_user_agent=CONTACT,
+                                 report_root=self.root, report_formats=("html", "excel"))
+            del facts["Revenues"]
+            component_only = edgar.fetch_annual_statements(issuer, CONTACT)
+        self.assertEqual(result.status, "completed")
+        self.assertEqual(mixed.status, "partial_success")
+        report = json.loads(result.bundle.artifacts[-1].path.read_bytes())
+        company = report["companies"][0]
+        metrics = company["periods"][0]["metrics"]
+        self.assertEqual(metrics["revenue"]["value"], 120)
+        self.assertEqual(Decimal(metrics["revenue_growth"]["value"]), Decimal(10) / 110)
+        self.assertEqual(Decimal(metrics["operating_margin"]["value"]), Decimal(30) / 120)
+        self.assertIsNone(metrics["gross_profit_margin"]["value"])
+        self.assertEqual({fact["xbrl_tag"] for fact in company["facts"] if fact["metric"] == "revenue"},
+                         {"us-gaap:Revenues"})
+        mixed_report = json.loads(mixed.bundle.artifacts[-1].path.read_bytes())
+        self.assertIsNone(mixed_report["companies"][0]["periods"][0]["metrics"]["revenue_growth"]["value"])
+        self.assertNotIn("revenue", component_only.income_statement[0][2])
 
 
 class SECTransportTests(unittest.TestCase):

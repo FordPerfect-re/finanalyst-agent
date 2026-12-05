@@ -1,13 +1,13 @@
 # 用户验收测试 / User acceptance testing
 
-在仓库根目录执行。首次启动建议使用无凭据的归档模式，方便逐项对照结果。
+在仓库根目录执行。首次验收可先运行无凭据的归档用例，方便对照结果。
 
 ```bash
 uv sync --locked
 uv run --locked streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8514 --server.headless true
 ```
 
-打开[本地研究终端](http://127.0.0.1:8514)。在侧栏选择「归档数据演示」。每次切换用例后，确认侧栏的公司和财年与请求一致。
+打开[本地研究终端](http://127.0.0.1:8514)，展开「归档研究示例」，载入「微软与 Alphabet」后保持原问题并执行。表中其他归档问题可用[归档 CLI 命令](demos.md#reproduce)运行。
 
 | 用例 | 输入或操作 | 预期结果 |
 | --- | --- | --- |
@@ -19,14 +19,14 @@ uv run --locked streamlit run streamlit_app.py --server.address 127.0.0.1 --serv
 
 ## 可选实时验收
 
-停止归档实例。复用既有配置或建立本地配置，填写 `SEC_USER_AGENT`（EDGAR 联系姓名和邮箱）。只有辅助规划用例需要 `DEEPSEEK_API_KEY`，并设置 `LLM_PROVIDER=deepseek`。
+直接在研究问题中填写公司名称、股票代码或 CIK 后执行。未预设 `SEC_USER_AGENT` 时，页面会弹出联系信息表单。保存后再次点击「执行研究」。可在「财年、分析主题与配置」中修改联系信息。验证模型辅助规划时，启动终端并加载配置了 `DEEPSEEK_API_KEY` 和 `LLM_PROVIDER=deepseek` 的 `.env`。
 
 ```bash
 test -f .env || cp .env.example .env
 uv run --locked --env-file .env streamlit run streamlit_app.py --server.address 127.0.0.1 --server.port 8514 --server.headless true
 ```
 
-- 切换到「实时 SEC 研究」，运行双公司用例。核对实时模式、每家公司的覆盖与申报来源。SEC 超时或连接失败时，记录实际报错以及两家公司的状态。
+- 直接输入双公司用例并执行。若此前已在同一会话载入相同的归档示例，先刷新页面。核对实时模式、每家公司的覆盖与申报来源。SEC 超时或连接失败时，记录实际报错以及两家公司的状态。
 - 验证模型辅助规划时，将范围切换到微软 FY2024–FY2026，提交「请对照微软 FY2024–FY2026 的营业收入、营业利润率和自由现金流，用十亿美元汇总金额。」核对三个财年、三个指标、金额单位与百分比；在执行记录查看真实模型请求、Token 及验证结果。模型偏差或网络错误应如实记录。
 - 记录测试日期、模式、用例、实际状态及证据。截图和日志不要包含邮箱、API Key 或 .env 内容。
 

@@ -1,0 +1,150 @@
+/* Layout hook for Streamlit's page shell. The rest styles workbench markup. */
+.stMainBlockContainer {
+  max-width: 1440px;
+  padding: 3.1rem clamp(1rem, 3vw, 2.9rem) 3rem;
+}
+
+.fa-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.05rem 0 0.5rem;
+  color: #192f46;
+  font-size: 1.28rem;
+  letter-spacing: -0.025em;
+}
+
+.fa-brand span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.52rem;
+  background: #214765;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.fa-page-title {
+  border-bottom: 1px solid #d4dfe9;
+  padding-bottom: 0.8rem;
+}
+
+.fa-page-title h1 {
+  margin: 0.15rem 0 0.35rem;
+  padding: 0;
+  color: #172d44;
+  font-size: clamp(1.9rem, 3.5vw, 2.65rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.fa-page-title p {
+  margin: 0;
+  color: #52667c;
+  font-size: 0.9rem;
+}
+
+.fa-page-title p:first-child {
+  color: #365976;
+  font-weight: 650;
+}
+
+.fa-welcome {
+  max-width: 50rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #d4dfe9;
+  border-radius: 0.65rem;
+  background: white;
+}
+
+.fa-welcome h2 {
+  margin: 0 0 0.4rem;
+  padding: 0;
+  font-size: 1.25rem;
+}
+
+.fa-welcome p, .fa-welcome dd {color: #4c6278; margin: 0;}
+.fa-welcome dl {margin: 1.2rem 0 0;}
+.fa-welcome dl div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  border-top: 1px solid #e3eaf2;
+  padding: 0.65rem 0;
+}
+.fa-welcome dt {min-width: 5rem; font-weight: 650;}
+
+.fa-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.fa-section-heading h2 {margin: 0; padding: 0; font-size: 1.32rem;}
+.fa-section-heading > span {color: #365976; font-size: 0.85rem; font-weight: 650;}
+
+.fa-periods {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  row-gap: 0.25rem;
+  margin: 0.38rem 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  color: #4c6278;
+  font-size: 0.83rem;
+  font-variant-numeric: tabular-nums;
+}
+.fa-periods strong {color: #264966; margin-right: 0.2rem;}
+
+.fa-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.65rem;
+}
+.fa-metric {
+  min-width: 0;
+  padding: 0.62rem 0.72rem;
+  border: 1px solid #d4dfe9;
+  border-radius: 0.65rem;
+  background: white;
+}
+.fa-metric > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 0.28rem;
+}
+.fa-metric > div + div {
+  margin-top: 0.24rem;
+  border-top: 1px solid #e7edf3;
+  padding-top: 0.24rem;
+}
+.fa-metric h3 {margin: 0; padding: 0; font-size: 0.86rem; line-height: 1.5;}
+.fa-metric span {color: #4c6278; font-size: 0.72rem; overflow-wrap: anywhere;}
+.fa-metric strong {
+  color: #153b57;
+  font-size: clamp(1rem, 1.75vw, 1.23rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.st-key-fa_chart_revenue, .st-key-fa_chart_cash {background: white; border-radius: 0.65rem;}
+.fa-chart-title {margin: 0; padding: 0; font-size: 1rem; line-height: 1.35;}
+.fa-result-link {display: block; text-align: center; font-size: 0.86rem;}
+
+/* Keep Vega's plot area usable when the sidebar takes up a narrow window. */
+@media (max-width: 900px) {
+  :is(.st-key-fa_primary_charts, .st-key-fa_secondary_charts) [data-testid="stHorizontalBlock"] {
+    flex-direction: column;
+  }
+  :is(.st-key-fa_primary_charts, .st-key-fa_secondary_charts) [data-testid="stColumn"] {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+}

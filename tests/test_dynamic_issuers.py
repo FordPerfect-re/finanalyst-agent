@@ -121,7 +121,6 @@ class DynamicIssuerTests(unittest.TestCase):
         with (patch.dict(os.environ, {"SEC_USER_AGENT": CONTACT, "DEEPSEEK_API_KEY": ""}),
               patch.object(research_terminal, "execute_request", wraps=research_terminal.execute_request) as execute):
             app = AppTest.from_file(str(path), default_timeout=25).run()
-            app.radio(key="mode").set_value("实时 SEC 研究").run()
             run_ids = []
             for question in ("rrtll数据", "rrtll数据", "rrtl data", "rrtl数据"):
                 app.text_area(key="question").input(question)
@@ -191,15 +190,10 @@ class DynamicIssuerTests(unittest.TestCase):
         self.assertIn("Unknown SEC company identifier", result.run.error)
         self.assertEqual([call.args[0] for call in self.fetch.call_args_list], [url])
 
-    def test_streamlit_can_search_add_and_deliver_dynamic_company(self):
+    def test_streamlit_resolves_dynamic_company_from_question_and_delivers_report(self):
         with patch.dict(os.environ, {"SEC_USER_AGENT": CONTACT}):
             app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "streamlit_app.py"), default_timeout=25).run()
-            app.radio(key="mode").set_value("实时 SEC 研究").run()
-            app.text_input(key="company_search").set_value("0000000100")
-            next(button for button in app.button if button.label == "搜索公司").click().run()
-            app.button(key="add_RRTL").click().run()
-            self.assertEqual(app.multiselect(key="companies").value, ["RRTL"])
-            app.text_area(key="question").set_value("FY2025 营收、营业利润率。")
+            app.text_area(key="question").set_value("$RRTL FY2025 营收、营业利润率。")
             next(button for button in app.button if button.label == "执行研究").click().run()
             self.assertFalse(app.exception)
             self.assertIn("RRTL", app.session_state["terminal_session"]["run"].data["companies"][0]["ticker"])

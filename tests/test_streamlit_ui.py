@@ -84,6 +84,7 @@ class StreamlitResearchTests(unittest.TestCase):
             self.app.multiselect(key="topics").set_value(["盈利能力"]).run()
             self.app.multiselect(key="topics").set_value([]).run()
             self.submit(PEERS)
+            self.assertIn("已显示这条问题的上次结果", self.app.info[0].value)
             self.app.radio(key="mode").set_value(research_terminal.SEC_MODE).run()
             self.assertEqual(self.outcome().result.run.run_id, original)
             self.assertEqual(execute.call_count, 1)
@@ -94,14 +95,31 @@ class StreamlitResearchTests(unittest.TestCase):
             self.assertEqual(execute.call_count, 2)
             self.assertNotEqual(self.outcome().result.run.run_id, original)
 
-    def test_live_mode_without_contact_shows_configuration_and_never_calls_service(self):
-        self.app.radio(key="mode").set_value(research_terminal.SEC_MODE).run()
+    def test_live_mode_prompts_for_session_contact_before_search_or_research(self):
+        contact = "UI Research contact@example.test"
+        submissions, facts = sec_fixtures()
+        directory = {"0": {"cik_str": 789019, "ticker": "MSFT", "title": "MICROSOFT CORP"}}
         with (patch.dict(os.environ, {"SEC_USER_AGENT": ""}),
-              patch.object(research_terminal, "run_research") as service):
+              patch.object(edgar, "_fetch_json", side_effect=[directory, submissions, {"facts": {"us-gaap": facts}}]) as fetch):
+            self.app.radio(key="mode").set_value(research_terminal.SEC_MODE).run()
+            self.assertIn("保存联系信息", [button.label for button in self.app.button])
             self.submit(SINGLE)
-        service.assert_not_called()
-        self.assertIn("SEC_USER_AGENT", self.app.error[0].value)
-        self.assertFalse(self.app.get("download_button"))
+            self.click("保存联系信息")
+            self.assertIn("英文或拼音姓名", self.app.error[0].value)
+            fetch.assert_not_called()
+            self.app.text_input(key="sec_contact_name").input("UI Research")
+            self.app.text_input(key="sec_contact_email").input("contact@example.test")
+            self.click("保存联系信息")
+            fetch.assert_not_called()
+            self.assertEqual(self.app.text_area(key="question").value, SINGLE)
+            self.app.text_input(key="company_search").input("MSFT")
+            self.click("搜索公司")
+            self.assertEqual(self.app.button(key="add_MSFT").label, "添加 微软（MSFT）")
+            self.submit()
+            self.assertEqual(self.outcome().result.status, "completed")
+            self.assertEqual([entry.args[1] for entry in fetch.call_args_list], [contact] * 3)
+            self.assertEqual(os.environ["SEC_USER_AGENT"], "")
+            self.assertTrue(all(b"contact@example.test" not in download.content for download in self.outcome().downloads))
 
     def test_live_network_error_is_reported_without_archived_fallback(self):
         self.app.radio(key="mode").set_value(research_terminal.SEC_MODE).run()
@@ -130,7 +148,7 @@ class StreamlitResearchTests(unittest.TestCase):
         model.plan_json.assert_called_once()
         self.assertEqual(fetch.call_count, 2)
         metrics = {item.label: item.value for item in self.app.metric}
-        self.assertEqual((metrics["数据验证"], metrics["模型请求"], metrics["已报告 Token"]), ("已核验", "1", "100"))
+        self.assertEqual((metrics["数据验证"], metrics["模型请求"], metrics["已报告 Token"]), ("内部一致性核验通过", "1", "100"))
         self.assertEqual(self.outcome().data["data_origin"]["mode"], "sec")
 
     def test_partial_peer_results_retain_available_periods_and_downloads(self):

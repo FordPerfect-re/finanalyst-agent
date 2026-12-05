@@ -2,6 +2,15 @@
 
 原始结果、失败样本和复现实验保存在 `outputs/`。开发细节见 `git show 0dd9622:PROJECT_STATUS.md`。
 
+## v0.13.0 · 功能冻结
+
+- 研究启动前确认发行人及完整任务范围，歧义时提示选择。
+- 约束合并、USD 和 10-K 口径，拒绝明确的分部、独立净销售及冲突标签。
+- 缺失数值保留原因，可用指标继续导出，文件失败反映在交付状态。
+- 区分 SEC 请求错误并限制重试，确定性任务无需模型配置。
+- 提供 Microsoft 三年、Microsoft 与 Alphabet 比较、Apple FY2025 三个归档演示。
+- Fastenal FY2025 已通过浏览器实时 SEC 目录搜索、取数和 HTML、Excel、JSON 下载验收。无法消歧的财年标签仍会明确拒绝。
+
 ## Phase 4 · Product Architecture
 
 - **v0.12.2**。支持动态 SEC 公司发现、按发行人识别已申报财年、Streamlit 搜索和多公司报告。保留 v0.12.1 的 Windows 兼容补丁。[验证与边界](outputs/p4-ext-001/README.md)

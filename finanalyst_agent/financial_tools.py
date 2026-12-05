@@ -5,10 +5,9 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from tempfile import mkdtemp
-from urllib.error import HTTPError, URLError
 
 from .analysis import FinancialAnalysis, analyze_company, analyze_issuer, analyze_msft
-from .edgar import IssuerNotAdapted
+from .edgar import IssuerNotAdapted, sec_error_code
 from .issuers import MSFT, Issuer
 from .llm import ModelResponse, ToolCall, ToolCallingModel, ToolDefinition, ToolRequest, ToolResult
 
@@ -110,10 +109,8 @@ def _register_financial_tools(registry, issuer, sec_user_agent, report_root, sna
                     raise _ToolError("issuer_mismatch", "Financial analysis returned the wrong issuer.")
             except IssuerNotAdapted as error:
                 raise _ToolError("execution_failed", str(error), detail_code=error.reason) from None
-            except (OSError, EOFError) as error:
-                reason = error.reason if isinstance(error, URLError) else error
-                detail = ("sec_timeout" if isinstance(reason, TimeoutError) else
-                          "sec_http" if isinstance(error, HTTPError) else "sec_network")
+            except (OSError, EOFError, KeyError, TypeError) as error:
+                detail = sec_error_code(error)
                 raise _ToolError("execution_failed", "The financial analysis tool failed.", detail_code=detail) from None
         return analysis.to_dict()
 

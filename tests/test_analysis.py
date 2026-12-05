@@ -77,7 +77,7 @@ class AnalysisTests(unittest.TestCase):
         self.urlopen = self.enterContext(patch.object(edgar, "urlopen", side_effect=self._response))
 
     def _response(self, request, *, timeout):
-        self.assertEqual(request.get_header("User-agent"), "Test contact")
+        self.assertEqual(request.get_header("User-agent"), "Test contact test@example.test")
         self.assertEqual(request.get_header("Accept-encoding"), "gzip")
         self.assertEqual(timeout, 30)
         if request.full_url == edgar.SUBMISSIONS_URL:
@@ -102,7 +102,7 @@ class AnalysisTests(unittest.TestCase):
         return status, output.getvalue(), errors.getvalue()
 
     def test_cli_serializes_three_statements_and_all_metrics_in_two_requests(self):
-        status, output, errors = self._run_cli("--sec-user-agent", "Test contact")
+        status, output, errors = self._run_cli("--sec-user-agent", "Test contact test@example.test")
         self.assertEqual((status, errors), (0, ""))
         self.assertEqual([call.args[0].full_url for call in self.urlopen.call_args_list], [
             edgar.SUBMISSIONS_URL, edgar.COMPANY_FACTS_URL,
@@ -110,7 +110,7 @@ class AnalysisTests(unittest.TestCase):
         self.assert_msft_payload(json.loads(output))
 
     def test_service_replays_structured_rows_without_network_and_preserves_precision(self):
-        report = analyze_msft("Test contact")
+        report = analyze_msft("Test contact test@example.test")
         self.urlopen.reset_mock()
         replay = analyze_msft_statements(report.statements)
         self.urlopen.assert_not_called()
@@ -130,7 +130,7 @@ class AnalysisTests(unittest.TestCase):
                 fact = self.us_gaap[tag]["units"]["USD"][0]
                 fact["val"] += 1
                 try:
-                    status, output, errors = self._run_cli("--sec-user-agent", "Test contact")
+                    status, output, errors = self._run_cli("--sec-user-agent", "Test contact test@example.test")
                 finally:
                     fact["val"] -= 1
                 self.assertEqual((status, output), (1, ""))
@@ -138,20 +138,20 @@ class AnalysisTests(unittest.TestCase):
 
     def test_cli_fails_for_missing_cash_flow_fact_without_partial_json(self):
         self.us_gaap[CASH_TAGS["capital_expenditures"]]["units"]["USD"].pop(0)
-        status, output, errors = self._run_cli("--sec-user-agent", "Test contact")
+        status, output, errors = self._run_cli("--sec-user-agent", "Test contact test@example.test")
         self.assertEqual((status, output), (1, ""))
         self.assertIn("Expected one distinct capital_expenditures value", errors)
 
     def test_cli_reports_network_failure_on_stderr_without_partial_json(self):
         self.urlopen.side_effect = TimeoutError("SEC timed out")
-        status, output, errors = self._run_cli("--sec-user-agent", "Test contact")
+        status, output, errors = self._run_cli("--sec-user-agent", "Test contact test@example.test")
         self.assertEqual((status, output), (1, ""))
-        self.assertIn("Could not analyze MSFT annual financials: SEC timed out", errors)
+        self.assertIn("Could not analyze MSFT annual financials: SEC 取数超时", errors)
 
     def test_cli_requires_contact_and_keeps_statement_modes_mutually_exclusive(self):
         for options, message in (
             ((), "--analyze requires --sec-user-agent"),
-            (("--cash-flow", "--sec-user-agent", "Test contact"), "not allowed with argument"),
+            (("--cash-flow", "--sec-user-agent", "Test contact test@example.test"), "not allowed with argument"),
         ):
             with self.subTest(options=options):
                 status, output, errors = self._run_cli(*options)

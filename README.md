@@ -18,7 +18,7 @@ A financial research terminal for comparing annual results and tracing them to o
 
 ## View a research report
 
-Read the [Microsoft and Alphabet FY2024–FY2025 online report](docs/demos.md#peer-report). It includes the actual reporting dates, results and original SEC filings. The [archived demos](docs/demos.md#reproduce) include reproducible inputs and HTML, Excel and JSON files.
+Open the [static report gallery](https://fordperfect-re.github.io/finanalyst-agent/) or read the [Microsoft and Alphabet FY2024–FY2025 HTML report](https://fordperfect-re.github.io/finanalyst-agent/reports/peer.html). The gallery displays generated reports. [Reproduction steps and downloads](docs/demos.md)
 
 ## Core capabilities
 
@@ -52,17 +52,11 @@ The terminal defaults to live SEC research. Include each issuer's name, ticker o
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A["Streamlit or CLI"] --> B["Issuer and task scope"]
-    B --> C["Rules or bounded planning"]
-    C --> D["SEC EDGAR or archived filings"]
-    D --> E["Financial calculations"]
-    E --> F["Evidence and coverage checks"]
-    F --> G["Workbench and report exports"]
-```
+![Five layers of FinAnalyst architecture, from issuer confirmation and dual-path planning to PEV execution, financial evidence checks and report delivery](docs/images/architecture-en.svg)
 
-[Architecture](docs/product-architecture.md) · [Metric definitions](docs/financial-metrics.md) · [Technical evaluation](docs/evaluation.md)
+DeepSeek proposes a structured plan for eligible requests. Local code confirms the financial scope, retrieves data, calculates metrics and checks evidence before delivery.
+
+[Architecture guide](docs/architecture.md) · [Metric definitions](docs/financial-metrics.md) · [Historical evaluation](docs/evaluation.md)
 
 ## Technology
 
@@ -70,9 +64,9 @@ Python 3.12, Streamlit, Altair, SEC EDGAR Submissions and Company Facts, LangGra
 
 ## Known limitations
 
-- Archived demos cover Microsoft, Alphabet and Apple. The live browser acceptance covers Fastenal FY2025 from issuer search to download. Other dynamic issuers have limited validation. Live SEC failures surface in the terminal and can prevent a report.
+- Built-in archives cover Microsoft, Alphabet and Apple. Fastenal FY2025 was verified from issuer search through download using live SEC access. The Walmart FY2026 example replays captured SEC responses. Validation for other dynamic issuers is limited, and live SEC errors can block delivery.
 - Analysis covers up to three complete fiscal years of original, consolidated, USD US GAAP Form 10-K data. Later restatements and amendments do not replace original values. Fiscal-year labels and actual dates or week counts can differ across issuers.
-- Quarterly data, segments, separately requested net sales, forecasts and currency conversion are outside scope. Financial, insurance, real estate and regulated utility issuers need dedicated accounting policies. Conflicting filing labels or fiscal-year metadata can leave data unavailable. Free cash flow is operating cash flow less cash paid to acquire PP&E, excluding noncash leases.
+- Quarterly data, segments, standalone revenue components such as net sales, forecasts and currency conversion are outside scope. Financial, insurance, real estate and regulated utility issuers need dedicated accounting policies. Conflicting filing labels or fiscal-year metadata can leave data unavailable. Free cash flow is operating cash flow less cash paid to acquire PP&E, excluding noncash leases.
 - Internal checks assess provenance, periods, units and calculation consistency. Independent verification compares selected results with original filings. Windows and Ubuntu CI covers offline flows. Cross-process recovery is limited to the legacy deterministic Microsoft PEV CLI on macOS and Linux.
 
 ## License

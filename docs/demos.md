@@ -1,4 +1,10 @@
-# Archived research demos / 归档研究演示
+# Research reports / 研究报告
+
+[Static report gallery / 静态报告展示](https://fordperfect-re.github.io/finanalyst-agent/)
+
+The gallery serves generated HTML reports for offline viewing of previously collected data. It does not run a live research Agent. The three built-in demos use SEC archives. The Walmart case replays captured SEC responses.
+
+展示页提供已经生成的 HTML 报告，不提供在线实时 Agent 服务。前三个内置示例使用归档，沃尔玛案例使用已采集的 SEC 响应回放。
 
 ## Peer report
 
@@ -42,9 +48,9 @@ uv run --locked --offline python -X utf8 -m finanalyst_agent --llm-agent-prompt 
 
 | Case | CLI or UI question | Sample reports |
 | --- | --- | --- |
-| Microsoft FY2024–FY2026 cash-flow trend / 微软三年现金流 | 微软 FY2024–FY2026 的营收、营业利润率和自由现金流。 | [HTML file](../examples/microsoft/research-report.html) · [Excel](../examples/microsoft/financial-comparison.xlsx) · [JSON](../examples/microsoft/report-data.json) |
-| Microsoft and Alphabet FY2024–FY2025 / 双公司比较 | Compare MSFT and Alphabet FY2024–FY2025 revenue and free cash flow. | [HTML file](../examples/peer/research-report.html) · [Excel](../examples/peer/financial-comparison.xlsx) · [JSON](../examples/peer/report-data.json) |
-| Apple FY2025 / 苹果 FY2025 实际期末 | Apple FY2025 revenue, operating cash flow and free cash flow. | [HTML file](../examples/apple/research-report.html) · [Excel](../examples/apple/financial-comparison.xlsx) · [JSON](../examples/apple/report-data.json) |
+| Microsoft FY2024–FY2026 cash-flow trend / 微软三年现金流 | 微软 FY2024–FY2026 的营收、营业利润率和自由现金流。 | [Open HTML](https://fordperfect-re.github.io/finanalyst-agent/reports/microsoft.html) · [Excel](../examples/microsoft/financial-comparison.xlsx) · [JSON](../examples/microsoft/report-data.json) |
+| Microsoft and Alphabet FY2024–FY2025 / 双公司比较 | Compare MSFT and Alphabet FY2024–FY2025 revenue and free cash flow. | [Open HTML](https://fordperfect-re.github.io/finanalyst-agent/reports/peer.html) · [Excel](../examples/peer/financial-comparison.xlsx) · [JSON](../examples/peer/report-data.json) |
+| Apple FY2025 / 苹果 FY2025 实际期末 | Apple FY2025 revenue, operating cash flow and free cash flow. | [Open HTML](https://fordperfect-re.github.io/finanalyst-agent/reports/apple.html) · [Excel](../examples/apple/financial-comparison.xlsx) · [JSON](../examples/apple/report-data.json) |
 
 - Microsoft FY2024–FY2026 free cash flow was 74,071, 71,611 and 66,987 million USD. Operating cash flow rose over the window, while cash purchases of PP&E rose by more. [Microsoft FY2026 Form 10-K](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm)
 - In FY2025, Microsoft and Alphabet reported periods ending June 30 and December 31 respectively. Their free cash flow was 71,611 and 73,266 million USD using operating cash flow less cash purchases of PP&E. [Microsoft FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm) · [Alphabet FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm)
@@ -53,3 +59,12 @@ uv run --locked --offline python -X utf8 -m finanalyst_agent --llm-agent-prompt 
 The release audit compared 35 selected amounts and computed results for Microsoft, Alphabet, Apple and Fastenal with original filings or independent calculations. This evidence applies to the selected fields and periods. The live browser check used SEC directory search for `FAST`, selected Fastenal and ran `FY2025 revenue, operating cash flow and free cash flow.` All three formats downloaded. The reporting period was January 1 to December 31, 2025. Revenue (the filing's consolidated net sales line), operating cash flow and cash purchases of PP&E were 8,200.5, 1,295.9 and 245.3 million USD. Free cash flow was independently recomputed as 1,050.6 million USD. This live acceptance covers the Fastenal case. [Fastenal FY2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/815556/000081555626000009/fast-20251231.htm)
 
 本次发布验收对照原始申报与独立计算，核对了微软、Alphabet、苹果与 Fastenal 的 35 个选定结果。结论限于所查字段及期间。实时验收在浏览器搜索 `FAST`、选择 Fastenal、提交上述 FY2025 请求，并下载三种格式。实际期间是 2025 年 1 月 1 日至 12 月 31 日，按原始申报核对了合并营收、经营现金流、现金资本支出，并独立复算了自由现金流。实时验收范围限于该案例。 [Fastenal FY2025 原始 10-K](https://www.sec.gov/Archives/edgar/data/815556/000081555626000009/fast-20251231.htm)
+
+
+## Walmart FY2026 replay / 沃尔玛 FY2026 回放
+
+The live-data path was tested locally with captured SEC Submissions and Company Facts. The published report covers the period from February 1, 2025 to January 31, 2026. The original 10-K reports USD 713.163 billion in total revenue, made up of USD 706.413 billion in net sales and USD 6.750 billion in membership and other income. The reported operating income gives a 4.18% operating margin on total revenue. Gross margin remains unavailable in the report because the filing's gross profit uses a sales basis.
+
+在本地以采集的 SEC Submissions 和 Company Facts 回放实时取数路径。报告覆盖 2025 年 2 月 1 日至 2026 年 1 月 31 日。原始 10-K 的合并总收入为 7,131.63 亿美元，由净销售额 7,064.13 亿美元与会员及其他收入 67.50 亿美元构成。按总收入复算营业利润率为 4.18%。毛利基于销售额口径，因此报告留空毛利率。
+
+[Open the replayed HTML report / 查看回放报告](https://fordperfect-re.github.io/finanalyst-agent/reports/walmart.html) · [Original SEC 10-K / 原始申报](https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm)

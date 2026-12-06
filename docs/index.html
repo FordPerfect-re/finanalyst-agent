@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FinAnalyst Agent research examples based on original SEC EDGAR filings, with actual fiscal periods and filing evidence.">
+  <title>FinAnalyst Agent · Research reports</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f7fb;
+      --surface: #fff;
+      --ink: #192f47;
+      --muted: #435d75;
+      --link: #174f78;
+      --line: #c9d6e3;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101b29;
+        --surface: #172638;
+        --ink: #edf5fe;
+        --muted: #c3d3e3;
+        --link: #a9d7fb;
+        --line: #3b5168;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+    main { max-width: 66rem; margin: auto; padding: clamp(1.25rem, 5vw, 3.25rem); }
+    h1, h2, h3 { line-height: 1.18; }
+    h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -.04em; }
+    h2 { margin: 0 0 1rem; font-size: 1.6rem; }
+    h3 { margin: 0; font-size: 1.2rem; }
+    p { margin: .45rem 0; }
+    a { color: var(--link); text-underline-offset: .19em; }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    nav { display: flex; flex-wrap: wrap; gap: .55rem 1.3rem; margin-top: 1rem; }
+    .lead { margin-top: .75rem; font-size: 1.15rem; max-width: 60ch; }
+    .meta, figcaption { color: var(--muted); font-size: .93rem; }
+    section { margin-top: 2.5rem; }
+    .reports { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: .8rem; }
+    article { padding: 1.15rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); }
+    article .meta { margin-bottom: .55rem; }
+    figure { margin: 0; }
+    img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .75rem; }
+    figcaption { margin-top: .6rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>FinAnalyst Agent</h1>
+      <p class="lead">A financial research terminal for comparing annual results and tracing them to original SEC EDGAR filings.</p>
+      <p lang="zh-CN">基于 SEC EDGAR 原始申报的财务研究终端，展示历史财年、同业比较与财报来源。</p>
+      <nav aria-label="Project links">
+        <a href="https://github.com/FordPerfect-re/finanalyst-agent">GitHub source</a>
+        <a href="https://github.com/FordPerfect-re/finanalyst-agent/releases/tag/v0.14.0">v0.14.0 release</a>
+        <a href="https://github.com/FordPerfect-re/finanalyst-agent/blob/main/README.zh-CN.md" lang="zh-CN">简体中文文档</a>
+      </nav>
+    </header>
+
+    <section aria-labelledby="report-title">
+      <h2 id="report-title">Static research reports</h2>
+      <p>Browse generated HTML reports. This site does not run a live Agent service.</p>
+      <p lang="zh-CN">以下为已生成的静态研究报告。本页面不提供在线实时 Agent 服务。</p>
+      <div class="reports">
+        <article>
+          <h3><a href="reports/microsoft.html">Microsoft cash-flow trend</a></h3>
+          <p class="meta">FY2024–FY2026 · Archived original SEC filings</p>
+          <p>Compare operating cash flow, cash CapEx and free cash flow across three fiscal years.</p>
+        </article>
+        <article>
+          <h3><a href="reports/peer.html">Microsoft and Alphabet peer comparison</a></h3>
+          <p class="meta">FY2024–FY2025 · Archived original SEC filings</p>
+          <p>Compare revenue and free cash flow while preserving each company's actual reporting dates.</p>
+        </article>
+        <article>
+          <h3><a href="reports/apple.html">Apple annual analysis</a></h3>
+          <p class="meta">FY2025 · Archived original SEC filings</p>
+          <p>Review revenue and cash flows for the 52 weeks ended September 27, 2025.</p>
+        </article>
+        <article>
+          <h3><a href="reports/walmart.html">Walmart revenue analysis</a></h3>
+          <p class="meta">FY2026 · Live code path with captured SEC responses</p>
+          <p>Review consolidated total revenue, operating margin and the original filing for the year ended January 31, 2026.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="workbench-title">
+      <h2 id="workbench-title">Research workbench</h2>
+      <figure>
+        <img src="images/research-workbench.jpg" alt="FinAnalyst workbench showing Microsoft and Alphabet figures and charts from an archived research run" width="1024" height="930" loading="lazy">
+        <figcaption>Local Streamlit session using the archived Microsoft and Alphabet example.</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

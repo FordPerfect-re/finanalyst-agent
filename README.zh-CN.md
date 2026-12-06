@@ -18,7 +18,7 @@
 
 ## 在线报告示例
 
-在线查看[微软与 Alphabet FY2024–FY2025 财务比较](docs/demos.md#peer-report)，包含实际报告期间、财务结果与 SEC 原始申报链接。[归档演示](docs/demos.md#reproduce)提供可复现的研究问题，以及 HTML、Excel、JSON 报告文件。
+打开[静态报告展示页](https://fordperfect-re.github.io/finanalyst-agent/)，或直接阅读[微软与 Alphabet FY2024–FY2025 HTML 报告](https://fordperfect-re.github.io/finanalyst-agent/reports/peer.html)。展示页提供已生成的研究报告。[复现步骤与下载](docs/demos.md)
 
 ## 核心功能
 
@@ -52,17 +52,11 @@ uv run --locked streamlit run streamlit_app.py --server.address 127.0.0.1 --serv
 
 ## 系统架构
 
-```mermaid
-flowchart LR
-    A["Streamlit 或 CLI"] --> B["发行人与范围确认"]
-    B --> C["规则或受限规划"]
-    C --> D["SEC EDGAR 或归档申报"]
-    D --> E["财务计算"]
-    E --> F["证据和覆盖检查"]
-    F --> G["工作台与报告导出"]
-```
+![FinAnalyst 五层架构，从发行人与范围确认、双路径规划到 PEV 执行、财务证据核验与报告交付](docs/images/architecture-zh.svg)
 
-[详细架构](docs/product-architecture.md) · [指标定义](docs/financial-metrics.md) · [技术评测](docs/evaluation.md)
+DeepSeek 为适用的请求提出结构化计划。本地程序负责确认范围、取数、计算指标，并在交付前核验证据。
+
+[详细架构](docs/product-architecture.md) · [指标定义](docs/financial-metrics.md) · [历史技术评测](docs/evaluation.md)
 
 ## 技术栈
 
@@ -70,9 +64,9 @@ Python 3.12、Streamlit、Altair、SEC EDGAR Submissions 与 Company Facts、Lan
 
 ## 能力边界与已知限制
 
-- 归档演示覆盖微软、Alphabet 和苹果。Fastenal FY2025 已通过浏览器实时 SEC 搜索到下载验收。其他动态发行人的验证范围有限，实时 SEC 失败会显示原因，并可能导致报告无法生成。
+- 内置归档覆盖微软、Alphabet 和苹果。Fastenal FY2025 使用实时 SEC 完成从发行人搜索到下载的验收。沃尔玛 FY2026 示例使用已采集的 SEC 响应回放。其他动态发行人的验证范围有限，实时 SEC 错误可能阻止交付。
 - 最多分析三个完整财年的原始 USD、US GAAP 合并 10-K。后续重述或修订不会覆盖原始披露。相同 FY 标签可能对应不同起止日期和周数。
-- 季度、分部、独立净销售额请求、预测和币种转换超出范围。金融、保险、房地产及受监管公用事业需要专用口径。财年或申报标签冲突时，部分结果可能无法取得。自由现金流为经营现金流减现金购建 PP&E 的付款额，排除非现金租赁。
+- 季度、分部、净销售额等独立收入项目、预测和币种转换超出范围。金融、保险、房地产及受监管公用事业需要专用口径。财年或申报标签冲突时，部分结果可能无法取得。自由现金流为经营现金流减现金购建 PP&E 的付款额，排除非现金租赁。
 - 内部核验检查来源、期间、单位和计算一致性。独立财务验证将选定结果与原始申报对照。Windows 和 Ubuntu CI 覆盖离线运行。跨进程恢复仅覆盖 macOS/Linux 上的历史微软确定性 PEV CLI。
 
 ## 许可证

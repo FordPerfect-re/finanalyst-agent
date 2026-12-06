@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="1092" viewBox="0 0 760 1092" role="img" aria-labelledby="title description">
+  <title id="title">FinAnalyst Agent 系统架构</title>
+  <desc id="description">实线是执行控制流，虚线是财务输入。通过校验的结构化计划进入 PEV，核验证据与任务覆盖决定交付结果。</desc>
+  <style>
+    .frame { fill: #f7f9fc; stroke: #c7d3df; }
+    .band { stroke: #ced9e4; }
+    .interaction { fill: #eaf0f6; }
+    .plan { fill: #e8eff9; }
+    .execution { fill: #e6f0f4; }
+    .verify { fill: #e8f1ed; }
+    .delivery { fill: #edf0f7; }
+    .node { fill: #fbfdff; stroke: #a9bbcc; }
+    .gate { fill: #f2f6ff; stroke: #8da5c3; }
+    .warn { fill: #fff8ec; stroke: #cdb18a; }
+    text { fill: #183046; font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: 20px; font-weight: 650; text-anchor: middle; }
+    .heading { fill: #274766; font-size: 20px; font-weight: 750; text-anchor: start; }
+    .detail { fill: #38536c; font-size: 17px; font-weight: 500; }
+    .legend { fill: #38536c; font-size: 16px; font-weight: 550; text-anchor: end; }
+    .flow { fill: none; stroke: #516e8b; stroke-width: 2; stroke-linejoin: round; }
+    .data { stroke: #397186; stroke-dasharray: 5 4; }
+    .arrowhead { fill: #516e8b; }
+    .datahead { fill: #397186; }
+    @media (prefers-color-scheme: dark) {
+      .frame { fill: #132031; stroke: #374a5d; }
+      .band { stroke: #374e63; }
+      .interaction { fill: #1a2b3d; }
+      .plan { fill: #1c2c44; }
+      .execution { fill: #1a303b; }
+      .verify { fill: #1a322e; }
+      .delivery { fill: #242d44; }
+      .node { fill: #152638; stroke: #607990; }
+      .gate { fill: #1d2c47; stroke: #7591b4; }
+      .warn { fill: #332c26; stroke: #a68764; }
+      text { fill: #eef5fc; }
+      .heading { fill: #d8eafa; }
+      .detail, .legend { fill: #cad9e8; }
+      .flow { stroke: #a0b8d3; }
+      .data { stroke: #8ac2d3; }
+      .arrowhead { fill: #a0b8d3; }
+      .datahead { fill: #8ac2d3; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path class="arrowhead" d="M0 0 6 3 0 6Z"/></marker>
+    <marker id="data-arrow" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path class="datahead" d="M0 0 6 3 0 6Z"/></marker>
+  </defs>
+  <rect class="frame" x=".5" y=".5" width="759" height="1091" rx="17"/>
+  <g id="interaction">
+    <rect class="band interaction" x="15" y="13" width="730" height="102" rx="13"/>
+    <text x="34" y="41" class="heading">交互层</text>
+    <rect class="node" x="34" y="50" width="692" height="53" rx="9"/>
+    <text x="380.0" y="74">Streamlit 研究终端  /  CLI</text>
+    <text x="380.0" y="95" class="detail">自然语言研究请求</text>
+  </g>
+  <g id="plan">
+    <rect class="band plan" x="15" y="128" width="730" height="258" rx="13"/>
+    <text x="34" y="156" class="heading">规划层</text>
+    <path class="flow" d="M380 103 V121 H201 V166" marker-end="url(#arrow)"/>
+    <path class="flow" d="M368 187 H391" marker-end="url(#arrow)"/>
+    <path class="flow" d="M559 209 V221 H201 V232" marker-end="url(#arrow)"/>
+    <path class="flow" d="M559 221 V232" marker-end="url(#arrow)"/>
+    <path class="flow" d="M201 287 V297 H380"/>
+    <path class="flow" d="M559 287 V297 H380 V309" marker-end="url(#arrow)"/>
+    <rect class="node" x="34" y="166" width="334" height="43" rx="9"/>
+    <text x="201.0" y="193">发行人识别与范围确认</text>
+    <rect class="node" x="392" y="166" width="334" height="43" rx="9"/>
+    <text x="559.0" y="193">Assisted PEV 任务路由</text>
+    <rect class="node" x="34" y="232" width="334" height="55" rx="9"/>
+    <text x="201.0" y="256">确定性快速规划</text>
+    <text x="201.0" y="277" class="detail">规则处理已覆盖的请求</text>
+    <rect class="node" x="392" y="232" width="334" height="55" rx="9"/>
+    <text x="559.0" y="256">DeepSeek 辅助规划</text>
+    <text x="559.0" y="277" class="detail">提出受限的 JSON 计划</text>
+    <rect class="node gate" x="34" y="309" width="692" height="60" rx="9"/>
+    <text x="380.0" y="333">结构化 Research Plan</text>
+    <text x="380.0" y="354" class="detail">检查结构、财年、指标与交付要求</text>
+  </g>
+  <g id="execution">
+    <rect class="band execution" x="15" y="399" width="730" height="288" rx="13"/>
+    <text x="34" y="427" class="heading">执行层</text>
+    <path class="flow" d="M380 369 V437" marker-end="url(#arrow)"/>
+    <path class="flow" d="M380 492 V504 H201 V517" marker-end="url(#arrow)"/>
+    <path class="flow" d="M380 504 H559 V517" marker-end="url(#arrow)"/>
+    <path class="flow data" d="M201 572 V585 H201 V604" marker-end="url(#data-arrow)"/>
+    <path class="flow data" d="M559 572 V585 H201"/>
+    <path class="flow data" d="M368 631 H391" marker-end="url(#data-arrow)"/>
+    <rect class="node" x="34" y="437" width="692" height="55" rx="9"/>
+    <text x="380.0" y="461">LangGraph · Plan–Execute–Verify</text>
+    <text x="380.0" y="482" class="detail">按发行人隔离工具与核验证据</text>
+    <rect class="node" x="34" y="517" width="334" height="55" rx="9"/>
+    <text x="201.0" y="541">实时 SEC EDGAR</text>
+    <text x="201.0" y="562" class="detail">Submissions + Company Facts</text>
+    <rect class="node" x="392" y="517" width="334" height="55" rx="9"/>
+    <text x="559.0" y="541">归档数据入口</text>
+    <text x="559.0" y="562" class="detail">仓库内的 SEC 分析快照</text>
+    <rect class="node" x="34" y="604" width="334" height="55" rx="9"/>
+    <text x="201.0" y="628">申报事实标准化</text>
+    <text x="201.0" y="649" class="detail">收入标签语义、原始 10-K</text>
+    <rect class="node" x="392" y="604" width="334" height="55" rx="9"/>
+    <text x="559.0" y="628">财务指标计算</text>
+    <text x="559.0" y="649" class="detail">确定性公式及缺失值处理</text>
+  </g>
+  <g id="verify">
+    <rect class="band verify" x="15" y="700" width="730" height="210" rx="13"/>
+    <text x="34" y="728" class="heading">核验层</text>
+    <path class="flow" d="M559 659 V694 H380 V739" marker-end="url(#arrow)"/>
+    <path class="flow" d="M380 797 V814 H201 V829" marker-end="url(#arrow)"/>
+    <path class="flow" d="M380 814 H559 V829" marker-end="url(#arrow)"/>
+    <rect class="node" x="34" y="739" width="692" height="58" rx="9"/>
+    <text x="380.0" y="763">证据与一致性核验</text>
+    <text x="380.0" y="784" class="detail">检查发行人、期间、美元口径、来源标签与申报编号</text>
+    <rect class="node" x="34" y="829" width="334" height="60" rx="9"/>
+    <text x="201.0" y="853">任务与发行人覆盖</text>
+    <text x="201.0" y="874" class="detail">核对请求财年、指标和文件</text>
+    <rect class="node warn" x="392" y="829" width="334" height="60" rx="9"/>
+    <text x="559.0" y="853">缺口与异常处理</text>
+    <text x="559.0" y="874" class="detail">标明部分完成、未完成或不支持</text>
+  </g>
+  <g id="delivery">
+    <rect class="band delivery" x="15" y="923" width="730" height="115" rx="13"/>
+    <text x="34" y="951" class="heading">交付层</text>
+    <path class="flow" d="M201 889 V914 H380 V964" marker-end="url(#arrow)"/>
+    <path class="flow" d="M559 889 V914 H380"/>
+    <rect class="node" x="34" y="964" width="692" height="56" rx="9"/>
+    <text x="380.0" y="988">结构化研究结果</text>
+    <text x="380.0" y="1009" class="detail">研究工作台  ·  HTML  ·  Excel  ·  JSON</text>
+  </g>
+    <text x="725" y="1069" class="legend">实线 · 执行控制流     虚线 · 财务输入</text>
+</svg>

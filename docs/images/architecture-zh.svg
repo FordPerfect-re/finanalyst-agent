@@ -94,7 +94,7 @@
     <text x="559.0" y="541">归档数据入口</text>
     <text x="559.0" y="562" class="detail">仓库内的 SEC 分析快照</text>
     <rect class="node" x="34" y="604" width="334" height="55" rx="9"/>
-    <text x="201.0" y="628">申报事实标准化</text>
+    <text x="201.0" y="628">标准化报表输入</text>
     <text x="201.0" y="649" class="detail">收入标签语义、原始 10-K</text>
     <rect class="node" x="392" y="604" width="334" height="55" rx="9"/>
     <text x="559.0" y="628">财务指标计算</text>

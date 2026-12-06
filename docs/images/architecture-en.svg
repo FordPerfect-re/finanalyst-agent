@@ -94,8 +94,8 @@
     <text x="559.0" y="541">Archived inputs</text>
     <text x="559.0" y="562" class="detail">Bundled SEC analysis snapshots</text>
     <rect class="node" x="34" y="604" width="334" height="55" rx="9"/>
-    <text x="201.0" y="628">Normalize reported facts</text>
-    <text x="201.0" y="649" class="detail">Revenue semantics, original 10-K</text>
+    <text x="201.0" y="628">Normalized statement inputs</text>
+    <text x="201.0" y="649" class="detail">Revenue semantics · original 10-K</text>
     <rect class="node" x="392" y="604" width="334" height="55" rx="9"/>
     <text x="559.0" y="628">Calculate financial metrics</text>
     <text x="559.0" y="649" class="detail">Deterministic computation</text>
